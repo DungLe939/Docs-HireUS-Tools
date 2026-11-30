@@ -8,7 +8,7 @@ Bài tập dựa trên đồ án môn học HireUS Tools, gồm:
 2. Viết đặc tả cho **1 use case quan trọng nhất** theo yêu cầu đã được điều chỉnh trên lớp.
 3. Vẽ biểu đồ tuần tự cho use case được chọn.
 
-**Tài liệu tham chiếu:** [Project Proposal](Week01/Submission/Project_Proposal.md).
+**Tài liệu tham chiếu:** [Project Proposal](PA01/Submission/Project_Proposal.md).
 
 **Use case được chọn:** Thực hiện phỏng vấn thử bằng giọng nói. Proposal xác định đây là tính năng nổi bật của dự án, giúp sinh viên IT luyện phản xạ phỏng vấn và nhận đánh giá năng lực.
 

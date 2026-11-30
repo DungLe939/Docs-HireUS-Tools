@@ -1,4 +1,4 @@
-# Bài nguồn Week02
+# Bài nguồn PA02
 
 Thư mục này giữ bài làm thành viên và bản ghép nguyên văn để truy vết quá trình phân tích.
 **Đặc tả làm việc hiện tại** nằm ở

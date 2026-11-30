@@ -17,7 +17,7 @@ ghi phần chưa kiểm chứng và hỏi dữ kiện cần thiết, không dự
 
 Tìm theo tên epic, mã FR/UC, API, tên file, lệnh chạy và link/ảnh của phần thay đổi.
 Rà các nơi liên quan: README/cài đặt, config mẫu, contract và consumer, spec/tasks,
-Week02, bối cảnh, timeline, mục lục và hướng dẫn agent. Không viết lại toàn repo vì
+PA02 (và tài liệu các đợt PA01–PA04 khi liên quan), bối cảnh, timeline, mục lục và hướng dẫn agent. Không viết lại toàn repo vì
 một sửa nhỏ; không mặc định mọi file cũ đều sai.
 
 ## Quyết định theo nội dung

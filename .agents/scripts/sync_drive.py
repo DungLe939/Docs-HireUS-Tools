@@ -96,17 +96,18 @@ def download_file(name, file_id, temp_path):
     raise RuntimeError(f"Không tải được {name}: {last_error}")
 
 
-def classify_destination(name, week_dir):
+def classify_destination(name, phase_dir):
+    """Phân loại file tải về vào thư mục con phù hợp trong thư mục đợt nộp (PA01..PA04)."""
     lower = name.lower()
-    # A template whose name includes 'Proposal' is still course material.
+    # Một biểu mẫu có chứa chữ 'Proposal' vẫn thuộc tài liệu khóa học (Material).
     groups = [(('template', 'thong_bao', 'material', 'tai_lieu'), 'Material'),
               (('meeting', 'bien_ban', 'hop_nhom'), 'Team_Decision'),
               (('problem', 'example', 'bai_toan', 'de_bai'), 'Problem_example'),
               (('hireus', 'plan', 'proposal', 'jobseeker', 'decision'), 'Team_Decision/Material')]
     for keys, folder in groups:
         if any(key in lower for key in keys):
-            return Path(week_dir) / folder
-    return Path(week_dir) / 'Unclassified'
+            return Path(phase_dir) / folder
+    return Path(phase_dir) / 'Unclassified'
 
 
 def file_hash(path):
@@ -179,17 +180,19 @@ def sync_one(name, file_id, destination, baseline, incoming, root, downloader=do
 
 
 def main(argv=None):
+    """Điểm vào CLI đồng bộ tài liệu Google Drive vào thư mục đợt nộp tương ứng."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--folder', default=DEFAULT_FOLDER_ID)
-    parser.add_argument('--week', default='Week01')
+    # Hỗ trợ cờ --phase làm chuẩn mới (PA01..PA04), đồng thời giữ bí danh --week để tương thích ngược.
+    parser.add_argument('--phase', '--week', dest='phase', default='PA01')
     parser.add_argument('--target')
     parser.add_argument('--pull', action='store_true')
     args = parser.parse_args(argv)
-    if not re.fullmatch(r'Week[0-9]{2}', args.week):
-        parser.error('--week phải có dạng Week01')
+    if not re.fullmatch(r'(?:PA|Week)[0-9]{2}', args.phase):
+        parser.error('--phase (hoặc --week) phải có dạng PA01..PA04 hoặc Week01')
     if not re.fullmatch(r'[a-zA-Z0-9_-]+', args.folder):
         parser.error('--folder phải là ID Drive')
-    target = (ROOT / (args.target or f'docs/{args.week}')).resolve()
+    target = (ROOT / (args.target or f'docs/{args.phase}')).resolve()
     if not target.is_relative_to(ROOT.resolve() / 'docs'):
         parser.error('--target phải nằm trong docs/ của dự án')
     manifest_path = ROOT / '.agents/scripts/.sync_manifest.json'

@@ -1,14 +1,15 @@
 # Kế hoạch triển khai HireUS Tools
 
-> Cập nhật 13/11/2026 theo đặc tả Week02, hồ sơ họp và xác nhận của Dũng.
+> Cập nhật 30/11/2026 theo đặc tả PA02, hồ sơ họp, xác nhận của Dũng và thông báo LMS cho PA03–PA04.
 > Kế hoạch ban đầu vẫn được giữ trong Proposal; các mục dưới đây tách kế hoạch khỏi kết quả.
 
 ## 1. Nguồn và phạm vi hiện tại
 
-- [Phân tích yêu cầu Week02](../../../Week02/Submission/Requirements_Analysis.md) và [HTML](../../../Week02/Submission/Requirements_Analysis.html): hành vi, FR/BR/NFR và Use Case.
+- [Phân tích yêu cầu PA02](../../../PA02/Submission/Requirements_Analysis.md) và [HTML](../../../PA02/Submission/Requirements_Analysis.html): hành vi, FR/BR/NFR và Use Case.
+- [Thông báo PA03](../../../PA03/Material/Thông_báo_PA03.md) và [Thông báo PA04](../../../PA04/Material/Thông_báo_PA04.md): yêu cầu và biểu mẫu cho hai đợt nộp tiếp theo.
 - [Hồ sơ họp](../../../Meetings/README.md): quyết định giao việc, lịch và xác nhận bổ sung.
 - [Bối cảnh dự án](../../../PROJECT_CONTEXT.md): phân công epic và phần phối hợp chung hiện tại.
-- [Proposal](../../Submission/Project_Proposal.md) và [HTML](../../Submission/Project_Proposal.html): bối cảnh, dự toán và kế hoạch 8 tuần ban đầu.
+- [Proposal PA01](../../Submission/Project_Proposal.md) và [HTML](../../Submission/Project_Proposal.html): bối cảnh, dự toán và kế hoạch 8 tuần ban đầu.
 
 Khi cùng nội dung khác nhau, dùng nội dung mới nhất. Phân công theo công nghệ trong
 Proposal đã được thay bằng mỗi thành viên phụ trách một epic; không dùng bảng cũ
@@ -22,7 +23,7 @@ Proposal đã được thay bằng mỗi thành viên phụ trách một epic; k
 | Job Tracking | Theo dõi nguồn, thu thập và sàng lọc tin; xem/lưu/xóa cá nhân; thời hạn và thông báo. Không tự ứng tuyển hoặc tính điểm CV–JD. |
 
 Không chép công thức/số liệu từ ảnh prototype. Điểm cần chốt còn lại nằm trong
-[ghi chú Week02](../../../Week02/Submission/README.md).
+[ghi chú PA02](../../../PA02/Submission/README.md).
 
 ## 2. Giao việc gần nhất
 
@@ -31,6 +32,7 @@ Không chép công thức/số liệu từ ảnh prototype. Điểm cần chốt
 | Họp 01/11, bản ghi 04 | Mỗi người phân tích, vẽ diagram và prototype epic; Khoa tìm style Figma/MCP cho nhóm | Deadline chung 19:00 ngày 06/11; hẹn họp 21:00 cùng ngày |
 | Họp 09/11, bản ghi 05 | Mỗi người triển khai epic theo PA02; Hoàng tạo `ui_context` và nhánh UI; Cao tạo database và chia sẻ thông tin kết nối | Deadline triển khai 23:59 ngày 15/11; hẹn họp 21:00 ngày 16/11 |
 | Xác nhận 13/11 | Khoa phụ trách CV; Hoàng phụ trách VMI; Dũng phụ trách Job Matching; Cao phụ trách Job Tracking. CV có preview và xuất PDF. | Áp dụng cho công việc hiện tại |
+| Thông báo LMS 26/11 | Chuẩn bị hồ sơ PA03 (Design Report) và PA04 (Test Report) theo biểu mẫu đính kèm (mỗi đợt nộp 1 `.md` + 1 `.html`) | Hạn PA03: 05/12 (đóng LMS 06/12, 00:00); hạn PA04: 12/12 (đóng LMS 13/12, 00:00) |
 
 Xem [timeline](../../../WEEKLY_TIMELINE.md) để phân biệt lịch hẹn với cuộc họp đã có
 biên bản. Không suy hoàn thành prototype, UI chung, database hoặc epic từ việc đã giao.
@@ -59,7 +61,7 @@ gốc. Không chép lại thành một lịch sprint thứ hai trong tài liệu
 - Chi phí khoảng 20.000 VNĐ là dự toán; không coi là khoản chi đã đối soát.
 
 Các mốc tháng 11 chưa được ánh xạ thành sprint Jira trong lần rà này.
-Không tự coi thứ tự thư mục Week01/Week02 là tuần lịch hoặc trạng thái hoàn thành.
+Không tự coi thứ tự thư mục PA01–PA04 là tuần lịch hoặc trạng thái hoàn thành.
 
 ## 5. Phối hợp và kiểm tra
 
@@ -67,7 +69,7 @@ Không tự coi thứ tự thư mục Week01/Week02 là tuần lịch hoặc tr�
 2. Thống nhất dữ liệu/API giữa các phần liên quan; backend sở hữu contract, FE bám contract.
 3. Dùng chuẩn UI được nhóm thống nhất; việc giao Hoàng tạo `ui_context` chưa tự xác nhận artifact đã có.
 4. Kiểm tra luồng chính, quyền dữ liệu và lỗi dịch vụ; chỉ báo đã đạt khi có kết quả thực tế.
-5. Cập nhật yêu cầu trong Week02, quyết định trong hồ sơ họp và các mốc trong timeline;
+5. Cập nhật yêu cầu trong PA02, quyết định trong hồ sơ họp và các mốc trong timeline;
    đồng bộ Markdown/HTML khi thay nội dung chung.
 
 Không đưa keys vào tài liệu. Không khôi phục tự gửi hồ sơ, tutorial, CV song ngữ

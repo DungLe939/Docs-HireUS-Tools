@@ -7,11 +7,13 @@
 | Cần biết | Tài liệu |
 | --- | --- |
 | Tổng quan, công nghệ và phân công hiện tại | [Bối cảnh dự án](./docs/PROJECT_CONTEXT.md) |
-| Hành vi và tiêu chí của bốn phân hệ | [Phân tích yêu cầu Week02](./docs/Week02/Submission/Requirements_Analysis.md), [HTML](./docs/Week02/Submission/Requirements_Analysis.html) và [ghi chú phạm vi](./docs/Week02/Submission/README.md) |
+| Hành vi và tiêu chí của bốn phân hệ | [Phân tích yêu cầu PA02](./docs/PA02/Submission/Requirements_Analysis.md), [HTML](./docs/PA02/Submission/Requirements_Analysis.html) và [ghi chú phạm vi](./docs/PA02/Submission/README.md) |
+| Đề bài & biểu mẫu PA03 (Design Report) | [Thông báo PA03](./docs/PA03/Material/Thông_báo_PA03.md) và [Template#2-ThietKe-Compact-2019.pdf](./docs/PA03/Material/Template%232-ThietKe-Compact-2019.pdf) |
+| Đề bài & biểu mẫu PA04 (Test Report) | [Thông báo PA04](./docs/PA04/Material/Thông_báo_PA04.md) và [Template#3-KiemThu-Compact.pdf](./docs/PA04/Material/Template%233-KiemThu-Compact.pdf) |
 | Quyết định họp và PDF gốc | [Hồ sơ họp](./docs/Meetings/README.md) |
 | Mốc công việc và trạng thái có nguồn | [Timeline](./docs/WEEKLY_TIMELINE.md) |
-| Ý tưởng, dự toán và kế hoạch ban đầu | [Proposal](./docs/Week01/Submission/Project_Proposal.md), [HTML](./docs/Week01/Submission/Project_Proposal.html) và [hướng dẫn đóng gói](./docs/Week01/Submission/README.md) |
-| Kế hoạch đã đối chiếu các quyết định mới | [Kế hoạch triển khai](./docs/Week01/Team_Decision/Material/HireUS_Implementation_Plan.md), [HTML](./docs/Week01/Team_Decision/Material/HireUS_Implementation_Plan.html) |
+| Ý tưởng, dự toán và kế hoạch ban đầu | [Proposal PA01](./docs/PA01/Submission/Project_Proposal.md), [HTML](./docs/PA01/Submission/Project_Proposal.html) và [hướng dẫn đóng gói](./docs/PA01/Submission/README.md) |
+| Kế hoạch đã đối chiếu các quyết định mới | [Kế hoạch triển khai](./docs/PA01/Team_Decision/Material/HireUS_Implementation_Plan.md), [HTML](./docs/PA01/Team_Decision/Material/HireUS_Implementation_Plan.html) |
 | Công cụ và hướng dẫn AI dùng chung | [AGENTS.md](./AGENTS.md) và [.agents](./.agents/README.md) |
 
 HireUS Tools gồm CV Builder & SeekerBot, Voice Mock Interview, Job Matching & Skill Gap,
@@ -22,12 +24,14 @@ bốn epic này. Chi tiết và phần phối hợp chung được giữ tại t
 
 Khi cùng nội dung mâu thuẫn, dùng phiên bản nội dung mới nhất theo
 [quy tắc nguồn](./.agents/rules/source-of-truth.md), không theo ngày copy file.
-Week02 sở hữu yêu cầu hiện tại; Proposal giữ bối cảnh và kế hoạch ban đầu;
+PA02 sở hữu yêu cầu hiện tại; Proposal giữ bối cảnh và kế hoạch ban đầu;
 biên bản ghi quyết định và giao việc. Kế hoạch hoặc ảnh prototype không xác nhận code đã chạy.
 
-- `docs/Week01/`: thông báo/template, bài mẫu, Proposal và các bản ghi đầu dự án.
-- `docs/Week02/Submission/`: báo cáo đã chuẩn hóa; `Team Decision/` giữ bài nguồn thành viên.
-- `docs/Meetings/`: mục lục họp, biên bản bổ sung và PDF gốc; hai biên bản đầu vẫn ở Week01.
+- `docs/PA01/`: thông báo/template, bài mẫu, Proposal và các bản ghi đầu dự án.
+- `docs/PA02/Submission/`: báo cáo đã chuẩn hóa; `Team Decision/` giữ bài nguồn thành viên.
+- `docs/PA03/Material/`: đề bài LMS, ảnh chụp thông báo và PDF biểu mẫu Design Report (`Template#2-ThietKe-Compact-2019.pdf`).
+- `docs/PA04/Material/`: đề bài LMS, ảnh chụp thông báo và PDF biểu mẫu Test Report (`Template#3-KiemThu-Compact.pdf`).
+- `docs/Meetings/`: mục lục họp, biên bản bổ sung và PDF gốc; hai biên bản đầu vẫn ở PA01.
 - `.agents/`: skills và script dùng chung, được giữ trong Git.
 
 Sửa nội dung báo cáo phải đồng bộ Markdown/HTML và giữ tài nguyên được tham chiếu.

@@ -15,10 +15,10 @@ Ghi ID/đường dẫn, revision/ngày sửa của nguồn để so sánh đúng
 Nếu chỉ có nguồn công khai, có thể dùng script chuẩn Python từ repo tài liệu:
 
 ```bash
-python3 .agents/scripts/sync_drive.py --week Week02
+python3 .agents/scripts/sync_drive.py --phase PA02
 ```
 
-Đổi `--week`/`--folder` theo nguồn được giao, không tự coi Week02 là mặc định.
+Đổi `--phase`/`--folder` theo nguồn được giao (vẫn hỗ trợ bí danh `--week`), không tự coi PA02 là mặc định.
 Script không bảo đảm đọc thư mục con hoặc nguồn cần đăng nhập.
 `sync.sh` còn thực hiện Git pull; chỉ dùng khi yêu cầu gồm cập nhật Git.
 

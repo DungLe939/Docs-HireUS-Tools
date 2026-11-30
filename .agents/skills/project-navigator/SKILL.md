@@ -11,11 +11,11 @@ description: Tìm và đọc tài liệu HireUS trong repo documents, xác đị
 
 | Cần tìm | Nguồn |
 | --- | --- |
-| Hành vi hiện tại của 4 phân hệ | [Requirements Analysis](../../../docs/Week02/Submission/Requirements_Analysis.md) |
-| Bối cảnh và kế hoạch ban đầu | [Proposal](../../../docs/Week01/Submission/Project_Proposal.md) |
-| Quá trình tổng hợp/cắt giảm | [README Week02](../../../docs/Week02/Submission/README.md), đối chiếu bản nộp mới hơn |
-| Yêu cầu bài nộp | Template và thông báo trong `docs/Week*/Material/` |
-| Bài nguồn thành viên | `docs/Week02/Team Decision/` |
+| Hành vi hiện tại của 4 phân hệ | [Requirements Analysis PA02](../../../docs/PA02/Submission/Requirements_Analysis.md) |
+| Bối cảnh và kế hoạch ban đầu | [Proposal PA01](../../../docs/PA01/Submission/Project_Proposal.md) |
+| Quá trình tổng hợp/cắt giảm | [README PA02](../../../docs/PA02/Submission/README.md), đối chiếu bản nộp mới hơn |
+| Yêu cầu bài nộp | Template và thông báo trong `docs/PA*/Material/` (gồm [PA03](../../../docs/PA03/Material/Thông_báo_PA03.md), [PA04](../../../docs/PA04/Material/Thông_báo_PA04.md)) |
+| Bài nguồn thành viên | `docs/PA02/Team Decision/` |
 | Tổng quan/tiến độ dự kiến | `PROJECT_CONTEXT.md`, `WEEKLY_TIMELINE.md`; kiểm tra ngày cập nhật |
 
 Liệt kê file thực tế trước khi đọc toàn repo; kiểm tra cả `Research/` local nếu

@@ -19,20 +19,20 @@ Không bổ sung người chủ trì, thư ký, deadline hoặc task không đư
 
 | Bản ghi | Ngày/giờ theo nguồn | Nội dung | Trang PDF |
 | --- | --- | --- | --- |
-| [01](../Week01/Team_Decision/Meeting_01.md) | 12/10/2026, 20:25–22:00 | Cấu trúc repo, Scrum/Jira, công nghệ và hạn chọn ý tưởng | 1–2 |
-| [02](../Week01/Team_Decision/Meeting_02.md) | 14/10/2026, 20:30–22:00 | Bốn ý tưởng và lựa chọn đề tài | 3 |
+| [01](../PA01/Team_Decision/Meeting_01.md) | 12/10/2026, 20:25–22:00 | Cấu trúc repo, Scrum/Jira, công nghệ và hạn chọn ý tưởng | 1–2 |
+| [02](../PA01/Team_Decision/Meeting_02.md) | 14/10/2026, 20:30–22:00 | Bốn ý tưởng và lựa chọn đề tài | 3 |
 | [03](./Meeting_03.md) | 01/11/2026, 21:00–22:00; ngày có thể ghi nhầm | Quy trình Jira, nhận epic, đề xuất task để Dũng duyệt | 4–5 |
 | [04](./Meeting_04.md) | 01/11/2026, 21:00–23:00 | Phân tích P2, diagram, prototype Figma và style chung | 6–7 |
 | [05](./Meeting_05.md) | 09/11/2026, 21:00–23:00 | Triển khai epic, UI chung và database | 8–9 |
 
-Hai biên bản đầu giữ vị trí cũ ở Week01 để không làm hỏng đường dẫn.
+Hai biên bản đầu giữ vị trí cũ ở PA01 để không làm hỏng đường dẫn.
 
 ## Xác nhận bổ sung của Dũng — 13/11/2026
 
 - Phân công hiện tại: **Khoa — CV Builder & SeekerBot; Hoàng — Voice Mock Interview;
   Dũng — Job Matching & Skill Gap; Cao — Job Tracking**.
   Đây là xác nhận hiện tại, không chép ngược vào các cuộc họp như lời nói tại thời điểm đó.
-- Phạm vi CV có **cả preview và xuất PDF**. Đã cập nhật trong đặc tả Week02
+- Phạm vi CV có **cả preview và xuất PDF**. Đã cập nhật trong đặc tả PA02
   (FR-CV-22, BR-CV-04/08, NFR-CV-05, UC-CV-09), thay ghi chú SCRUM-16 chưa chốt.
   Bài nguồn cũ và PDF không bị sửa ngược theo quyết định mới này.
 - Bản ghi 03 ghi ngày 01/11 nhưng deadline 31/10; Dũng cho biết có thể người ghi
@@ -47,7 +47,7 @@ hay hai buổi; giữ hai bản riêng theo PDF. Các bất nhất này không c
 
 - [Bối cảnh dự án](../PROJECT_CONTEXT.md): phân công và cách phối hợp hiện tại.
 - [Timeline](../WEEKLY_TIMELINE.md): các mốc giao việc; lịch hẹn khác với đã diễn ra.
-- [Week02](../Week02/Submission/README.md): yêu cầu hiện tại và điểm nghiệp vụ cần chốt.
+- [PA02](../PA02/Submission/README.md): yêu cầu hiện tại và điểm nghiệp vụ cần chốt.
 - Khi có biên bản mới, lưu nguồn và trang đối chiếu, thêm dòng vào mục lục này,
   cập nhật trang bối cảnh/timeline nếu quyết định mới thay đổi công việc.
 - Giao việc không xác nhận đã hoàn thành, đã nộp hoặc được giảng viên duyệt.

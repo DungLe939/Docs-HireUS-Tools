@@ -26,9 +26,9 @@ yêu cầu còn hiệu lực mà code chưa đáp ứng là thiếu sót triển
 
 | Thông tin | Nguồn |
 | --- | --- |
-| Hành vi hiện tại, FR/BR/NFR, use case | [Phân tích yêu cầu Week02](../../docs/Week02/Submission/Requirements_Analysis.md) và [HTML](../../docs/Week02/Submission/Requirements_Analysis.html); đối chiếu revision nếu có bản mới hơn |
-| Bối cảnh, nhân sự và kế hoạch ban đầu | [Proposal](../../docs/Week01/Submission/Project_Proposal.md) và [HTML](../../docs/Week01/Submission/Project_Proposal.html), theo phạm vi còn áp dụng |
-| Yêu cầu bài nộp | Thông báo và template gốc của giảng viên cho đợt tương ứng |
+| Hành vi hiện tại, FR/BR/NFR, use case | [Phân tích yêu cầu PA02](../../docs/PA02/Submission/Requirements_Analysis.md) và [HTML](../../docs/PA02/Submission/Requirements_Analysis.html); đối chiếu revision nếu có bản mới hơn |
+| Bối cảnh, nhân sự và kế hoạch ban đầu | [Proposal PA01](../../docs/PA01/Submission/Project_Proposal.md) và [HTML](../../docs/PA01/Submission/Project_Proposal.html), theo phạm vi còn áp dụng |
+| Yêu cầu bài nộp | Thông báo và template gốc của giảng viên cho đợt tương ứng (ví dụ [PA03](../../docs/PA03/Material/Thông_báo_PA03.md), [PA04](../../docs/PA04/Material/Thông_báo_PA04.md)) |
 | Diễn biến cuộc họp | [Hồ sơ họp](../../docs/Meetings/README.md), PDF gốc và xác nhận bổ sung của Dũng; không suy ra từ kế hoạch |
 | Tiến độ triển khai/kiểm tra | Code, artifacts, kết quả kiểm tra hoặc xác nhận thực tế |
 | Nguồn ngoài | Bản gốc có ID/đường dẫn và revision/ngày sửa xác định được |

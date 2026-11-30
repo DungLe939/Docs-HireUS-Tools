@@ -1,14 +1,14 @@
 ---
 name: se-proposal-writer
-description: Soạn hoặc chỉnh Project Proposal HireUS theo template giảng viên và dữ kiện có nguồn; dùng cho bài nộp đề xuất Week01.
+description: Soạn hoặc chỉnh Project Proposal HireUS theo template giảng viên và dữ kiện có nguồn; dùng cho bài nộp đề xuất PA01.
 ---
 
 # Viết Project Proposal
 
 Đọc [quy tắc nguồn](../../rules/source-of-truth.md), yêu cầu người dùng,
-[Proposal hiện có](../../../docs/Week01/Submission/Project_Proposal.md) và
-[template gốc](../../../docs/Week01/Material/Template%230-ProjectProposal-2022.pdf).
-Đọc [thông báo môn học](../../../docs/Week01/Material/Thông_báo_1.md) nếu viện dẫn quy định nộp.
+[Proposal hiện có](../../../docs/PA01/Submission/Project_Proposal.md) và
+[template gốc](../../../docs/PA01/Material/Template%230-ProjectProposal-2022.pdf).
+Đọc [thông báo môn học](../../../docs/PA01/Material/Thông_báo_1.md) nếu viện dẫn quy định nộp.
 
 Template là căn cứ cấu trúc bài nộp; ví dụ công nghệ/số liệu trong mẫu không phải
 quyết định HireUS. Mô tả bài toán ở mức sơ lược, giải pháp, chức năng, kiến trúc,

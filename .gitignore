@@ -85,10 +85,10 @@ DungLe
 # Downloaded copies awaiting comparison
 .agents/scripts/.sync_incoming/
 
-# Personal research
-/docs/Week02/Research/
+# Thư mục nghiên cứu cá nhân cho đợt PA02 (không đưa lên Git chung)
+/docs/PA02/Research/
 
-# Bỏ qua Git của thư mục con Week02 Submission
-/docs/Week02/Submission/.git
-/docs/Week02/Submission/.gitignore
-/docs/Week02/Submission/index.html
+# Bỏ qua Git và file xem local của thư mục con PA02 Submission
+/docs/PA02/Submission/.git
+/docs/PA02/Submission/.gitignore
+/docs/PA02/Submission/index.html
