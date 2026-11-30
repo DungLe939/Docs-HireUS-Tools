@@ -61,21 +61,16 @@ Chưa xác nhận đã nộp bài, được giảng viên duyệt, database ho�
 NFR-VMI-01 theo quyết định người dùng: Khi mạng ổn định, mỗi lần chờ không quá 10 giây: (a) từ lúc gửi audio đến lúc nhận văn bản STT, với clip trả lời thông thường đến khoảng 30 giây; (b) từ lúc nộp POST /answers đến khi có audio câu hỏi tiếp theo, gồm AI sinh câu hỏi và TTS. Không tính thời gian người dùng xác nhận/chỉnh sửa văn bản giữa hai bước.
 Nguồn hiện hành: [NFR-VMI-01](./Week02/Submission/Requirements_Analysis.md#nfr-vmi-01).
 
-**Cấu hình STT hiện hành 14/11/2026:** chỉ dùng `small` cho CPU/CUDA/auto; CPU
-int8, CUDA float16. Theo số đo do người dùng cung cấp ở re-review, small đáp ứng
-phần chờ STT 10s trên CPU ở các độ dài đã thử tới 180s (max khoảng 7,6s); lượt
-sửa này không đo lại dữ liệu đó. Chưa xác minh giọng người thật/thuật ngữ IT;
-`medium` là hướng dự phòng chưa đo độ trễ. Giữ override model bằng env, không tự
-chọn large-v3-turbo và không còn khuyến nghị model đó. Deadline STT 60s, độc lập
-NFR 10s. Phần chờ AI + TTS chưa có số đo để xác nhận đạt.
+**Cấu hình STT hiện hành 14/11/2026:** small cho CPU/CUDA/auto. Giọng thật trên CPU i5-12500H, 4 luồng, small/int8: các đoạn đến khoảng 20 giây mất khoảng 2–4,3 giây; đoạn 80 giây trung bình 12,4 giây, tối đa 13,2 giây. Số đo espeak trước đây (120s khoảng 5,2s; 180s khoảng 7,5–7,6s) là dữ liệu lịch sử không đại diện cho giọng thật, không chứng minh đạt NFR ở mọi độ dài. Nội suy thô: khoảng 45 giây còn biên an toàn, 60 giây sát trần; đây là ước lượng chưa đo, chưa cộng tinh chỉnh LLM. Trên bộ mẫu tiếng Việt, medium chậm hơn và kém chính xác hơn large-v3-turbo xét tổng thể, không còn là phương án dự phòng được khuyến nghị. Giữ small và khả năng override model; chưa đo GPU.
 
+**Quyết định mở — NFR-VMI-01 và câu trả lời dài:** mục tiêu chờ STT 10 giây chưa được bảo đảm cho mọi câu trả lời tối đa 180 giây (BR-VMI-03, FR-VMI-14). Bản NFR hiện hành mô tả clip thông thường khoảng 30 giây; chưa có quyết định xử lý clip dài. Các hướng cần nhóm/người dùng chọn: giới hạn ghi âm; chấp nhận chờ lâu hơn với câu dài và hiển thị tiến trình; gửi từng đoạn khi đang ghi âm. Chưa chọn hướng nào, không đổi nghiệp vụ, cap audio 195s hay state machine. Deadline HTTP 60s chỉ là chốt lỗi, không chứng minh đạt NFR. Phần chờ AI + TTS chưa được xác nhận đạt.
 
 | Phần việc | Bằng chứng hiện có | Phần còn thiếu |
 | --- | --- | --- |
 | Task 7/8 | Backend có TTS Zonos, draft STT tách `/answers`, ownership và lỗi sạch | Zonos chưa chạy thật; chưa có số đo AI + TTS |
 | Sửa chuẩn hóa số | `9fb9d7a`, số theo vi/en; giữ URL/semver/ngày/IP | Chuỗi số nhóm nghìn trùng semver cần nhãn phiên bản |
 | Cấu hình CPU + đo | `74698e6`, small/int8, auto tối đa 4 thread; 5/15/30/60s ×3; bảng small/large là dữ liệu lịch sử | Audio espeak lặp có WER cao; cần giọng người thật |
-| Re-review 14/11 | `9f135b2`, `7798094`, `5917532`, `55e5238`: regression IPv4, NFR, deadline 60s, small mọi thiết bị | Chưa đo lại 180s/195s hoặc GPU; thiếu giọng thật |
+| Re-review 14/11 | `9f135b2`, `7798094`, `5917532`, `55e5238`: regression IPv4, NFR, deadline 60s, small mọi thiết bị | Số đo espeak là lịch sử; đã có 7 mẫu giọng thật, chưa đo 180s/195s giọng thật hoặc GPU |
 | Shutdown + NFR | `34515aa`, teardown model/worker/cache; smoke SIGTERM cả hai model không còn cảnh báo semaphore | Chưa kiểm thử tải hoặc GPU |
 
 Kiểm tra hiện tại: build pass; **305 unit / 8 suites**, **160 e2e / 7 suites**;

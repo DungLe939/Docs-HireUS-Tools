@@ -132,7 +132,9 @@ Mỗi tiêu chí được chấm trên thang 100 dựa trên toàn bộ câu tr�
 | NFR-VMI-03 | Bảo mật | Âm thanh, transcript và báo cáo chỉ được truy cập bởi tài khoản sở hữu; API key của dịch vụ AI phải lưu và bảo vệ tại backend. |
 | NFR-VMI-04 | Độ tin cậy | Khi phiên bị ngắt quãng, hệ thống bảo toàn dữ liệu trao đổi và cho phép khôi phục tạo báo cáo mà không mất dữ liệu. |
 
-> **Cấu hình STT cập nhật 14/11/2026:** faster-whisper `small` cho mọi thiết bị (CPU/CUDA/auto). Theo số đo CPU người dùng cung cấp, small đạt phần chờ STT NFR-VMI-01 10s ở các độ dài đã thử đến 180s (max khoảng 7,6s); chưa xác nhận phần chờ AI + TTS. Chất lượng tiếng Việt và thuật ngữ IT chưa kiểm chứng bằng giọng người thật. `medium` là hướng dự phòng chưa đo độ trễ; không còn khuyến nghị large-v3-turbo. Timeout HTTP mặc định 60s, audio cap 195s; giữ khả năng override env, không đổi định nghĩa NFR.
+> **Cấu hình STT cập nhật 14/11/2026:** Giọng thật trên CPU i5-12500H, 4 luồng, small/int8: các đoạn đến khoảng 20 giây mất khoảng 2–4,3 giây; đoạn 80 giây trung bình 12,4 giây, tối đa 13,2 giây. Số đo espeak trước đây (120s khoảng 5,2s; 180s khoảng 7,5–7,6s) là dữ liệu lịch sử không đại diện cho giọng thật, không chứng minh đạt NFR ở mọi độ dài. Nội suy thô: khoảng 45 giây còn biên an toàn, 60 giây sát trần; đây là ước lượng chưa đo, chưa cộng tinh chỉnh LLM. Trên bộ mẫu tiếng Việt, medium chậm hơn và kém chính xác hơn large-v3-turbo xét tổng thể, không còn là phương án dự phòng được khuyến nghị. Giữ small và khả năng override model; chưa đo GPU.
+>
+> **Quyết định mở — NFR-VMI-01 và câu trả lời dài:** mục tiêu chờ STT 10 giây chưa được bảo đảm cho mọi câu trả lời tối đa 180 giây (BR-VMI-03, FR-VMI-14). Bản NFR hiện hành mô tả clip thông thường khoảng 30 giây; chưa có quyết định xử lý clip dài. Các hướng cần nhóm/người dùng chọn: giới hạn ghi âm; chấp nhận chờ lâu hơn với câu dài và hiển thị tiến trình; gửi từng đoạn khi đang ghi âm. Chưa chọn hướng nào, không đổi nghiệp vụ, cap audio 195s hay state machine. Deadline HTTP 60s chỉ là chốt lỗi, không chứng minh đạt NFR. Phần chờ AI + TTS chưa được xác nhận đạt.
 
 # 5. Đặc tả yêu cầu
 

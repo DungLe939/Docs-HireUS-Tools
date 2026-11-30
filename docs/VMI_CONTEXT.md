@@ -303,12 +303,9 @@ không còn cảnh báo semaphore. Chi tiết và nguồn API nằm trong notes 
 
 ### 6.4. Re-review 14/11/2026
 
-Chỉ dùng small làm mặc định cho mọi thiết bị. Số đo do người dùng cung cấp tới
-180s: CPU small tối đa khoảng 7,6s, đáp ứng phần chờ STT của NFR 10s trong các
-mẫu đó; chưa đo lại ở lượt sửa này, chưa xác nhận phần chờ AI + TTS. Tiếng Việt
-và thuật ngữ IT chưa kiểm chứng bằng giọng người thật; medium là hướng dự phòng
-chưa đo độ trễ. Dữ liệu large-v3-turbo chỉ là lịch sử, không còn khuyến nghị;
-phép đo large 180s trong re-review bị nhiễu do chạy song song tác vụ khác.
+Giọng thật trên CPU i5-12500H, 4 luồng, small/int8: các đoạn đến khoảng 20 giây mất khoảng 2–4,3 giây; đoạn 80 giây trung bình 12,4 giây, tối đa 13,2 giây. Số đo espeak trước đây (120s khoảng 5,2s; 180s khoảng 7,5–7,6s) là dữ liệu lịch sử không đại diện cho giọng thật, không chứng minh đạt NFR ở mọi độ dài. Nội suy thô: khoảng 45 giây còn biên an toàn, 60 giây sát trần; đây là ước lượng chưa đo, chưa cộng tinh chỉnh LLM. Trên bộ mẫu tiếng Việt, medium chậm hơn và kém chính xác hơn large-v3-turbo xét tổng thể, không còn là phương án dự phòng được khuyến nghị. Giữ small và khả năng override model; chưa đo GPU.
+
+**Quyết định mở — NFR-VMI-01 và câu trả lời dài:** mục tiêu chờ STT 10 giây chưa được bảo đảm cho mọi câu trả lời tối đa 180 giây (BR-VMI-03, FR-VMI-14). Bản NFR hiện hành mô tả clip thông thường khoảng 30 giây; chưa có quyết định xử lý clip dài. Các hướng cần nhóm/người dùng chọn: giới hạn ghi âm; chấp nhận chờ lâu hơn với câu dài và hiển thị tiến trình; gửi từng đoạn khi đang ghi âm. Chưa chọn hướng nào, không đổi nghiệp vụ, cap audio 195s hay state machine. Deadline HTTP 60s chỉ là chốt lỗi, không chứng minh đạt NFR. Phần chờ AI + TTS chưa được xác nhận đạt.
 
 Giữ override env để tương thích nhưng không tự chọn model lớn. Nest/smoke và
 benchmark request deadline mặc định 60s; hai phase ffprobe/ffmpeg 10s là timeout
