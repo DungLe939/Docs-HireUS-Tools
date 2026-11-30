@@ -1,4 +1,4 @@
-# Hồ sơ phân tích yêu cầu Week02 — Nhóm 02
+# Hồ sơ phân tích yêu cầu PA02 — Nhóm 02
 
 > Bản làm việc 1.1 cập nhật ngày 13/11/2026; bản 1.0 ban đầu đề ngày 07/11.
 > Baseline nội dung trong Git có lần cập nhật ngày 08/11/2026 (`5777fba`). Các ghi chú dưới đây mô tả bản hiện có,
@@ -9,7 +9,7 @@
 - [Requirements_Analysis.md](./Requirements_Analysis.md) và
   [Requirements_Analysis.html](./Requirements_Analysis.html): nội dung báo cáo hiện tại.
 - `images/`: sơ đồ và ảnh prototype; báo cáo đang tham chiếu 26 file riêng.
-- `image/`: bốn ảnh chữ ký lấy từ Week01 theo yêu cầu trước đó của nhóm.
+- `image/`: bốn ảnh chữ ký lấy từ PA01 theo yêu cầu trước đó của nhóm.
 
 Khi chia sẻ/nộp, giữ nguyên cả hai thư mục ảnh cạnh báo cáo. `index.html` nếu có
 trong checkout là bản xem local của HTML, đang được ignore; không lấy đó làm nguồn
@@ -52,7 +52,7 @@ lưu trong thư mục `images/`; không xóa ảnh dư chỉ vì không được
   UC-VMI-02 hiện dẫn NFR-VMI-01, không còn giá trị 4 giây trong bản báo cáo.
   Giá trị cũ còn ở bài nguồn không thay mục tiêu hiện tại.
 - Mục 3.1 dùng sơ đồ ngữ cảnh chung. Bảng thành viên, chữ ký và phát biểu bài toán
-  lấy từ Week01 theo xác nhận trước đó; lần rà này không tự đánh giá lại tỷ lệ đóng góp.
+  lấy từ PA01 theo xác nhận trước đó; lần rà này không tự đánh giá lại tỷ lệ đóng góp.
 - Proposal và các bài nguồn được giữ làm lịch sử; nội dung trong đó không tự bổ sung
   lại các chức năng đã cắt ở bản mới.
 

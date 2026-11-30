@@ -16,7 +16,7 @@ version: "1.1"
 > **Giảng viên thực hành (GVTH):** Thầy Ngô Ngọc Đăng Khoa  
 > **Giảng viên lý thuyết (GVLT):** Thầy Phạm Minh Tuấn  
 > **Nhóm thực hiện:** Nhóm 02  
-> **Đợt báo cáo:** Week02 — Phân tích yêu cầu
+> **Đợt báo cáo:** PA02 — Phân tích yêu cầu
 > **Phiên bản:** 1.1 — Cập nhật 13/11/2026
 
 ## MỤC LỤC

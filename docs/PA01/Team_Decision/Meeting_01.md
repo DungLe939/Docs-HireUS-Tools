@@ -10,7 +10,7 @@ location: "Google Meet"
 
 > Đối chiếu ngày 13/11/2026 với [PDF gốc](../../Meetings/Material/Meeting_Minutes_2026-11-13.pdf),
 > trang 1–2. Bản này thay phần diễn giải cũ có thêm task/deadline và vai trò chưa có
-> trong nguồn. Phạm vi hiện tại xem [Week02](../../Week02/Submission/Requirements_Analysis.md).
+> trong nguồn. Phạm vi hiện tại xem [PA02](../../PA02/Submission/Requirements_Analysis.md).
 
 ## 1. Thông tin chung
 

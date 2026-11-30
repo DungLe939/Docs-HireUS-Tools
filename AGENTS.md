@@ -5,7 +5,7 @@ Repo này sở hữu yêu cầu nghiệp vụ, bài nộp và quyết định d�
 khi dùng hoặc sửa thông tin dự án.
 
 Với cùng nội dung có mâu thuẫn, ưu tiên phiên bản nội dung mới nhất theo chỉ dẫn
-nhóm. Đặc tả hiện tại bắt đầu từ `Week02/Submission/Requirements_Analysis.md`;
+nhóm. Đặc tả hiện tại bắt đầu từ `PA02/Submission/Requirements_Analysis.md`;
 Proposal phục vụ bối cảnh/kế hoạch ban đầu trong phần chưa bị bản mới thay.
 
 ## Điều hướng và skills
@@ -14,8 +14,10 @@ Skills trong repo dùng chung cho các agent. Nếu công cụ không tự nhậ
 đọc đúng `SKILL.md` trực tiếp. Dùng công cụ file/shell/connector tương đương đang có;
 không giả định agent có tool của một hãng hoặc có thể tạo subagent.
 
-- `docs/Week01/Submission/`: Proposal Markdown/HTML.
-- `docs/Week02/Submission/`: phân tích yêu cầu, FR/BR/NFR, use case và prototype.
+- `docs/PA01/Submission/`: Proposal Markdown/HTML.
+- `docs/PA02/Submission/`: phân tích yêu cầu, FR/BR/NFR, use case và prototype.
+- `docs/PA03/Material/`: đề bài và biểu mẫu Design Report (`Template#2-ThietKe-Compact-2019.pdf`).
+- `docs/PA04/Material/`: đề bài và biểu mẫu Test Report (`Template#3-KiemThu-Compact.pdf`).
 - `docs/PROJECT_CONTEXT.md`, `docs/WEEKLY_TIMELINE.md`: tổng hợp để điều hướng,
   cần đối chiếu nguồn và hiện trạng.
 - `docs/Meetings/README.md`: mục lục biên bản, PDF gốc và các xác nhận mới của Dũng;

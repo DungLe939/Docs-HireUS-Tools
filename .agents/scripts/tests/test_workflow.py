@@ -22,11 +22,14 @@ docs = module('check_docs')
 
 
 class SyncTests(unittest.TestCase):
+    """Bộ kiểm thử offline cho luồng đồng bộ tài liệu sang các thư mục PA01..PA04."""
+
     def setUp(self):
+        """Khởi tạo thư mục tạm mô phỏng cấu trúc docs/PA01 cho từng test case."""
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
-        self.dest = self.root / 'docs/Week01/Material/a.md'
+        self.dest = self.root / 'docs/PA01/Material/a.md'
         self.dest.parent.mkdir(parents=True)
         self.incoming = self.root / '.agents/scripts/.sync_incoming'
         self.remote = b'remote revision'
@@ -74,7 +77,8 @@ class SyncTests(unittest.TestCase):
         self.assertFalse(self.dest.exists())
 
     def test_submission_protected_even_with_clean_baseline(self):
-        self.dest = self.root / 'docs/Week01/Submission/a.md'
+        """Bảo đảm file trong thư mục Submission không bị ghi đè tự động dù khớp baseline."""
+        self.dest = self.root / 'docs/PA01/Submission/a.md'
         self.dest.parent.mkdir(parents=True)
         self.dest.write_bytes(b'baseline')
         self.assertEqual(self.run_sync(self.baseline())[0], 'conflict')
@@ -128,7 +132,17 @@ class SyncTests(unittest.TestCase):
             sync.validate_download(b'<!DOCTYPE html><html>ServiceLogin</html>', '.md')
 
     def test_template_not_classified_as_proposal(self):
-        self.assertEqual(sync.classify_destination('Template-ProjectProposal.pdf', Path('docs/Week01')), Path('docs/Week01/Material'))
+        """Kiểm tra file biểu mẫu có chữ Proposal vẫn được phân loại vào Material của đợt PA01."""
+        self.assertEqual(sync.classify_destination('Template-ProjectProposal.pdf', Path('docs/PA01')), Path('docs/PA01/Material'))
+
+    def test_phase_argument_accepts_pa_and_rejects_invalid(self):
+        """Kiểm tra cờ --phase chấp nhận mã PA03/PA04 và từ chối định dạng sai."""
+        with patch.object(sync, 'ROOT', self.root), patch.object(sync, 'fetch_folder_html', return_value='html'), patch.object(sync, 'extract_files_from_html', return_value={'Template.pdf': 'abc123'}), patch.object(sync, 'sync_one', return_value=('unchanged', {'hash': 'x'})) as mocked, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sync.main(['--phase', 'PA03']), 0)
+            self.assertEqual(mocked.call_args.args[2], (self.root / 'docs/PA03/Material/Template.pdf').resolve())
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as ctx:
+            sync.main(['--phase', 'Sprint3'])
+        self.assertEqual(ctx.exception.code, 2)
 
 
 class DocumentTests(unittest.TestCase):
