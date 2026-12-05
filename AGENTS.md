@@ -17,7 +17,7 @@ không giả định agent có tool của một hãng hoặc có thể tạo sub
 - `docs/PA01/Submission/`: Proposal Markdown/HTML.
 - `docs/PA02/Submission/`: phân tích yêu cầu, FR/BR/NFR, use case và prototype.
 - `docs/PA03/Material/`: đề bài và biểu mẫu Design Report (`Template#2-ThietKe-Compact-2019.pdf`).
-- `docs/PA03/Submission/`: Design Report bản `1.0` (`Design_Report.md`, `Design_Report.html`, chưa xác nhận nộp/duyệt) và bộ 10 sơ đồ thiết kế (9 sơ đồ Figma trong `images/{EER,architecture,logical_ERD}/` và sơ đồ luồng RAG `images/AI_flow/HireUS_RAG_Workflow.png`) cùng chữ ký trong `images/chu_ky/` (xem `docs/PA03/Submission/README.md`).
+- `docs/PA03/Submission/`: Design Report bản `1.0` (`Design_Report.md`, `Design_Report.html`, chưa xác nhận nộp/duyệt) và bộ 10 sơ đồ thiết kế (9 sơ đồ Figma trong `images/{EER,architecture,logical_ERD}/` và sơ đồ phỏng vấn thử `images/AI_flow/HireUS_VMI_Workflow.png`) cùng chữ ký trong `images/chu_ky/` (xem `docs/PA03/Submission/README.md`).
 - `docs/PA04/Material/`: đề bài và biểu mẫu Test Report (`Template#3-KiemThu-Compact.pdf`).
 - `docs/PROJECT_CONTEXT.md`, `docs/WEEKLY_TIMELINE.md`: tổng hợp để điều hướng,
   cần đối chiếu nguồn và hiện trạng.

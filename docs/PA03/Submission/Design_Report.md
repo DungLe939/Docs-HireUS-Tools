@@ -135,18 +135,18 @@ Theo các luồng xử lý (workflow) và sơ đồ kiến trúc của hệ th�
 
 ### 3.5. Workflow kiến trúc AI
 
-Sơ đồ dưới đây minh họa cụ thể luồng truy xuất học liệu kết hợp kho vector Qdrant (RAG) cho tính năng gợi ý bù đắp kỹ năng còn thiếu.
+Sơ đồ dưới đây minh họa luồng dữ liệu đầu vào – mô hình AI – đầu ra cho phân hệ Phỏng vấn thử bằng giọng nói (Voice Mock Interview), tách rõ vòng lặp thời gian thực trong phiên (Real-time) và luồng hậu xử lý chấm điểm sau phiên.
 
-![Luồng Retrieval-Augmented Generation (RAG) kết hợp Qdrant Vector Database cho phân hệ Skill Gap](./images/AI_flow/HireUS_RAG_Workflow.png)
+![Luồng xử lý mô hình AI cho phân hệ Voice Mock Interview (Real-time & Hậu xử lý)](./images/AI_flow/HireUS_VMI_Workflow.png)
 
-> *Sơ đồ gốc trên FigJam:* [HireUS Tools — Workflow kiến trúc AI (RAG)](https://www.figma.com/board/5cjp7B1PKDux0HeXxEEoPI/System-Flow?node-id=44-1035)
+> *Bảng thiết kế chung trên FigJam:* [HireUS Tools — System Flow](https://www.figma.com/board/5cjp7B1PKDux0HeXxEEoPI/System-Flow)
 
 | Bước xử lý | Thành phần trên sơ đồ | Diễn giải |
 | --- | --- | --- |
-| **1. Chuẩn bị kho vector học liệu** | Knowledge Base, Embedding Model, Vector Database | Hệ thống dùng mô hình embedding để mã hóa tài liệu chính thức, thông tin kỹ năng và hướng dẫn học tập thành vector, rồi lưu các vector vào Qdrant trước khi xử lý truy vấn. |
-| **2. Mã hóa truy vấn kỹ năng thiếu** | User, Application, Embedding Model | Ứng dụng tạo truy vấn từ kỹ năng còn thiếu sau khi đối chiếu CV với JD. Mô hình embedding mã hóa truy vấn thành vector tìm kiếm (Query Vector). |
-| **3. Truy xuất tài liệu phù hợp** | Vector Database (Context) | Qdrant so sánh Query Vector với các vector đã lưu để tìm các vector tương đồng (Similar Vector). Nội dung học liệu tương ứng được truy xuất kèm liên kết nguồn và dùng làm ngữ cảnh (Context). |
-| **4. Tổng hợp gợi ý cho người dùng** | Application, LLM | Ứng dụng kết hợp truy vấn ban đầu với ngữ cảnh học liệu để tạo prompt cho LLM. LLM đề xuất lộ trình học tập và ứng dụng hiển thị kết quả cho người dùng. |
+| **1. Lập kế hoạch & phát câu hỏi (Real-time)** | Config + CV, Gemini (Plan), VieNeu TTS (FastAPI) | Từ cấu hình vị trí, cấp độ, ngôn ngữ và CV (`JSON`), Gemini tạo kế hoạch phiên và câu hỏi (`Question`). Dịch vụ `VieNeu TTS` tổng hợp âm thanh `WAV 44kHz` (hỗ trợ tiếng Việt và tiếng Anh) để phát cho ứng viên. |
+| **2. Thu âm & chép lời nháp (Real-time)** | User Mic, Whisper small (FastAPI), Draft + Audio | Ứng viên có tối đa 180 giây để trả lời mỗi câu qua micro (`Audio`). Dịch vụ chép lời mặc định nhận tệp dài tối đa 195 giây, gồm 15 giây dự phòng. `Whisper small` nhận dạng nhanh bản chép nháp (`Draft`) để ứng viên xem hoặc chỉnh sửa trước khi nộp, đồng thời lưu đường dẫn tệp ghi âm (`audio_path`) phục vụ hậu xử lý. |
+| **3. Điều phối câu hỏi kế tiếp (Real-time)** | Gemini (CV Follow-up ≥40%), Tag Classifier, Question Bank (Supabase) | Khi ứng viên cung cấp CV, ít nhất 40% câu hỏi chuyên môn phải bám vào CV. Dựa trên bản nháp đã xác nhận, hệ thống chọn nhánh bám CV (`≥40%`) để Gemini sinh câu đào sâu (`CV Q`), hoặc phân loại `3 Tags` (Gemini / Local) để rút câu hỏi từ `Question Bank` (`2.417` câu VI/EN, `Bank Q`) rồi quay lại `VieNeu TTS`. |
+| **4. Hậu xử lý & chấm điểm sau phiên (Async)** | Qwen3-ASR 1.7B, Gemini (3-Criteria Eval), Scorer (50/30/20 · Band), Supabase | Sau khi phiên kết thúc, `Qwen3-ASR 1.7B` chép lại toàn bộ tệp âm thanh gốc thành `Transcript` chính xác cao. Gemini đánh giá 3 tiêu chí (`3 Scores`), máy chủ tính điểm tổng và xếp `Band` theo công thức cố định `50/30/20`, sau đó lưu báo cáo (`Report`) vào `Supabase` (`reports & turns`). |
 
 ---
 
