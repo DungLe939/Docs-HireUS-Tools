@@ -1,13 +1,13 @@
 # Bối cảnh dự án HireUS Tools
 
-> Cập nhật 30/11/2026 từ đặc tả PA02, hồ sơ họp, xác nhận của Dũng và thông báo LMS cho PA03–PA04.
+> Cập nhật 05/12/2026 từ đặc tả PA02, hồ sơ họp, xác nhận của Dũng, thông báo LMS cho PA03–PA04 và bộ sơ đồ thiết kế PA03 xuất từ Figma.
 
 ## Nguồn đang dùng
 
 | Nội dung | Nguồn |
 | --- | --- |
 | Hành vi, FR/BR/NFR, Use Case | [Requirements Analysis PA02](./PA02/Submission/Requirements_Analysis.md) và [HTML](./PA02/Submission/Requirements_Analysis.html) |
-| Yêu cầu nộp PA03 (Design Report) | [Thông báo PA03](./PA03/Material/Thông_báo_PA03.md) và [Template#2-ThietKe-Compact-2019.pdf](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf) |
+| Yêu cầu & thiết kế PA03 (Design Report) | [Thông báo PA03](./PA03/Material/Thông_báo_PA03.md), [Template#2-ThietKe-Compact-2019.pdf](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf), [Design Report PA03](./PA03/Submission/Design_Report.md), [HTML](./PA03/Submission/Design_Report.html) (bản `1.0`, chưa xác nhận nộp/duyệt) và [hồ sơ tổng hợp PA03](./PA03/Submission/README.md) (kèm bộ sơ đồ Figma) |
 | Yêu cầu nộp PA04 (Test Report) | [Thông báo PA04](./PA04/Material/Thông_báo_PA04.md) và [Template#3-KiemThu-Compact.pdf](./PA04/Material/Template%233-KiemThu-Compact.pdf) |
 | Quyết định họp, phân công và mốc công việc | [Hồ sơ họp](./Meetings/README.md), gồm PDF gốc và xác nhận bổ sung |
 | Bối cảnh, dự toán và kế hoạch ban đầu | [Proposal PA01](./PA01/Submission/Project_Proposal.md) và [HTML](./PA01/Submission/Project_Proposal.html) |
@@ -48,14 +48,19 @@ chức năng trong ảnh để thay FR/BR/NFR.
 
 Thông tin lấy trực tiếp từ thông báo LMS và hai biểu mẫu mở ngày 26/11/2026; đây là yêu cầu đợt nộp mới, chưa phải trạng thái hoàn thành hay đã nộp:
 
-- **PA03 — Tài liệu Design Report:** Hạn chót tiêu đề `05/12/2026` (hệ thống LMS đóng lúc `00:00` ngày `06/12/2026`). Nộp `01` `.md` + `01` `.html` visualize từ `.md`; mỗi nhóm `01` thành viên nộp. Nội dung theo [biểu mẫu PA03](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf) gồm Bảng đánh giá thành viên, Mô hình quan niệm, Thiết kế kiến trúc và Thiết kế dữ liệu.
+- **PA03 — Tài liệu Design Report:** Hạn chót tiêu đề `05/12/2026` (hệ thống LMS đóng lúc `00:00` ngày `06/12/2026`). Nộp `01` `.md` + `01` `.html` visualize từ `.md`; mỗi nhóm `01` thành viên nộp. Nội dung theo [biểu mẫu PA03](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf) gồm Bảng đánh giá thành viên, Mô hình quan niệm, Thiết kế kiến trúc và Thiết kế dữ liệu. Hiện đã có `Design_Report.md`, `Design_Report.html` bản `1.0` và bộ 10 sơ đồ thiết kế (9 sơ đồ Figma tại `EER/`, `architecture/`, `logical_ERD/` và sơ đồ luồng RAG `AI_flow/HireUS_RAG_Workflow.png`) tại [PA03/Submission/README.md](./PA03/Submission/README.md) *(chưa xác nhận nộp/duyệt)*.
 - **PA04 — Tài liệu kiểm thử (Test Report):** Hạn chót tiêu đề `12/12/2026` (hệ thống LMS đóng lúc `00:00` ngày `13/12/2026`). Nộp `01` `.md` + `01` `.html` visualize từ `.md`; mỗi nhóm `01` thành viên nộp. Nội dung theo [biểu mẫu PA04](./PA04/Material/Template%233-KiemThu-Compact.pdf) gồm Bảng đánh giá thành viên, Danh sách các test case và Đặc tả `9–10` test case quan trọng nhất.
 
 ## Công nghệ và tình trạng
 
-Next.js, NestJS và PostgreSQL được thống nhất trong họp 12/10. Prisma, dịch vụ AI
-FastAPI trên Kaggle, DeepSeek, mô hình âm thanh Hugging Face và Docker Compose là
-các lựa chọn trong Proposal; tài liệu này không xác nhận chúng đã được tích hợp.
+Next.js và NestJS được thống nhất từ họp 12/10. Phần cơ sở dữ liệu và ORM dự kiến
+dùng Prisma cục bộ trong họp 12/10 và Proposal PA01 nay được nhóm chốt chuyển sang
+**Supabase (nền PostgreSQL)** (dùng `Supabase Database`, `Supabase Auth`, `Supabase Storage`
+và `RLS` qua `@supabase/supabase-js` / `@supabase/ssr`), kết hợp hỗ trợ đồng bộ schema/dữ liệu
+về **PostgreSQL Local** khi phát triển và kiểm thử cục bộ phía Backend theo
+[xác nhận 30/11–01/12](./Meetings/README.md#xác-nhận-bổ-sung-của-dũng--30112026);
+các bài nộp `PA01`–`PA02` giữ nguyên lịch sử, còn tài liệu thiết kế 8 bảng đã có SQL khởi tạo (`SUPABASE_CREATION.sql`), script đồng bộ local (`SUPABASE_PULL_LOCAL.ps1`, PR #7 commit `f2615c2`) và hướng dẫn kết nối/OAuth
+hiện nằm tại `backend/database/` (nhánh `main`; 3 cột mở rộng của `job_opportunities` nằm trên nhánh `origin/cao/job-tracking`, commit `ceec692`). Theo bộ sơ đồ thiết kế PA03 xuất từ Figma (đồng bộ ngày `05/12/2026`, tổng hợp tại [PA03/Submission/README.md](./PA03/Submission/README.md)), kiến trúc tổng thể gồm tầng trình duyệt `Next.js App Router`, máy chủ `NestJS Modular Monolith` (3 lớp: Presentation/API Gateway, Domain Modules + Deterministic Scorers, Data Access & Provider Ports), kho dữ liệu chung `Supabase Cloud` + `PostgreSQL Local Sync`, cùng hạ tầng AI & RAG trên **Kaggle** gồm **Qdrant (`Qdrant Vector Database`)** (Filterable HNSW + Cosine, lọc `canonical_code`, phục vụ RAG cho `Skill Gap` `UC-JM-03`/`FR-JM-23`) và **`FastAPI Speech Services (Local / GPU)`** chạy các mô hình mã nguồn mở từ **Hugging Face Hub** (**`Whisper STT`** bản nháp theo lượt, **`Qwen ASR`** / `Qwen STT` bản chép cuối sau phiên và **`VieNeu TTS`** Việt/Anh — không còn `Zonos`), kết hợp **Google Gemini / DeepSeek API** và các nguồn ngoài (`GitHub`, `Facebook` / `LinkedIn` / `TopCV`). Thiết kế dữ liệu PA03 trên Figma gồm **25 thực thể** EER và **27 bảng quan hệ chuẩn 3NF** theo 5 cụm (bổ sung `cv_documents` tách khỏi `cvs`, 3 cột trích xuất mới trên `job_opportunities`, và cấu trúc 2 tầng bản chép `draft_answer_text`/`final_answer_text` cho `VMI`). Bộ sơ đồ phản ánh thiết kế mới nhất trên Figma; tài liệu này không xác nhận mọi dịch vụ, schema mở rộng hoặc tích hợp ứng dụng đã triển khai hoàn chỉnh.
 
 Kế hoạch ban đầu là 8 tuần, 4 sprint, 8 giờ/người/tuần, tổng 256 người-giờ.
 [Kế hoạch triển khai](./PA01/Team_Decision/Material/HireUS_Implementation_Plan.md)
