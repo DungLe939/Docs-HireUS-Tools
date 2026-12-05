@@ -27,7 +27,7 @@ yêu cầu còn hiệu lực mà code chưa đáp ứng là thiếu sót triển
 | Thông tin | Nguồn |
 | --- | --- |
 | Hành vi hiện tại, FR/BR/NFR, use case | [Phân tích yêu cầu PA02](../../docs/PA02/Submission/Requirements_Analysis.md) và [HTML](../../docs/PA02/Submission/Requirements_Analysis.html); đối chiếu revision nếu có bản mới hơn |
-| Thiết kế quan niệm, kiến trúc và dữ liệu (PA03) | [Design Report PA03](../../docs/PA03/Submission/Design_Report.md), [HTML](../../docs/PA03/Submission/Design_Report.html) (bản `1.0`, chưa xác nhận nộp/duyệt), [README tổng hợp](../../docs/PA03/Submission/README.md) và bộ 10 sơ đồ thiết kế trong `docs/PA03/Submission/images/{EER,architecture,logical_ERD,AI_flow}/`; không thay thế yêu cầu nghiệp vụ PA02 và không chứng minh code/DB đã triển khai hết |
+| Thiết kế quan niệm, kiến trúc và dữ liệu (PA03) | [Design Report PA03](../../docs/PA03/Submission/Design_Report.md), [HTML](../../docs/PA03/Submission/Design_Report.html) (bản `1.0`, chưa xác nhận nộp/duyệt), [README tổng hợp](../../docs/PA03/Submission/README.md) và bộ 11 sơ đồ thiết kế trong `docs/PA03/Submission/images/{EER,architecture,logical_ERD,AI_flow}/`; không thay thế yêu cầu nghiệp vụ PA02 và không chứng minh code/DB đã triển khai hết |
 | Bối cảnh, nhân sự và kế hoạch ban đầu | [Proposal PA01](../../docs/PA01/Submission/Project_Proposal.md) và [HTML](../../docs/PA01/Submission/Project_Proposal.html), theo phạm vi còn áp dụng |
 | Yêu cầu bài nộp | Thông báo và template gốc của giảng viên cho đợt tương ứng (ví dụ [PA03](../../docs/PA03/Material/Thông_báo_PA03.md), [PA04](../../docs/PA04/Material/Thông_báo_PA04.md)) |
 | Diễn biến cuộc họp | [Hồ sơ họp](../../docs/Meetings/README.md), PDF gốc và xác nhận bổ sung của Dũng; không suy ra từ kế hoạch |

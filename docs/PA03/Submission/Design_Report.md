@@ -30,6 +30,8 @@ version: "1.0"
    - [3.3. Kiến trúc phân tầng](#kien-truc-phan-tang)
    - [3.4. Mẫu thiết kế (Design Patterns) và cơ chế đặc biệt](#mau-thiet-ke-dac-biet)
    - [3.5. Workflow kiến trúc AI](#workflow-kien-truc-ai)
+     - [3.5.1. Gợi ý học liệu cho kỹ năng còn thiếu (RAG)](#workflow-rag)
+     - [3.5.2. Phỏng vấn thử bằng giọng nói (VMI)](#workflow-vmi)
 4. [Thiết kế dữ liệu](#thiet-ke-du-lieu)
    - [4.1. Sơ đồ dữ liệu](#so-do-du-lieu)
    - [4.2. Đặc tả dữ liệu](#dac-ta-du-lieu)
@@ -134,6 +136,27 @@ Theo các luồng xử lý (workflow) và sơ đồ kiến trúc của hệ th�
 <a id="workflow-kien-truc-ai"></a>
 
 ### 3.5. Workflow kiến trúc AI
+
+<a id="workflow-rag"></a>
+
+#### 3.5.1. Gợi ý học liệu cho kỹ năng còn thiếu (RAG)
+
+Sơ đồ dưới đây minh họa cụ thể luồng truy xuất học liệu kết hợp kho vector Qdrant (RAG) cho tính năng gợi ý bù đắp kỹ năng còn thiếu.
+
+![Luồng Retrieval-Augmented Generation (RAG) kết hợp Qdrant Vector Database cho phân hệ Skill Gap](./images/AI_flow/HireUS_RAG_Workflow.png)
+
+> *Sơ đồ gốc trên FigJam:* [HireUS Tools — Workflow kiến trúc AI (RAG)](https://www.figma.com/board/5cjp7B1PKDux0HeXxEEoPI/System-Flow?node-id=44-1035)
+
+| Bước xử lý | Thành phần trên sơ đồ | Diễn giải |
+| --- | --- | --- |
+| **1. Chuẩn bị kho vector học liệu** | Knowledge Base, Embedding Model, Vector Database | Hệ thống dùng mô hình embedding để mã hóa tài liệu chính thức, thông tin kỹ năng và hướng dẫn học tập thành vector, rồi lưu các vector vào Qdrant trước khi xử lý truy vấn. |
+| **2. Mã hóa truy vấn kỹ năng thiếu** | User, Application, Embedding Model | Ứng dụng tạo truy vấn từ kỹ năng còn thiếu sau khi đối chiếu CV với JD. Mô hình embedding mã hóa truy vấn thành vector tìm kiếm (Query Vector). |
+| **3. Truy xuất tài liệu phù hợp** | Vector Database (Context) | Qdrant so sánh Query Vector với các vector đã lưu để tìm các vector tương đồng (Similar Vector). Nội dung học liệu tương ứng được truy xuất kèm liên kết nguồn và dùng làm ngữ cảnh (Context). |
+| **4. Tổng hợp gợi ý cho người dùng** | Application, LLM | Ứng dụng kết hợp truy vấn ban đầu với ngữ cảnh học liệu để tạo prompt cho LLM. LLM đề xuất lộ trình học tập và ứng dụng hiển thị kết quả cho người dùng. |
+
+<a id="workflow-vmi"></a>
+
+#### 3.5.2. Phỏng vấn thử bằng giọng nói (VMI)
 
 Sơ đồ dưới đây minh họa luồng dữ liệu đầu vào – mô hình AI – đầu ra cho phân hệ Phỏng vấn thử bằng giọng nói (Voice Mock Interview), tách rõ vòng lặp thời gian thực trong phiên (Real-time) và luồng hậu xử lý chấm điểm sau phiên.
 
