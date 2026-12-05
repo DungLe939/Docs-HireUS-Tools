@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1052" height="636" viewBox="0 0 1052 636">
+<!-- Sơ đồ ERD mức logic (Crow's Foot) phong cách tối giản cho Cụm 3 (Job Tracking) của HireUS Tools — 5 bảng, 29 cột, UK1(user_id, job_id) trên notifications và 7 liên kết. -->
+<rect width="1052" height="636" fill="#ffffff"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
+  .tbl-title { font-size: 13px; font-weight: 700; }
+  .stub-title { font-size: 12px; font-weight: 700; }
+  .stub-tag { font-size: 10px; font-weight: 500; fill: #64748b; }
+  .col-name { font-size: 11.5px; fill: #1e293b; }
+  .col-name-pk { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+  .col-type { font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace; font-size: 10.5px; fill: #64748b; }
+  .key-lbl { font-size: 9.8px; font-weight: 700; letter-spacing: 0.2px; }
+  .footnote { font-size: 11px; fill: #64748b; }
+</style>
+<!-- Bảng tham chiếu ngoại cụm siêu gọn (2 dòng) tới users của Cụm 0 -->
+<g id="table-users" data-table="users" data-mode="stub">
+  <rect x="36" y="279" width="166" height="54" rx="6" fill="#ffffff" stroke="#56b4ac" stroke-width="1.25" stroke-dasharray="4.5 3"/>
+  <path d="M 42 279.6 L 196 279.6 Q 201.4 279.6 201.4 285 L 201.4 305 L 36.6 305 L 36.6 285 Q 36.6 279.6 42 279.6 Z" fill="#f0fdfa"/>
+  <line x1="37" y1="305" x2="201" y2="305" stroke="#b5ece4" stroke-width="0.9"/>
+  <text x="47" y="296.2" class="stub-title" fill="#134e4a">users</text>
+  <text x="191" y="295.8" text-anchor="end" class="stub-tag">Cụm 0</text>
+  <text x="47" y="321" class="col-name-pk">id</text>
+  <text x="90" y="321" class="col-type">uuid</text>
+  <text x="191" y="321" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+</g>
+<!-- 5 bảng chi tiết thuộc Cụm 3: Job Tracking (29 cột chuẩn FigJam + UK1 notifications) -->
+<g id="table-users_follow" data-table="users_follow" data-mode="detailed">
+  <rect x="276" y="36" width="332" height="136" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 282 36.5 L 602 36.5 Q 607.5 36.5 607.5 42 L 607.5 70 L 276.5 70 L 276.5 42 Q 276.5 36.5 282 36.5 Z" fill="#fffbeb"/>
+  <path d="M 280 36.5 L 604 36.5 Q 607.5 36.5 607.5 40 L 276.5 40 Q 276.5 36.5 280 36.5 Z" fill="#d97706"/>
+  <line x1="276" y1="70" x2="608" y2="70" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="288" y="58.5" class="tbl-title" fill="#78350f">users_follow</text>
+  <text x="288" y="86.1" class="col-name-pk">user_id</text>
+  <text x="460" y="86.1" class="col-type">uuid</text>
+  <text x="596" y="86.1" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="286" y1="94" x2="598" y2="94" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="110.1" class="col-name-pk">source_id</text>
+  <text x="460" y="110.1" class="col-type">uuid</text>
+  <text x="596" y="110.1" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="286" y1="118" x2="598" y2="118" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="134.1" class="col-name">status</text>
+  <text x="460" y="134.1" class="col-type">varchar</text>
+  <line x1="286" y1="142" x2="598" y2="142" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="158.1" class="col-name">followed_at</text>
+  <text x="460" y="158.1" class="col-type">timestamptz</text>
+  <rect x="276" y="36" width="332" height="136" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<g id="table-users_saved_posts" data-table="users_saved_posts" data-mode="detailed">
+  <rect x="276" y="250" width="332" height="112" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 282 250.5 L 602 250.5 Q 607.5 250.5 607.5 256 L 607.5 284 L 276.5 284 L 276.5 256 Q 276.5 250.5 282 250.5 Z" fill="#fffbeb"/>
+  <path d="M 280 250.5 L 604 250.5 Q 607.5 250.5 607.5 254 L 276.5 254 Q 276.5 250.5 280 250.5 Z" fill="#d97706"/>
+  <line x1="276" y1="284" x2="608" y2="284" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="288" y="272.5" class="tbl-title" fill="#78350f">users_saved_posts</text>
+  <text x="288" y="300.1" class="col-name-pk">user_id</text>
+  <text x="460" y="300.1" class="col-type">uuid</text>
+  <text x="596" y="300.1" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="286" y1="308" x2="598" y2="308" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="324.1" class="col-name-pk">job_id</text>
+  <text x="460" y="324.1" class="col-type">uuid</text>
+  <text x="596" y="324.1" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="286" y1="332" x2="598" y2="332" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="348.1" class="col-name">saved_at</text>
+  <text x="460" y="348.1" class="col-type">timestamptz</text>
+  <rect x="276" y="250" width="332" height="112" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<g id="table-notifications" data-table="notifications" data-mode="detailed">
+  <rect x="276" y="414" width="332" height="160" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 282 414.5 L 602 414.5 Q 607.5 414.5 607.5 420 L 607.5 448 L 276.5 448 L 276.5 420 Q 276.5 414.5 282 414.5 Z" fill="#fffbeb"/>
+  <path d="M 280 414.5 L 604 414.5 Q 607.5 414.5 607.5 418 L 276.5 418 Q 276.5 414.5 280 414.5 Z" fill="#d97706"/>
+  <line x1="276" y1="448" x2="608" y2="448" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="288" y="436.5" class="tbl-title" fill="#78350f">notifications</text>
+  <text x="288" y="464.1" class="col-name-pk">id</text>
+  <text x="460" y="464.1" class="col-type">uuid</text>
+  <text x="596" y="464.1" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+  <line x1="286" y1="472" x2="598" y2="472" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="488.1" class="col-name">user_id</text>
+  <text x="460" y="488.1" class="col-type">uuid</text>
+  <text x="596" y="488.1" text-anchor="end" class="key-lbl"><tspan fill="#1d4ed8">FK</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#6d28d9">UK1</tspan></text>
+  <line x1="286" y1="496" x2="598" y2="496" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="512.1" class="col-name">job_id</text>
+  <text x="460" y="512.1" class="col-type">uuid</text>
+  <text x="596" y="512.1" text-anchor="end" class="key-lbl"><tspan fill="#1d4ed8">FK</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#6d28d9">UK1</tspan></text>
+  <line x1="286" y1="520" x2="598" y2="520" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="536.1" class="col-name">created_at</text>
+  <text x="460" y="536.1" class="col-type">timestamptz</text>
+  <line x1="286" y1="544" x2="598" y2="544" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="560.1" class="col-name">read_at</text>
+  <text x="460" y="560.1" class="col-type">timestamptz</text>
+  <rect x="276" y="414" width="332" height="160" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<g id="table-job_sources" data-table="job_sources" data-mode="detailed">
+  <rect x="684" y="36" width="332" height="160" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 690 36.5 L 1010 36.5 Q 1015.5 36.5 1015.5 42 L 1015.5 70 L 684.5 70 L 684.5 42 Q 684.5 36.5 690 36.5 Z" fill="#fffbeb"/>
+  <path d="M 688 36.5 L 1012 36.5 Q 1015.5 36.5 1015.5 40 L 684.5 40 Q 684.5 36.5 688 36.5 Z" fill="#d97706"/>
+  <line x1="684" y1="70" x2="1016" y2="70" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="696" y="58.5" class="tbl-title" fill="#78350f">job_sources</text>
+  <text x="696" y="86.1" class="col-name-pk">id</text>
+  <text x="868" y="86.1" class="col-type">uuid</text>
+  <text x="1004" y="86.1" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+  <line x1="694" y1="94" x2="1006" y2="94" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="110.1" class="col-name">name</text>
+  <text x="868" y="110.1" class="col-type">varchar</text>
+  <line x1="694" y1="118" x2="1006" y2="118" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="134.1" class="col-name">source</text>
+  <text x="868" y="134.1" class="col-type">varchar</text>
+  <line x1="694" y1="142" x2="1006" y2="142" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="158.1" class="col-name">url</text>
+  <text x="868" y="158.1" class="col-type">text</text>
+  <text x="1004" y="158.1" text-anchor="end" class="key-lbl"><tspan fill="#6d28d9">UK</tspan></text>
+  <line x1="694" y1="166" x2="1006" y2="166" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="182.1" class="col-name">access_status</text>
+  <text x="868" y="182.1" class="col-type">varchar</text>
+  <rect x="684" y="36" width="332" height="160" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<g id="table-job_opportunities" data-table="job_opportunities" data-mode="detailed">
+  <rect x="684" y="256" width="332" height="328" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 690 256.5 L 1010 256.5 Q 1015.5 256.5 1015.5 262 L 1015.5 290 L 684.5 290 L 684.5 262 Q 684.5 256.5 690 256.5 Z" fill="#fffbeb"/>
+  <path d="M 688 256.5 L 1012 256.5 Q 1015.5 256.5 1015.5 260 L 684.5 260 Q 684.5 256.5 688 256.5 Z" fill="#d97706"/>
+  <line x1="684" y1="290" x2="1016" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="696" y="278.5" class="tbl-title" fill="#78350f">job_opportunities</text>
+  <text x="696" y="306.1" class="col-name-pk">id</text>
+  <text x="868" y="306.1" class="col-type">uuid</text>
+  <text x="1004" y="306.1" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+  <line x1="694" y1="314" x2="1006" y2="314" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="330.1" class="col-name">source_id</text>
+  <text x="868" y="330.1" class="col-type">uuid</text>
+  <text x="1004" y="330.1" text-anchor="end" class="key-lbl"><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="694" y1="338" x2="1006" y2="338" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="354.1" class="col-name">url</text>
+  <text x="868" y="354.1" class="col-type">text</text>
+  <text x="1004" y="354.1" text-anchor="end" class="key-lbl"><tspan fill="#6d28d9">UK</tspan></text>
+  <line x1="694" y1="362" x2="1006" y2="362" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="378.1" class="col-name">title</text>
+  <text x="868" y="378.1" class="col-type">varchar</text>
+  <line x1="694" y1="386" x2="1006" y2="386" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="402.1" class="col-name">raw_content</text>
+  <text x="868" y="402.1" class="col-type">text</text>
+  <line x1="694" y1="410" x2="1006" y2="410" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="426.1" class="col-name">locations</text>
+  <text x="868" y="426.1" class="col-type">jsonb</text>
+  <line x1="694" y1="434" x2="1006" y2="434" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="450.1" class="col-name">requirements</text>
+  <text x="868" y="450.1" class="col-type">text</text>
+  <line x1="694" y1="458" x2="1006" y2="458" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="474.1" class="col-name">deadline_at</text>
+  <text x="868" y="474.1" class="col-type">timestamptz</text>
+  <line x1="694" y1="482" x2="1006" y2="482" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="498.1" class="col-name">published_at</text>
+  <text x="868" y="498.1" class="col-type">timestamptz</text>
+  <line x1="694" y1="506" x2="1006" y2="506" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="522.1" class="col-name">required_skills</text>
+  <text x="868" y="522.1" class="col-type">text[]</text>
+  <line x1="694" y1="530" x2="1006" y2="530" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="546.1" class="col-name">min_experience_months</text>
+  <text x="868" y="546.1" class="col-type">integer</text>
+  <line x1="694" y1="554" x2="1006" y2="554" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="570.1" class="col-name">education_requirement</text>
+  <text x="868" y="570.1" class="col-type">text</text>
+  <rect x="684" y="256" width="332" height="328" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<!-- 7 mối liên kết Crow's Foot (4 nội cụm + 3 xuyên cụm từ users, 0 giao cắt) -->
+<g class="connector" data-from="users" data-to="users_follow" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 119 279 L 119 110 Q 119 104 125 104 L 276 104" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <line x1="113.8" y1="273.5" x2="124.2" y2="273.5" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="113.8" y1="269" x2="124.2" y2="269" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="104" x2="276" y2="98" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="104" x2="276" y2="110" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="257.5" cy="104" r="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="users" data-to="users_saved_posts" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 202 306 L 276 306" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <line x1="207.5" y1="300.8" x2="207.5" y2="311.2" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="212" y1="300.8" x2="212" y2="311.2" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="306" x2="276" y2="300" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="306" x2="276" y2="312" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="257.5" cy="306" r="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="users" data-to="notifications" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 119 333 L 119 488 Q 119 494 125 494 L 276 494" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <line x1="124.2" y1="338.5" x2="113.8" y2="338.5" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="124.2" y1="343" x2="113.8" y2="343" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="494" x2="276" y2="488" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="494" x2="276" y2="500" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="257.5" cy="494" r="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="job_sources" data-to="users_follow" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 684 104 L 608 104" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="678.5" y1="109.2" x2="678.5" y2="98.8" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="674" y1="109.2" x2="674" y2="98.8" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="619" y1="104" x2="608" y2="110" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="619" y1="104" x2="608" y2="98" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="626.5" cy="104" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="job_sources" data-to="job_opportunities" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 850 196 L 850 256" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="855.2" y1="201.5" x2="844.8" y2="201.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="855.2" y1="206" x2="844.8" y2="206" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="850" y1="245" x2="856" y2="256" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="850" y1="245" x2="844" y2="256" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="850" cy="237.5" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="job_opportunities" data-to="users_saved_posts" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 684 306 L 608 306" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="678.5" y1="311.2" x2="678.5" y2="300.8" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="674" y1="311.2" x2="674" y2="300.8" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="619" y1="306" x2="608" y2="312" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="619" y1="306" x2="608" y2="300" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="626.5" cy="306" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="job_opportunities" data-to="notifications" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 684 494 L 608 494" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="678.5" y1="499.2" x2="678.5" y2="488.8" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="674" y1="499.2" x2="674" y2="488.8" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="619" y1="494" x2="608" y2="500" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="619" y1="494" x2="608" y2="488" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="626.5" cy="494" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+</g>
+<!-- Ghi chú 1 dòng giải thích khóa duy nhất ghép UK1 trên notifications -->
+<text x="36" y="616" class="footnote">UK1: notifications UNIQUE(user_id, job_id)</text>
+</svg>

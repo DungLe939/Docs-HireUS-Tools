@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1052" height="862" viewBox="0 0 1052 862">
+<!-- Sơ đồ ERD mức logic (Crow's Foot) phong cách tối giản cho Cụm 4 (Voice Mock Interview) của HireUS Tools — 5 bảng, 49 cột, UK1(session_id, turn_order) trên interview_turns và 6 liên kết. -->
+<rect width="1052" height="862" fill="#ffffff"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; }
+  .tbl-title { font-size: 13px; font-weight: 700; }
+  .stub-title { font-size: 12px; font-weight: 700; }
+  .stub-tag { font-size: 10px; font-weight: 500; fill: #64748b; }
+  .col-name { font-size: 11.5px; fill: #1e293b; }
+  .col-name-pk { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+  .col-type { font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace; font-size: 10.5px; fill: #64748b; }
+  .key-lbl { font-size: 9.8px; font-weight: 700; letter-spacing: 0.2px; }
+  .footnote { font-size: 11px; fill: #64748b; }
+</style>
+<!-- 2 bảng tham chiếu ngoại cụm siêu gọn (2 dòng) tới users (Cụm 0) và cvs (Cụm 1) -->
+<g id="table-users" data-table="users" data-mode="stub">
+  <rect x="36" y="78" width="166" height="54" rx="6" fill="#ffffff" stroke="#56b4ac" stroke-width="1.25" stroke-dasharray="4.5 3"/>
+  <path d="M 42 78.6 L 196 78.6 Q 201.4 78.6 201.4 84 L 201.4 104 L 36.6 104 L 36.6 84 Q 36.6 78.6 42 78.6 Z" fill="#f0fdfa"/>
+  <line x1="37" y1="104" x2="201" y2="104" stroke="#b5ece4" stroke-width="0.9"/>
+  <text x="47" y="95.2" class="stub-title" fill="#134e4a">users</text>
+  <text x="191" y="94.8" text-anchor="end" class="stub-tag">Cụm 0</text>
+  <text x="47" y="120" class="col-name-pk">id</text>
+  <text x="90" y="120" class="col-type">uuid</text>
+  <text x="191" y="120" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+</g>
+<g id="table-cvs" data-table="cvs" data-mode="stub">
+  <rect x="36" y="168" width="166" height="54" rx="6" fill="#ffffff" stroke="#5cbf80" stroke-width="1.25" stroke-dasharray="4.5 3"/>
+  <path d="M 42 168.6 L 196 168.6 Q 201.4 168.6 201.4 174 L 201.4 194 L 36.6 194 L 36.6 174 Q 36.6 168.6 42 168.6 Z" fill="#f0fdf4"/>
+  <line x1="37" y1="194" x2="201" y2="194" stroke="#bfecc9" stroke-width="0.9"/>
+  <text x="47" y="185.2" class="stub-title" fill="#14532d">cvs</text>
+  <text x="191" y="184.8" text-anchor="end" class="stub-tag">Cụm 1</text>
+  <text x="47" y="210" class="col-name-pk">id</text>
+  <text x="90" y="210" class="col-type">uuid</text>
+  <text x="191" y="210" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+</g>
+<!-- 5 bảng chi tiết thuộc Cụm 4: Voice Mock Interview (49 cột chuẩn FigJam + UK1 interview_turns) -->
+<g id="table-interview_sessions" data-table="interview_sessions" data-mode="detailed">
+  <rect x="276" y="36" width="332" height="362" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 282 36.5 L 602 36.5 Q 607.5 36.5 607.5 42 L 607.5 70 L 276.5 70 L 276.5 42 Q 276.5 36.5 282 36.5 Z" fill="#f5f3ff"/>
+  <path d="M 280 36.5 L 604 36.5 Q 607.5 36.5 607.5 40 L 276.5 40 Q 276.5 36.5 280 36.5 Z" fill="#7c3aed"/>
+  <line x1="276" y1="70" x2="608" y2="70" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="288" y="58.5" class="tbl-title" fill="#4c1d95">interview_sessions</text>
+  <text x="288" y="85.4" class="col-name-pk">id</text>
+  <text x="460" y="85.4" class="col-type">uuid</text>
+  <text x="596" y="85.4" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+  <line x1="286" y1="93" x2="598" y2="93" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="108.4" class="col-name">user_id</text>
+  <text x="460" y="108.4" class="col-type">uuid</text>
+  <text x="596" y="108.4" text-anchor="end" class="key-lbl"><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="286" y1="116" x2="598" y2="116" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="131.4" class="col-name">source_cv_id</text>
+  <text x="460" y="131.4" class="col-type">uuid</text>
+  <text x="596" y="131.4" text-anchor="end" class="key-lbl"><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="286" y1="139" x2="598" y2="139" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="154.4" class="col-name">cv_snapshot</text>
+  <text x="460" y="154.4" class="col-type">jsonb</text>
+  <line x1="286" y1="162" x2="598" y2="162" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="177.4" class="col-name">position</text>
+  <text x="460" y="177.4" class="col-type">varchar</text>
+  <line x1="286" y1="185" x2="598" y2="185" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="200.4" class="col-name">level</text>
+  <text x="460" y="200.4" class="col-type">varchar</text>
+  <line x1="286" y1="208" x2="598" y2="208" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="223.4" class="col-name">language</text>
+  <text x="460" y="223.4" class="col-type">varchar</text>
+  <line x1="286" y1="231" x2="598" y2="231" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="246.4" class="col-name">target_question_count</text>
+  <text x="460" y="246.4" class="col-type">smallint</text>
+  <line x1="286" y1="254" x2="598" y2="254" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="269.4" class="col-name">status</text>
+  <text x="460" y="269.4" class="col-type">varchar</text>
+  <line x1="286" y1="277" x2="598" y2="277" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="292.4" class="col-name">interview_plan</text>
+  <text x="460" y="292.4" class="col-type">jsonb</text>
+  <line x1="286" y1="300" x2="598" y2="300" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="315.4" class="col-name">pending_next_question</text>
+  <text x="460" y="315.4" class="col-type">boolean</text>
+  <line x1="286" y1="323" x2="598" y2="323" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="338.4" class="col-name">created_at</text>
+  <text x="460" y="338.4" class="col-type">timestamptz</text>
+  <line x1="286" y1="346" x2="598" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="361.4" class="col-name">started_at</text>
+  <text x="460" y="361.4" class="col-type">timestamptz</text>
+  <line x1="286" y1="369" x2="598" y2="369" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="384.4" class="col-name">ended_at</text>
+  <text x="460" y="384.4" class="col-type">timestamptz</text>
+  <rect x="276" y="36" width="332" height="362" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<g id="table-interview_reports" data-table="interview_reports" data-mode="detailed">
+  <rect x="276" y="462" width="332" height="316" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 282 462.5 L 602 462.5 Q 607.5 462.5 607.5 468 L 607.5 496 L 276.5 496 L 276.5 468 Q 276.5 462.5 282 462.5 Z" fill="#f5f3ff"/>
+  <path d="M 280 462.5 L 604 462.5 Q 607.5 462.5 607.5 466 L 276.5 466 Q 276.5 462.5 280 462.5 Z" fill="#7c3aed"/>
+  <line x1="276" y1="496" x2="608" y2="496" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="288" y="484.5" class="tbl-title" fill="#4c1d95">interview_reports</text>
+  <text x="288" y="511.4" class="col-name-pk">session_id</text>
+  <text x="460" y="511.4" class="col-type">uuid</text>
+  <text x="596" y="511.4" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="286" y1="519" x2="598" y2="519" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="534.4" class="col-name">technical_score</text>
+  <text x="460" y="534.4" class="col-type">numeric</text>
+  <line x1="286" y1="542" x2="598" y2="542" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="557.4" class="col-name">problem_solving_score</text>
+  <text x="460" y="557.4" class="col-type">numeric</text>
+  <line x1="286" y1="565" x2="598" y2="565" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="580.4" class="col-name">communication_score</text>
+  <text x="460" y="580.4" class="col-type">numeric</text>
+  <line x1="286" y1="588" x2="598" y2="588" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="603.4" class="col-name">overall_score</text>
+  <text x="460" y="603.4" class="col-type">numeric</text>
+  <line x1="286" y1="611" x2="598" y2="611" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="626.4" class="col-name">band</text>
+  <text x="460" y="626.4" class="col-type">varchar</text>
+  <line x1="286" y1="634" x2="598" y2="634" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="649.4" class="col-name">strengths</text>
+  <text x="460" y="649.4" class="col-type">jsonb</text>
+  <line x1="286" y1="657" x2="598" y2="657" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="672.4" class="col-name">knowledge_gaps</text>
+  <text x="460" y="672.4" class="col-type">jsonb</text>
+  <line x1="286" y1="680" x2="598" y2="680" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="695.4" class="col-name">suggested_answers</text>
+  <text x="460" y="695.4" class="col-type">jsonb</text>
+  <line x1="286" y1="703" x2="598" y2="703" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="718.4" class="col-name">review_topics</text>
+  <text x="460" y="718.4" class="col-type">jsonb</text>
+  <line x1="286" y1="726" x2="598" y2="726" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="741.4" class="col-name">recommendation</text>
+  <text x="460" y="741.4" class="col-type">text</text>
+  <line x1="286" y1="749" x2="598" y2="749" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="288" y="764.4" class="col-name">created_at</text>
+  <text x="460" y="764.4" class="col-type">timestamptz</text>
+  <rect x="276" y="462" width="332" height="316" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<g id="table-interview_turns" data-table="interview_turns" data-mode="detailed">
+  <rect x="684" y="36" width="332" height="362" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 690 36.5 L 1010 36.5 Q 1015.5 36.5 1015.5 42 L 1015.5 70 L 684.5 70 L 684.5 42 Q 684.5 36.5 690 36.5 Z" fill="#f5f3ff"/>
+  <path d="M 688 36.5 L 1012 36.5 Q 1015.5 36.5 1015.5 40 L 684.5 40 Q 684.5 36.5 688 36.5 Z" fill="#7c3aed"/>
+  <line x1="684" y1="70" x2="1016" y2="70" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="696" y="58.5" class="tbl-title" fill="#4c1d95">interview_turns</text>
+  <text x="696" y="85.4" class="col-name-pk">id</text>
+  <text x="868" y="85.4" class="col-type">uuid</text>
+  <text x="1004" y="85.4" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+  <line x1="694" y1="93" x2="1006" y2="93" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="108.4" class="col-name">session_id</text>
+  <text x="868" y="108.4" class="col-type">uuid</text>
+  <text x="1004" y="108.4" text-anchor="end" class="key-lbl"><tspan fill="#1d4ed8">FK</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#6d28d9">UK1</tspan></text>
+  <line x1="694" y1="116" x2="1006" y2="116" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="131.4" class="col-name">source_question_id</text>
+  <text x="868" y="131.4" class="col-type">uuid</text>
+  <text x="1004" y="131.4" text-anchor="end" class="key-lbl"><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="694" y1="139" x2="1006" y2="139" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="154.4" class="col-name">turn_order</text>
+  <text x="868" y="154.4" class="col-type">int</text>
+  <text x="1004" y="154.4" text-anchor="end" class="key-lbl"><tspan fill="#6d28d9">UK1</tspan></text>
+  <line x1="694" y1="162" x2="1006" y2="162" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="177.4" class="col-name">stage</text>
+  <text x="868" y="177.4" class="col-type">varchar</text>
+  <line x1="694" y1="185" x2="1006" y2="185" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="200.4" class="col-name">question_text</text>
+  <text x="868" y="200.4" class="col-type">text</text>
+  <line x1="694" y1="208" x2="1006" y2="208" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="223.4" class="col-name">draft_answer_text</text>
+  <text x="868" y="223.4" class="col-type">text</text>
+  <line x1="694" y1="231" x2="1006" y2="231" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="246.4" class="col-name">final_answer_text</text>
+  <text x="868" y="246.4" class="col-type">text</text>
+  <line x1="694" y1="254" x2="1006" y2="254" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="269.4" class="col-name">audio_storage_path</text>
+  <text x="868" y="269.4" class="col-type">text</text>
+  <line x1="694" y1="277" x2="1006" y2="277" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="292.4" class="col-name">elapsed_seconds</text>
+  <text x="868" y="292.4" class="col-type">numeric</text>
+  <line x1="694" y1="300" x2="1006" y2="300" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="315.4" class="col-name">timed_out</text>
+  <text x="868" y="315.4" class="col-type">boolean</text>
+  <line x1="694" y1="323" x2="1006" y2="323" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="338.4" class="col-name">cv_based</text>
+  <text x="868" y="338.4" class="col-type">boolean</text>
+  <line x1="694" y1="346" x2="1006" y2="346" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="361.4" class="col-name">asked_at</text>
+  <text x="868" y="361.4" class="col-type">timestamptz</text>
+  <line x1="694" y1="369" x2="1006" y2="369" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="384.4" class="col-name">answered_at</text>
+  <text x="868" y="384.4" class="col-type">timestamptz</text>
+  <rect x="684" y="36" width="332" height="362" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<g id="table-interview_questions" data-table="interview_questions" data-mode="detailed">
+  <rect x="684" y="462" width="332" height="155" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 690 462.5 L 1010 462.5 Q 1015.5 462.5 1015.5 468 L 1015.5 496 L 684.5 496 L 684.5 468 Q 684.5 462.5 690 462.5 Z" fill="#f5f3ff"/>
+  <path d="M 688 462.5 L 1012 462.5 Q 1015.5 462.5 1015.5 466 L 684.5 466 Q 684.5 462.5 688 462.5 Z" fill="#7c3aed"/>
+  <line x1="684" y1="496" x2="1016" y2="496" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="696" y="484.5" class="tbl-title" fill="#4c1d95">interview_questions</text>
+  <text x="696" y="511.4" class="col-name-pk">id</text>
+  <text x="868" y="511.4" class="col-type">uuid</text>
+  <text x="1004" y="511.4" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+  <line x1="694" y1="519" x2="1006" y2="519" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="534.4" class="col-name">source_id</text>
+  <text x="868" y="534.4" class="col-type">uuid</text>
+  <text x="1004" y="534.4" text-anchor="end" class="key-lbl"><tspan fill="#1d4ed8">FK</tspan></text>
+  <line x1="694" y1="542" x2="1006" y2="542" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="557.4" class="col-name">content_eng</text>
+  <text x="868" y="557.4" class="col-type">text</text>
+  <line x1="694" y1="565" x2="1006" y2="565" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="580.4" class="col-name">content_vie</text>
+  <text x="868" y="580.4" class="col-type">text</text>
+  <line x1="694" y1="588" x2="1006" y2="588" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="603.4" class="col-name">question_tag</text>
+  <text x="868" y="603.4" class="col-type">jsonb</text>
+  <rect x="684" y="462" width="332" height="155" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<g id="table-interview_question_providers" data-table="interview_question_providers" data-mode="detailed">
+  <rect x="684" y="677" width="332" height="132" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <path d="M 690 677.5 L 1010 677.5 Q 1015.5 677.5 1015.5 683 L 1015.5 711 L 684.5 711 L 684.5 683 Q 684.5 677.5 690 677.5 Z" fill="#f5f3ff"/>
+  <path d="M 688 677.5 L 1012 677.5 Q 1015.5 677.5 1015.5 681 L 684.5 681 Q 684.5 677.5 688 677.5 Z" fill="#7c3aed"/>
+  <line x1="684" y1="711" x2="1016" y2="711" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="696" y="699.5" class="tbl-title" fill="#4c1d95">interview_question_providers</text>
+  <text x="696" y="726.4" class="col-name-pk">id</text>
+  <text x="868" y="726.4" class="col-type">uuid</text>
+  <text x="1004" y="726.4" text-anchor="end" class="key-lbl"><tspan fill="#b45309">PK</tspan></text>
+  <line x1="694" y1="734" x2="1006" y2="734" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="749.4" class="col-name">name</text>
+  <text x="868" y="749.4" class="col-type">text</text>
+  <line x1="694" y1="757" x2="1006" y2="757" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="772.4" class="col-name">url</text>
+  <text x="868" y="772.4" class="col-type">text</text>
+  <text x="1004" y="772.4" text-anchor="end" class="key-lbl"><tspan fill="#6d28d9">UK</tspan></text>
+  <line x1="694" y1="780" x2="1006" y2="780" stroke="#f1f5f9" stroke-width="0.9"/>
+  <text x="696" y="795.4" class="col-name">license</text>
+  <text x="868" y="795.4" class="col-type">text</text>
+  <rect x="684" y="677" width="332" height="132" rx="6" fill="none" stroke="#cbd5e1" stroke-width="1.15"/>
+</g>
+<!-- 6 mối liên kết Crow's Foot (4 nội cụm + 2 xuyên cụm, 100% đường thẳng không giao cắt) -->
+<g class="connector" data-from="users" data-to="interview_sessions" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 202 105 L 276 105" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <line x1="207.5" y1="99.8" x2="207.5" y2="110.2" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="212" y1="99.8" x2="212" y2="110.2" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="105" x2="276" y2="99" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="105" x2="276" y2="111" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="257.5" cy="105" r="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="cvs" data-to="interview_sessions" data-start-cap="ERD_ZERO_OR_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 202 195 L 276 195" fill="none" stroke="#16a34a" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3.5"/>
+  <line x1="207.5" y1="189.8" x2="207.5" y2="200.2" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="216" cy="195" r="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <line x1="265" y1="195" x2="276" y2="189" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="265" y1="195" x2="276" y2="201" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="257.5" cy="195" r="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="interview_sessions" data-to="interview_reports" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_ONE">
+  <path d="M 442 398 L 442 462" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="447.2" y1="403.5" x2="436.8" y2="403.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="447.2" y1="408" x2="436.8" y2="408" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="436.8" y1="456.5" x2="447.2" y2="456.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="442" cy="448" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="interview_sessions" data-to="interview_turns" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 608 217 L 684 217" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="613.5" y1="211.8" x2="613.5" y2="222.2" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="618" y1="211.8" x2="618" y2="222.2" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="673" y1="217" x2="684" y2="211" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="673" y1="217" x2="684" y2="223" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="665.5" cy="217" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="interview_questions" data-to="interview_turns" data-start-cap="ERD_ZERO_OR_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 850 462 L 850 398" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="844.8" y1="456.5" x2="855.2" y2="456.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="850" cy="448" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <line x1="850" y1="409" x2="844" y2="398" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="850" y1="409" x2="856" y2="398" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="850" cy="416.5" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+</g>
+<g class="connector" data-from="interview_question_providers" data-to="interview_questions" data-start-cap="ERD_EXACTLY_ONE" data-end-cap="ERD_ZERO_OR_MORE">
+  <path d="M 850 677 L 850 617" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="844.8" y1="671.5" x2="855.2" y2="671.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="844.8" y1="667" x2="855.2" y2="667" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="850" y1="628" x2="844" y2="617" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="850" y1="628" x2="856" y2="617" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="850" cy="635.5" r="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+</g>
+<!-- Ghi chú 1 dòng giải thích khóa duy nhất ghép UK1 trên interview_turns -->
+<text x="36" y="842" class="footnote">UK1: interview_turns UNIQUE(session_id, turn_order)</text>
+</svg>

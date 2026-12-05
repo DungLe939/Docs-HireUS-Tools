@@ -8,7 +8,7 @@
 | --- | --- |
 | Tổng quan, công nghệ và phân công hiện tại | [Bối cảnh dự án](./docs/PROJECT_CONTEXT.md) |
 | Hành vi và tiêu chí của bốn phân hệ | [Phân tích yêu cầu PA02](./docs/PA02/Submission/Requirements_Analysis.md), [HTML](./docs/PA02/Submission/Requirements_Analysis.html) và [ghi chú phạm vi](./docs/PA02/Submission/README.md) |
-| Đề bài & biểu mẫu PA03 (Design Report) | [Thông báo PA03](./docs/PA03/Material/Thông_báo_PA03.md) và [Template#2-ThietKe-Compact-2019.pdf](./docs/PA03/Material/Template%232-ThietKe-Compact-2019.pdf) |
+| Đề bài, biểu mẫu & thiết kế PA03 (Design Report) | [Thông báo PA03](./docs/PA03/Material/Thông_báo_PA03.md), [Template#2-ThietKe-Compact-2019.pdf](./docs/PA03/Material/Template%232-ThietKe-Compact-2019.pdf), [Design Report PA03](./docs/PA03/Submission/Design_Report.md), [HTML](./docs/PA03/Submission/Design_Report.html) (bản `1.0`, chưa xác nhận nộp/duyệt) và [hồ sơ tổng hợp PA03](./docs/PA03/Submission/README.md) (kèm bộ sơ đồ Figma) |
 | Đề bài & biểu mẫu PA04 (Test Report) | [Thông báo PA04](./docs/PA04/Material/Thông_báo_PA04.md) và [Template#3-KiemThu-Compact.pdf](./docs/PA04/Material/Template%233-KiemThu-Compact.pdf) |
 | Quyết định họp và PDF gốc | [Hồ sơ họp](./docs/Meetings/README.md) |
 | Mốc công việc và trạng thái có nguồn | [Timeline](./docs/WEEKLY_TIMELINE.md) |
@@ -30,6 +30,7 @@ biên bản ghi quyết định và giao việc. Kế hoạch hoặc ảnh proto
 - `docs/PA01/`: thông báo/template, bài mẫu, Proposal và các bản ghi đầu dự án.
 - `docs/PA02/Submission/`: báo cáo đã chuẩn hóa; `Team Decision/` giữ bài nguồn thành viên.
 - `docs/PA03/Material/`: đề bài LMS, ảnh chụp thông báo và PDF biểu mẫu Design Report (`Template#2-ThietKe-Compact-2019.pdf`).
+- `docs/PA03/Submission/`: hồ sơ Design Report bản `1.0` (`Design_Report.md` và `Design_Report.html`, chưa xác nhận nộp/duyệt), [README tổng hợp](./docs/PA03/Submission/README.md) và bộ 10 sơ đồ thiết kế (9 sơ đồ Figma tại `images/{EER,architecture,logical_ERD}/` và sơ đồ luồng RAG `images/AI_flow/HireUS_RAG_Workflow.png`) cùng chữ ký tại `images/chu_ky/`.
 - `docs/PA04/Material/`: đề bài LMS, ảnh chụp thông báo và PDF biểu mẫu Test Report (`Template#3-KiemThu-Compact.pdf`).
 - `docs/Meetings/`: mục lục họp, biên bản bổ sung và PDF gốc; hai biên bản đầu vẫn ở PA01.
 - `.agents/`: skills và script dùng chung, được giữ trong Git.

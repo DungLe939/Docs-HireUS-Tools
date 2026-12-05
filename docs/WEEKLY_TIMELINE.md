@@ -1,7 +1,7 @@
 # Tiến độ và các mốc dự án
 
-> Cập nhật 30/11/2026. Nguồn: [hồ sơ họp](./Meetings/README.md),
-> [Proposal PA01](./PA01/Submission/Project_Proposal.md), [đặc tả PA02](./PA02/Submission/Requirements_Analysis.md) và thông báo LMS cho [PA03](./PA03/Material/Thông_báo_PA03.md), [PA04](./PA04/Material/Thông_báo_PA04.md).
+> Cập nhật 05/12/2026. Nguồn: [hồ sơ họp](./Meetings/README.md),
+> [Proposal PA01](./PA01/Submission/Project_Proposal.md), [đặc tả PA02](./PA02/Submission/Requirements_Analysis.md), [hồ sơ thiết kế PA03](./PA03/Submission/README.md) ([Design Report bản `1.0`](./PA03/Submission/Design_Report.md)) và thông báo LMS cho [PA03](./PA03/Material/Thông_báo_PA03.md), [PA04](./PA04/Material/Thông_báo_PA04.md).
 
 ## Các mốc có căn cứ
 
@@ -19,7 +19,11 @@
 | 15/11/2026, 23:59 | Hạn thực hiện tính năng theo epic riêng. | Deadline được giao trong họp 05; chưa xác nhận hoàn thành |
 | 16/11/2026, 21:00 | Họp tiếp theo. | Lịch hẹn trong họp 05; chưa có biên bản |
 | 26/11/2026, 00:00 | Giảng viên mở đề và biểu mẫu PA03 (Design Report) và PA04 (Test Report) trên LMS. | Thông báo gốc trên LMS, lưu tại [PA03](./PA03/Material/Thông_báo_PA03.md) và [PA04](./PA04/Material/Thông_báo_PA04.md) |
-| 05/12/2026 (đóng LMS 06/12/2026, 00:00) | Hạn nộp PA03 — Tài liệu Design Report (`1` `.md` + `1` `.html`). | Hạn nộp trên LMS; chưa thực hiện, chưa nộp |
+| 30/11/2026 | Chốt dùng **Supabase** làm cơ sở dữ liệu chính cho triển khai và thiết kế PA03 (thay Prisma ORM dự kiến ban đầu; giữ nguyên bài nộp PA01–PA02). | Xác nhận của Dũng tại [hồ sơ họp](./Meetings/README.md#xác-nhận-bổ-sung-của-dũng--30112026) |
+| 01/12/2026 | Dũng và Cao thống nhất mô hình **Supabase (PostgreSQL) trên Cloud** kết hợp đồng bộ schema/dữ liệu về **PostgreSQL Local** cho dev/test Backend (`SUPABASE_CREATION.sql` 8 bảng và `SUPABASE_PULL_LOCAL.ps1` đã gộp lên nhánh `main` của Backend qua PR #7, commit `f2615c2`). | Trao đổi thống nhất ngày 01/12 tại [hồ sơ họp](./Meetings/README.md#xác-nhận-bổ-sung-của-dũng--30112026) và lịch sử repo Backend |
+| 02/12/2026 | Dũng chốt dùng **Qdrant (`Qdrant Vector Database`)** làm kho chỉ mục RAG ngoài CSDL chính cho chức năng gợi ý tài liệu học tập `Skill Gap` (`UC-JM-03`, `FR-JM-23`) trong thiết kế PA03. | Xác nhận của Dũng ngày 02/12 tại [hồ sơ họp](./Meetings/README.md#xác-nhận-bổ-sung-của-dũng--30112026) |
+| 05/12/2026 | Đồng bộ bộ 10 sơ đồ thiết kế PA03 (9 sơ đồ Figma gồm EER 25 thực thể, 3 sơ đồ kiến trúc dọc/phân tầng/triển khai, 5 sơ đồ Logical ERD 27 bảng chuẩn 3NF, cùng sơ đồ luồng RAG `AI_flow/HireUS_RAG_Workflow.png`) cùng 4 ảnh chữ ký tại `docs/PA03/Submission/images/` vào các tài liệu tổng hợp của repo và hồ sơ `Design_Report` bản `1.0`. | Hồ sơ tại [PA03/Submission/README.md](./PA03/Submission/README.md) và ghi nhận tại [hồ sơ họp](./Meetings/README.md#xác-nhận-bổ-sung-của-dũng--30112026) |
+| 05/12/2026 (đóng LMS 06/12/2026, 00:00) | Hạn nộp PA03 — Tài liệu Design Report (`1` `.md` + `1` `.html`). | Hạn nộp trên LMS; đã có `Design_Report.md`, `Design_Report.html` bản `1.0` và bộ 10 sơ đồ thiết kế tại [PA03/Submission/](./PA03/Submission/README.md), chưa xác nhận nộp/duyệt |
 | 12/12/2026 (đóng LMS 13/12/2026, 00:00) | Hạn nộp PA04 — Tài liệu kiểm thử (`1` `.md` + `1` `.html`). | Hạn nộp trên LMS; chưa thực hiện, chưa nộp |
 
 Ngày họp còn bất nhất được giữ như PDF; Dũng cho biết có thể người ghi quên cập nhật
@@ -31,7 +35,7 @@ và không yêu cầu truy lại ngày chốt ý tưởng. Không tự tạo ng�
   và [đặc tả PA02](./PA02/Submission/Requirements_Analysis.md).
 - Việt Hoàng chuẩn bị `ui_context` và nhánh UI; Đỗ Chí Cao chuẩn bị database/thông tin kết nối.
 - Các điểm nghiệp vụ chưa chốt nằm tại [README PA02](./PA02/Submission/README.md).
-- Nhóm chuẩn bị hồ sơ **PA03 (Design Report)** theo [biểu mẫu thiết kế](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf) và **PA04 (Test Report)** theo [biểu mẫu kiểm thử](./PA04/Material/Template%233-KiemThu-Compact.pdf); chưa có phân công chi tiết từng mục cho hai báo cáo này trong hồ sơ họp.
+- Hồ sơ **PA03 (Design Report)** bản `1.0` (`Design_Report.md`, `Design_Report.html` và bộ 10 sơ đồ thiết kế tại [PA03/Submission/README.md](./PA03/Submission/README.md)) đã được biên soạn theo [biểu mẫu thiết kế](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf) *(chờ rà soát cuối và xác nhận nộp/duyệt trên LMS)*; nhóm còn chuẩn bị **PA04 (Test Report)** theo [biểu mẫu kiểm thử](./PA04/Material/Template%233-KiemThu-Compact.pdf), chưa có phân công chi tiết từng mục cho hai báo cáo này trong hồ sơ họp.
 
 ## Kế hoạch và kết quả
 
@@ -40,6 +44,6 @@ Kế hoạch 8 tuần, 4 sprint và công số dự kiến vẫn nằm trong
 [bản kế hoạch cập nhật](./PA01/Team_Decision/Material/HireUS_Implementation_Plan.md).
 Không quy đổi các ngày họp thành số sprint/tuần học khi chưa có lịch Jira xác nhận.
 
-Repo đã có hồ sơ Proposal (`PA01`), phân tích yêu cầu (`PA02`), cùng đề bài và biểu mẫu (`PA03`, `PA04`). Chưa kiểm kê kết quả
+Repo đã có hồ sơ Proposal (`PA01`), phân tích yêu cầu (`PA02`), hồ sơ thiết kế bản `1.0` cùng bộ sơ đồ Figma (`PA03/Submission/`, chưa xác nhận nộp/duyệt), và đề bài/biểu mẫu (`PA03`, `PA04`). Chưa kiểm kê kết quả
 code/test hoặc trạng thái Jira trong lần đồng bộ tài liệu này; không đánh dấu các
-tính năng, UI chung hay database đã hoàn tất. Trạng thái nộp/duyệt cần thông tin riêng.
+tính năng, UI chung, schema mở rộng hay dịch vụ AI đã triển khai hoàn tất. Trạng thái nộp/duyệt cần thông tin riêng.
