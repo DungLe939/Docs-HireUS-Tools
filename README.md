@@ -30,7 +30,7 @@ biên bản ghi quyết định và giao việc. Kế hoạch hoặc ảnh proto
 - `docs/PA01/`: thông báo/template, bài mẫu, Proposal và các bản ghi đầu dự án.
 - `docs/PA02/Submission/`: báo cáo đã chuẩn hóa; `Team Decision/` giữ bài nguồn thành viên.
 - `docs/PA03/Material/`: đề bài LMS, ảnh chụp thông báo và PDF biểu mẫu Design Report (`Template#2-ThietKe-Compact-2019.pdf`).
-- `docs/PA03/Submission/`: hồ sơ Design Report bản `1.0` (`Design_Report.md` và `Design_Report.html`, chưa xác nhận nộp/duyệt), [README tổng hợp](./docs/PA03/Submission/README.md) và bộ 10 sơ đồ thiết kế (9 sơ đồ Figma tại `images/{EER,architecture,logical_ERD}/` và sơ đồ phỏng vấn thử `images/AI_flow/HireUS_VMI_Workflow.png`) cùng chữ ký tại `images/chu_ky/`.
+- `docs/PA03/Submission/`: hồ sơ Design Report bản `1.0` (`Design_Report.md` và `Design_Report.html`, chưa xác nhận nộp/duyệt), [README tổng hợp](./docs/PA03/Submission/README.md) và bộ 11 sơ đồ thiết kế (9 sơ đồ Figma tại `images/{EER,architecture,logical_ERD}/` và 2 sơ đồ luồng AI cho Skill Gap và phỏng vấn thử trong `images/AI_flow/`) cùng chữ ký tại `images/chu_ky/`.
 - `docs/PA04/Material/`: đề bài LMS, ảnh chụp thông báo và PDF biểu mẫu Test Report (`Template#3-KiemThu-Compact.pdf`).
 - `docs/Meetings/`: mục lục họp, biên bản bổ sung và PDF gốc; hai biên bản đầu vẫn ở PA01.
 - `.agents/`: skills và script dùng chung, được giữ trong Git.
