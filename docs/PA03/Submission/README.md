@@ -9,7 +9,7 @@
 
 - [Design_Report.md](./Design_Report.md): tài liệu thiết kế bản `1.0` trình bày tinh gọn theo hướng Visual-First, đủ 4 mục của biểu mẫu `Template#2-ThietKe-Compact-2019.pdf` (đồng bộ đủ 14 ảnh/SVG, 25 thực thể EER, 4 sơ đồ kiến trúc/RAG và đặc tả 27 bảng 3NF).
 - [Design_Report.html](./Design_Report.html): bản trình bày trực quan sinh đồng bộ 1:1 từ `Design_Report.md` (bố cục theo mẫu PA01/PA02 với thanh điều hướng trên cùng, mục lục nổi và danh mục 10 sơ đồ, thu gọn mặc định 5 cụm bảng dạng accordion và tự mở đầy đủ khi in PDF A4). Bấm vào sơ đồ hoặc chữ ký để mở ảnh gốc. Giữ Space và kéo để di chuyển ảnh. Giữ Cmd (macOS) hoặc Ctrl (Windows/Linux) rồi lăn chuột để thu phóng tại con trỏ. Phím 0 đưa ảnh về vừa khung, Esc đóng trình xem.
-- `images/`: toàn bộ ảnh chữ ký và **10 sơ đồ thiết kế (đồng bộ ngày `05/12/2026`)**, tổ chức thành 5 thư mục con:
+- `images/`: toàn bộ ảnh chữ ký, **10 sơ đồ dùng trong báo cáo** và **1 sơ đồ RAG lưu tham khảo**, tổ chức thành 5 thư mục con:
   - `images/AI_flow/`:
     - [HireUS_VMI_Workflow.png](./images/AI_flow/HireUS_VMI_Workflow.png) — Sơ đồ luồng xử lý mô hình AI cho phân hệ `Voice Mock Interview` (Real-time & Hậu xử lý, đang dùng tại Mục 3.5).
     - [HireUS_RAG_Workflow.png](./images/AI_flow/HireUS_RAG_Workflow.png) — Sơ đồ luồng Retrieval-Augmented Generation (RAG) kết hợp `Qdrant Vector Database` cho phân hệ `Skill Gap` (lưu giữ song song trong thư mục ảnh).
