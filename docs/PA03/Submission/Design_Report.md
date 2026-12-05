@@ -167,7 +167,7 @@ Sơ đồ dưới đây minh họa luồng dữ liệu đầu vào – mô hình
 | Bước xử lý | Thành phần trên sơ đồ | Diễn giải |
 | --- | --- | --- |
 | **1. Chuẩn bị và phát câu hỏi** | Config + CV, Gemini, VieNeu TTS | Gemini chuẩn bị câu hỏi theo vị trí, cấp độ, ngôn ngữ và CV nếu có. VieNeu TTS đọc câu hỏi bằng tiếng Việt hoặc tiếng Anh. |
-| **2. Thu âm và chép lời** | User Mic, Whisper small, Draft + Audio | Ứng viên có tối đa **180 giây** để trả lời mỗi câu. Whisper tạo bản chép nháp để ứng viên xem và sửa trước khi nộp. Bản ghi âm gốc được giữ để xử lý sau. |
+| **2. Thu âm và chép lời** | User Mic, Whisper small, Draft + Audio | Ứng viên trả lời qua micro. Whisper tạo bản chép nháp để ứng viên xem và sửa trước khi nộp. Bản ghi âm gốc được giữ để xử lý sau. |
 | **3. Chọn câu hỏi tiếp theo** | Gemini, Tag Classifier, Question Bank | Dựa trên câu trả lời đã xác nhận, hệ thống tạo câu hỏi đào sâu từ CV hoặc chọn câu từ ngân hàng câu hỏi theo chủ đề. Nếu có CV, **ít nhất 40% câu hỏi chuyên môn** dựa trên CV. |
 | **4. Chấm điểm sau buổi phỏng vấn** | Qwen3-ASR 1.7B, Gemini, Scorer, Supabase | Qwen chép lại câu trả lời từ bản ghi âm gốc. Gemini chấm theo 3 tiêu chí, sau đó máy chủ tính điểm tổng theo trọng số **50% / 30% / 20%**, xếp mức và lưu báo cáo vào Supabase. |
 
