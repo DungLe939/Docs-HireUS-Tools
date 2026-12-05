@@ -31,7 +31,7 @@ version: "1.0"
    - [3.4. Mẫu thiết kế (Design Patterns) và cơ chế đặc biệt](#mau-thiet-ke-dac-biet)
    - [3.5. Workflow kiến trúc AI](#workflow-kien-truc-ai)
      - [3.5.1. Gợi ý học liệu cho kỹ năng còn thiếu (RAG)](#workflow-rag)
-     - [3.5.2. Phỏng vấn thử bằng giọng nói (VMI)](#workflow-vmi)
+     - [3.5.2. Kiến trúc Phỏng vấn thử bằng giọng nói (Voice Mock Interview)](#workflow-vmi)
 4. [Thiết kế dữ liệu](#thiet-ke-du-lieu)
    - [4.1. Sơ đồ dữ liệu](#so-do-du-lieu)
    - [4.2. Đặc tả dữ liệu](#dac-ta-du-lieu)
@@ -156,20 +156,20 @@ Sơ đồ dưới đây minh họa cụ thể luồng truy xuất học liệu k
 
 <a id="workflow-vmi"></a>
 
-#### 3.5.2. Phỏng vấn thử bằng giọng nói (VMI)
+#### 3.5.2. Kiến trúc Phỏng vấn thử bằng giọng nói (Voice Mock Interview)
 
 Sơ đồ dưới đây minh họa luồng dữ liệu đầu vào – mô hình AI – đầu ra cho phân hệ Phỏng vấn thử bằng giọng nói (Voice Mock Interview), tách rõ vòng lặp thời gian thực trong phiên (Real-time) và luồng hậu xử lý chấm điểm sau phiên.
 
 ![Luồng xử lý mô hình AI cho phân hệ Voice Mock Interview (Real-time & Hậu xử lý)](./images/AI_flow/HireUS_VMI_Workflow.png)
 
-> *Bảng thiết kế chung trên FigJam:* [HireUS Tools — System Flow](https://www.figma.com/board/5cjp7B1PKDux0HeXxEEoPI/System-Flow)
+> *Sơ đồ gốc trên FigJam:* [HireUS Tools — Workflow kiến trúc AI (VMI)](https://www.figma.com/board/5cjp7B1PKDux0HeXxEEoPI/System-Flow?node-id=348-222)
 
 | Bước xử lý | Thành phần trên sơ đồ | Diễn giải |
 | --- | --- | --- |
-| **1. Lập kế hoạch & phát câu hỏi (Real-time)** | Config + CV, Gemini (Plan), VieNeu TTS (FastAPI) | Từ cấu hình vị trí, cấp độ, ngôn ngữ và CV (`JSON`), Gemini tạo kế hoạch phiên và câu hỏi (`Question`). Dịch vụ `VieNeu TTS` tổng hợp âm thanh `WAV 44kHz` (hỗ trợ tiếng Việt và tiếng Anh) để phát cho ứng viên. |
-| **2. Thu âm & chép lời nháp (Real-time)** | User Mic, Whisper small (FastAPI), Draft + Audio | Ứng viên có tối đa 180 giây để trả lời mỗi câu qua micro (`Audio`). Dịch vụ chép lời mặc định nhận tệp dài tối đa 195 giây, gồm 15 giây dự phòng. `Whisper small` nhận dạng nhanh bản chép nháp (`Draft`) để ứng viên xem hoặc chỉnh sửa trước khi nộp, đồng thời lưu đường dẫn tệp ghi âm (`audio_path`) phục vụ hậu xử lý. |
-| **3. Điều phối câu hỏi kế tiếp (Real-time)** | Gemini (CV Follow-up ≥40%), Tag Classifier, Question Bank (Supabase) | Khi ứng viên cung cấp CV, ít nhất 40% câu hỏi chuyên môn phải bám vào CV. Dựa trên bản nháp đã xác nhận, hệ thống chọn nhánh bám CV (`≥40%`) để Gemini sinh câu đào sâu (`CV Q`), hoặc phân loại `3 Tags` (Gemini / Local) để rút câu hỏi từ `Question Bank` (`2.417` câu VI/EN, `Bank Q`) rồi quay lại `VieNeu TTS`. |
-| **4. Hậu xử lý & chấm điểm sau phiên (Async)** | Qwen3-ASR 1.7B, Gemini (3-Criteria Eval), Scorer (50/30/20 · Band), Supabase | Sau khi phiên kết thúc, `Qwen3-ASR 1.7B` chép lại toàn bộ tệp âm thanh gốc thành `Transcript` chính xác cao. Gemini đánh giá 3 tiêu chí (`3 Scores`), máy chủ tính điểm tổng và xếp `Band` theo công thức cố định `50/30/20`, sau đó lưu báo cáo (`Report`) vào `Supabase` (`reports & turns`). |
+| **1. Chuẩn bị và phát câu hỏi** | Config + CV, Gemini, VieNeu TTS | Gemini chuẩn bị câu hỏi theo vị trí, cấp độ, ngôn ngữ và CV nếu có. VieNeu TTS đọc câu hỏi bằng tiếng Việt hoặc tiếng Anh. |
+| **2. Thu âm và chép lời** | User Mic, Whisper small, Draft + Audio | Ứng viên có tối đa **180 giây** để trả lời mỗi câu. Whisper tạo bản chép nháp để ứng viên xem và sửa trước khi nộp. Bản ghi âm gốc được giữ để xử lý sau. |
+| **3. Chọn câu hỏi tiếp theo** | Gemini, Tag Classifier, Question Bank | Dựa trên câu trả lời đã xác nhận, hệ thống tạo câu hỏi đào sâu từ CV hoặc chọn câu từ ngân hàng câu hỏi theo chủ đề. Nếu có CV, **ít nhất 40% câu hỏi chuyên môn** dựa trên CV. |
+| **4. Chấm điểm sau buổi phỏng vấn** | Qwen3-ASR 1.7B, Gemini, Scorer, Supabase | Qwen chép lại câu trả lời từ bản ghi âm gốc. Gemini chấm theo 3 tiêu chí, sau đó máy chủ tính điểm tổng theo trọng số **50% / 30% / 20%**, xếp mức và lưu báo cáo vào Supabase. |
 
 ---
 
