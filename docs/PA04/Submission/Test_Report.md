@@ -33,6 +33,8 @@ version: "1.0"
      - [Test case 6: TC-VMI-01](#tc-vmi-01)
      - [Test case 7: TC-VMI-02](#tc-vmi-02)
      - [Test case 8: TC-VMI-03](#tc-vmi-03)
+     - [Test case 9: TC-JM-01](#tc-jm-01)
+     - [Test case 10: TC-JM-02](#tc-jm-02)
 
 <a id="bang-danh-gia-thanh-vien"></a>
 
@@ -201,3 +203,57 @@ version: "1.0"
 | **Test steps** | 1. Nộp câu trả lời khi mock `generateNextQuestion` trả `504`, kiểm tra API trả `504` sạch và `GET /vmi/sessions/:id` vẫn giữ đủ câu trả lời vừa nộp.<br>2. Thử nộp lại câu trả lời trùng lúc `pendingNextQuestion = true`, kiểm tra bị chặn `409`.<br>3. Bật AI hồi phục và bắn song song hai request `POST /vmi/sessions/:id/next-question/retry`, xác nhận chỉ một request thành công, không trùng câu hỏi.<br>4. Kết thúc phiên, cho `evaluateInterview` trả `503`/`504`, xác nhận phiên chuyển `REPORT_FAILED` và transcript còn nguyên.<br>5. Cho AI hồi phục và gọi `POST /vmi/sessions/:id/report/retry`, kiểm tra trạng thái chuyển sang `EVALUATED` và báo cáo khớp toàn bộ transcript đã lưu. |
 | **Actual Output** | Toàn bộ các ca trong `vmi-resilience.e2e-spec.ts` và `vmi.service.spec.ts` đều đạt (`352/352` unit test và `167/167` E2E test pass). Dữ liệu câu trả lời và transcript được bảo toàn 100% qua mọi lỗi `502`/`503`/`504`, khóa chống gọi đồng thời ngăn gọi AI hai lần, không rò rỉ chuỗi nhạy cảm trong phản hồi lỗi, và cả hai nhánh `/next-question/retry` lẫn `/report/retry` đều khôi phục phiên hoàn chỉnh. |
 | **Result** | **Passed** (Unit test và HTTP E2E). |
+
+<a id="tc-jm-01"></a>
+
+#### Test case 9: TC-JM-01 (Job Matching & Skill Gap)
+
+| Trường | Nội dung |
+| :--- | :--- |
+| **Test case** | Kiểm tra dữ liệu đầu vào CV và JD |
+| **Related Use case** | UC-JM-01: Đánh giá mức phù hợp CV–JD. |
+| **Context** | Giao diện demo cục bộ đang mở trên trình duyệt tại tab **Đối chiếu CV PDF & JD**. Kiểm thử thủ công (manual) trực tiếp trên UI để kiểm tra hợp lệ (validate) từng loại dữ liệu đầu vào. |
+| **Input Data** | **CV đầu vào:** Tệp PDF giả không hợp lệ (chứa văn bản thuần) và CV PDF mẫu hợp lệ trên demo (chọn qua nút **Dùng CV mẫu**).<br>**JD đầu vào:** Ô JD để trống hoặc chỉ nhập khoảng trắng (`"   "`), và JD hợp lệ **Trainee – AI Engineering của MoMo** (nạp qua nút **Dán JD MoMo**). |
+| **Expected Output** | Hệ thống từ chối tệp PDF giả, yêu cầu nhập JD nếu JD trống hoặc chỉ có khoảng trắng, và cho phân tích khi CV và JD đều hợp lệ. |
+| **Test steps** | 1. Bấm **Chọn file PDF**, chọn tệp PDF giả và kiểm tra thông báo trên giao diện.<br>2. Bấm **Dùng CV mẫu**, xóa nội dung JD rồi bấm **Phân tích trường & Đối chiếu CV ngay**.<br>3. Nhập ba dấu cách vào ô JD và bấm phân tích lại.<br>4. Bấm **Dán JD MoMo** rồi phân tích lại với CV mẫu. |
+| **Actual Output** | Giao diện báo **Đọc PDF thất bại** vì tệp sai định dạng. Khi ô JD để trống hoặc chỉ chứa ba dấu cách, giao diện yêu cầu nhập mô tả công việc. Sau khi nạp JD MoMo và phân tích với CV mẫu, giao diện báo đã đối chiếu xong **25 tiêu chí**. |
+| **Result** | **Passed** (kiểm thử thủ công trên UI của demo cục bộ). |
+
+**Ảnh bằng chứng**
+
+![Demo từ chối tệp PDF giả](./images/job-matching/jm09-pdf-gia.jpg)
+
+*Giao diện báo đọc PDF thất bại vì tệp chứa văn bản thuần dù có đuôi PDF.*
+
+![Thông báo yêu cầu nhập JD khi bỏ trống](./images/job-matching/jm09-jd-trong.jpg)
+
+*Giao diện yêu cầu nhập JD khi ô mô tả công việc đang trống.*
+
+![Thông báo yêu cầu nhập JD khi chỉ có khoảng trắng](./images/job-matching/jm09-jd-khoang-trang.jpg)
+
+*Giao diện yêu cầu nhập JD khi ô mô tả công việc chỉ chứa ba dấu cách.*
+
+![Demo chấp nhận CV mẫu và JD MoMo](./images/job-matching/jm09-jd-momo.jpg)
+
+*Giao diện báo đã đối chiếu 25 tiêu chí với CV mẫu và JD MoMo.*
+
+<a id="tc-jm-02"></a>
+
+#### Test case 10: TC-JM-02 (Job Matching & Skill Gap)
+
+| Trường | Nội dung |
+| :--- | :--- |
+| **Test case** | Bóc tách kỹ năng từ mô tả công việc |
+| **Related Use case** | UC-JM-01: Đánh giá mức phù hợp CV–JD<br>UC-JM-02: Kiểm tra và xác nhận thông tin bóc tách |
+| **Context** | Giao diện demo cục bộ đang mở trên trình duyệt tại tab **Soi tách JD & Highlight**. Kiểm thử thủ công trực tiếp trên UI với kết quả Gemini Live đã lưu. |
+| **Input Data** | **JD đầu vào:** *Trainee – AI Engineering* của MoMo.<br>**Đoạn cần kiểm tra:** `PyTorch and/or Hugging Face Transformers` trong mục **Must-have**. |
+| **Expected Output** | Giao diện hiển thị **PyTorch** và **Hugging Face Transformers** thành hai mục riêng trong cùng nhóm `OR`. Đoạn trích của mỗi mục khớp với tên kỹ năng trong JD. |
+| **Test steps** | 1. Bấm **JD MoMo (AI Trainee)** để chọn JD và nạp kết quả Live đã lưu.<br>2. Tìm nhóm chứa **PyTorch** và **Hugging Face Transformers**, kiểm tra hai mục và nhãn `OR`.<br>3. Bấm **PyTorch** để xem phần tô sáng và đối chiếu đoạn trích của cả hai mục với JD. |
+| **Actual Output** | Giao diện hiển thị hai kỹ năng riêng trong cùng nhóm `OR`. Đoạn trích của cả hai khớp với JD. Khi bấm **PyTorch**, giao diện tô sáng đúng từ này trong câu chứa `and/or`. |
+| **Result** | **Passed** (kiểm thử thủ công trên UI với kết quả Gemini Live đã lưu). |
+
+**Ảnh bằng chứng**
+
+![Hai kỹ năng trong cùng nhóm OR và từ PyTorch được tô sáng trong JD MoMo](./images/job-matching/jm10-ky-nang-momo.jpg)
+
+*JD MoMo ở bên trái và nhóm lựa chọn PyTorch hoặc Hugging Face Transformers ở bên phải.*
