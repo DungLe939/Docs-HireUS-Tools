@@ -66,15 +66,13 @@
       --shadow-hover: 0 6px 20px rgba(15, 23, 42, 0.08);
 
       /* Màu trạng thái kiểm thử hài hòa trên nền sáng */
+      /* Màu cho hai kết quả kiểm thử trong giao diện sáng. */
       --st-pass-bg: #dcfce7;
       --st-pass-text: #15803d;
       --st-pass-bd: #bbf7d0;
-      --st-notrun-bg: #fef3c7;
-      --st-notrun-text: #b45309;
-      --st-notrun-bd: #fde68a;
-      --st-block-bg: #fee2e2;
-      --st-block-text: #b91c1c;
-      --st-block-bd: #fecaca;
+      --st-fail-bg: #fee2e2;
+      --st-fail-text: #b91c1c;
+      --st-fail-bd: #fecaca;
 
       /* Màu 3 phân hệ khớp 100% bảng màu 5 cụm của PA03 (CV xanh lá, JT cam hổ phách, VMI tím) */
       --mod-jt-bg: #fef3c7;
@@ -116,15 +114,13 @@
       --topbar-bg: rgba(11, 15, 25, 0.88);
       --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
 
+      /* Màu cho hai kết quả kiểm thử trong giao diện tối. */
       --st-pass-bg: rgba(22, 163, 74, 0.18);
       --st-pass-text: #4ade80;
       --st-pass-bd: rgba(74, 222, 128, 0.38);
-      --st-notrun-bg: rgba(245, 158, 11, 0.16);
-      --st-notrun-text: #fcd34d;
-      --st-notrun-bd: rgba(245, 158, 11, 0.38);
-      --st-block-bg: rgba(239, 68, 68, 0.18);
-      --st-block-text: #f87171;
-      --st-block-bd: rgba(248, 113, 113, 0.38);
+      --st-fail-bg: rgba(239, 68, 68, 0.18);
+      --st-fail-text: #f87171;
+      --st-fail-bd: rgba(248, 113, 113, 0.38);
 
       --mod-jt-bg: rgba(217, 119, 6, 0.18);
       --mod-jt-text: #fbbf24;
@@ -609,9 +605,9 @@
       white-space: nowrap;
     }
 
+    /* Dùng cùng kiểu nhãn kết quả trong bảng tổng hợp và đặc tả. */
     .pill-pass { background: var(--st-pass-bg); color: var(--st-pass-text); border-color: var(--st-pass-bd); }
-    .pill-notrun { background: var(--st-notrun-bg); color: var(--st-notrun-text); border-color: var(--st-notrun-bd); }
-    .pill-block { background: var(--st-block-bg); color: var(--st-block-text); border-color: var(--st-block-bd); }
+    .pill-fail { background: var(--st-fail-bg); color: var(--st-fail-text); border-color: var(--st-fail-bd); }
 
     .pill-jt { background: var(--mod-jt-bg); color: var(--mod-jt-text); border-color: var(--mod-jt-bd); }
     .pill-cv { background: var(--mod-cv-bg); color: var(--mod-cv-text); border-color: var(--mod-cv-bd); }
@@ -928,7 +924,7 @@
           </div>
           <div class="stat-tile">
             <div class="stat-number">3</div>
-            <div class="stat-label">NOT RUN (đặc tả CV Builder và SeekerBot)</div>
+            <div class="stat-label">Failed (3 ca CV Builder và SeekerBot chưa có kết quả kiểm thử)</div>
           </div>
           <div class="stat-tile">
             <div class="stat-number">3 / 4</div>
@@ -951,7 +947,7 @@
               <th class="col-center" style="width: 64px;">STT</th>
               <th class="col-center" style="width: 130px;">MSSV</th>
               <th>Họ và Tên</th>
-              <th class="col-center" style="width: 210px;">% Đóng góp (Tối đa 100%)</th>
+              <th class="col-center" style="width: 210px;">% Đóng góp</th>
               <th class="col-center" style="width: 180px;">Chữ ký</th>
             </tr>
           </thead>
@@ -1000,8 +996,7 @@
       <div class="legend-row" role="note" aria-label="Quy ước trạng thái kiểm thử">
         <span>Quy ước trạng thái:</span>
         <span class="pill pill-pass">Passed</span><span>Đạt toàn bộ điều kiện trong môi trường thực hiện</span>
-        <span class="pill pill-notrun">NOT RUN</span><span>Đã đặc tả, chưa thực hiện kiểm thử</span>
-        <span class="pill pill-block">BLOCKED</span><span>Thiếu thành phần phụ thuộc để chạy nhánh tương ứng</span>
+        <span class="pill pill-fail">Failed</span><span>Chưa đạt nghiệm thu vì ca không đạt yêu cầu hoặc chưa có kết quả kiểm thử</span>
       </div>
 
       <!-- 2.1. Danh sách các test case -->
@@ -1012,8 +1007,9 @@
           <thead>
             <tr>
               <th class="col-center" style="width: 56px;">STT</th>
-              <th style="width: 30%;">Tên test case</th>
-              <th style="width: 24%;">Đối tượng test</th>
+              <th class="col-center" style="width: 112px;">Mã test case</th>
+              <th style="width: 24%;">Tên test case</th>
+              <th style="width: 22%;">Đối tượng test (chức năng)</th>
               <th>Ý nghĩa</th>
               <th class="col-center" style="width: 112px;">Kết quả</th>
             </tr>
@@ -1021,56 +1017,64 @@
           <tbody>
             <tr>
               <td class="col-center">1</td>
-              <td><a href="#tc-jt-01"><strong>TC-JT-01</strong>: Từ chối nguồn không được hỗ trợ</a></td>
+              <td class="col-center"><a href="#tc-jt-01"><strong>TC-JT-01</strong></a></td>
+              <td><a href="#tc-jt-01">Từ chối nguồn không được hỗ trợ</a></td>
               <td>Thêm nguồn tuyển dụng <span class="pill pill-jt">Job Tracking</span></td>
               <td>Kiểm tra hệ thống chặn URL ngoài nền tảng cho phép và giữ nguyên nguồn hợp lệ đang theo dõi.</td>
               <td class="col-center"><span class="pill pill-pass">Passed</span></td>
             </tr>
             <tr>
               <td class="col-center">2</td>
-              <td><a href="#tc-jt-03"><strong>TC-JT-03</strong>: Cập nhật thông báo khi tin hết hạn</a></td>
+              <td class="col-center"><a href="#tc-jt-03"><strong>TC-JT-03</strong></a></td>
+              <td><a href="#tc-jt-03">Cập nhật thông báo khi tin hết hạn</a></td>
               <td>Trạng thái tin và thông báo <span class="pill pill-jt">Job Tracking</span></td>
               <td>Kiểm tra chuyển trạng thái tự động sau hạn ứng tuyển và cơ chế chống trùng thông báo.</td>
               <td class="col-center"><span class="pill pill-pass">Passed</span></td>
             </tr>
             <tr>
               <td class="col-center">3</td>
-              <td><a href="#tc-cv-01"><strong>TC-CV-01</strong>: Tạo, điền Profile, lưu và mở lại CV</a></td>
+              <td class="col-center"><a href="#tc-cv-01"><strong>TC-CV-01</strong></a></td>
+              <td><a href="#tc-cv-01">Tạo, điền Profile, lưu và mở lại CV</a></td>
               <td>Dashboard, Editor, Auto-fill, đổi mẫu <span class="pill pill-cv">CV Builder</span></td>
-              <td>Đối chiếu toàn vẹn nội dung và mẫu của một <code>CvDocument</code> trước và sau khi lưu, tải lại trang.</td>
-              <td class="col-center"><span class="pill pill-notrun">NOT RUN</span></td>
+              <td>Kiểm tra nội dung CV và mẫu đã chọn được giữ nguyên sau khi lưu, mở lại và tải lại trang.</td>
+              <td class="col-center"><span class="pill pill-fail">Failed</span></td>
             </tr>
             <tr>
               <td class="col-center">4</td>
-              <td><a href="#tc-cv-02"><strong>TC-CV-02</strong>: Gợi ý SeekerBot cần người dùng duyệt</a></td>
+              <td class="col-center"><a href="#tc-cv-02"><strong>TC-CV-02</strong></a></td>
+              <td><a href="#tc-cv-02">Gợi ý SeekerBot cần người dùng duyệt</a></td>
               <td>Prompt, phản hồi có cấu trúc, inline review <span class="pill pill-cv">SeekerBot</span></td>
               <td>Kiểm tra nội dung CV chỉ đổi sau khi người dùng chấp nhận gợi ý, không tự ý ghi đè khi chờ hoặc bỏ qua.</td>
-              <td class="col-center"><span class="pill pill-notrun">NOT RUN</span></td>
+              <td class="col-center"><span class="pill pill-fail">Failed</span></td>
             </tr>
             <tr>
               <td class="col-center">5</td>
-              <td><a href="#tc-cv-03"><strong>TC-CV-03</strong>: Xem trước và xuất PDF trực tiếp</a></td>
+              <td class="col-center"><a href="#tc-cv-03"><strong>TC-CV-03</strong></a></td>
+              <td><a href="#tc-cv-03">Xem trước và xuất PDF trực tiếp</a></td>
               <td>Live Preview, Print Preview, PDF A4 <span class="pill pill-cv">CV Builder</span></td>
               <td>Đối chiếu nội dung, tiếng Việt có dấu và phân trang A4 giữa Editor, Print Preview và tệp PDF tải về trên cả ba mẫu.</td>
-              <td class="col-center"><span class="pill pill-notrun">NOT RUN</span></td>
+              <td class="col-center"><span class="pill pill-fail">Failed</span></td>
             </tr>
             <tr>
               <td class="col-center">6</td>
-              <td><a href="#tc-vmi-01"><strong>TC-VMI-01</strong>: Luồng phỏng vấn giọng nói và xác nhận bản nháp STT</a></td>
+              <td class="col-center"><a href="#tc-vmi-01"><strong>TC-VMI-01</strong></a></td>
+              <td><a href="#tc-vmi-01">Luồng phỏng vấn giọng nói và xác nhận bản nháp STT</a></td>
               <td>Cổng mic, VieNeu TTS, Whisper STT, nộp đáp án <span class="pill pill-vmi">VMI</span></td>
               <td>Kiểm tra khóa bắt đầu khi chưa sẵn sàng thiết bị, phát audio câu hỏi, sửa bản chép nháp trước khi nộp và giữ nguyên đáp án vượt mốc 180 giây.</td>
               <td class="col-center"><span class="pill pill-pass">Passed</span></td>
             </tr>
             <tr>
               <td class="col-center">7</td>
-              <td><a href="#tc-vmi-02"><strong>TC-VMI-02</strong>: Chấm điểm tất định 50/30/20 và kiểm tra biên chưa làm tròn</a></td>
+              <td class="col-center"><a href="#tc-vmi-02"><strong>TC-VMI-02</strong></a></td>
+              <td><a href="#tc-vmi-02">Chấm điểm tất định 50/30/20 và kiểm tra biên chưa làm tròn</a></td>
               <td>Tổng hợp transcript và chấm điểm <span class="pill pill-vmi">VMI</span></td>
-              <td>Xác minh backend tự tính điểm tổng độc lập với AI, phân loại band trên điểm chưa làm tròn (<code>49.99</code>, <code>74.99</code>) và từ chối <code>422</code> khi chưa có câu trả lời.</td>
+              <td>Xác minh backend tự tính điểm tổng độc lập với AI, phân loại band trên điểm chưa làm tròn và từ chối <code>422</code> khi chưa có câu trả lời.</td>
               <td class="col-center"><span class="pill pill-pass">Passed</span></td>
             </tr>
             <tr>
               <td class="col-center">8</td>
-              <td><a href="#tc-vmi-03"><strong>TC-VMI-03</strong>: Bảo toàn dữ liệu và khôi phục phiên khi AI lỗi hoặc timeout</a></td>
+              <td class="col-center"><a href="#tc-vmi-03"><strong>TC-VMI-03</strong></a></td>
+              <td><a href="#tc-vmi-03">Bảo toàn dữ liệu và khôi phục phiên khi AI lỗi hoặc timeout</a></td>
               <td>Xử lý sự cố và cơ chế retry <span class="pill pill-vmi">VMI</span></td>
               <td>Kiểm tra câu trả lời và transcript không bị mất hay bị gán <code>0%</code> khi Gemini trả <code>503</code>/<code>504</code>, đồng thời khôi phục thành công qua endpoint retry.</td>
               <td class="col-center"><span class="pill pill-pass">Passed</span></td>
@@ -1112,7 +1116,7 @@
             <table class="spec-table">
               <tbody>
                 <tr><th>Test case</th><td>Từ chối nguồn không được hỗ trợ</td></tr>
-                <tr><th>Related Use case</th><td>UC-JT-01: Quản lý nguồn tuyển dụng theo dõi (<code>FR-JT-01</code>).</td></tr>
+                <tr><th>Related Use case</th><td>UC-JT-01: Quản lý nguồn tuyển dụng theo dõi.</td></tr>
                 <tr><th>Context</th><td>Cơ sở dữ liệu hiện có dữ liệu tuyển dụng từ ITviec và TopCV. Phép thử SQL chạy trên tài khoản A với hai nguồn theo dõi tạm.</td></tr>
                 <tr><th>Input Data</th><td>Thử thêm URL <code>https://example.org/jobs</code>. Dùng tập tin ITviec đã nhập sẵn trong cơ sở dữ liệu để đối chiếu liên kết nguồn.</td></tr>
                 <tr><th>Expected Output</th><td>Hệ thống từ chối URL không hợp lệ và giữ nguyên hai nguồn đang theo dõi của tài khoản A. Toàn bộ tin ITviec vẫn liên kết đúng với nguồn có <code>job_sources.source = ITviec</code>.</td></tr>
@@ -1152,7 +1156,7 @@
             <table class="spec-table">
               <tbody>
                 <tr><th>Test case</th><td>Cập nhật thông báo khi tin hết hạn</td></tr>
-                <tr><th>Related Use case</th><td>UC-JT-02: Nhận thông báo mới theo chu kỳ; UC-JT-04: Xem chi tiết và mở tin tuyển dụng gốc (<code>FR-JT-08</code>, <code>FR-JT-12</code>, <code>NFR-JT-04</code>).</td></tr>
+                <tr><th>Related Use case</th><td>UC-JT-02: Nhận thông báo mới theo chu kỳ<br>UC-JT-04: Xem chi tiết và mở tin tuyển dụng gốc.</td></tr>
                 <tr><th>Context</th><td>Tài khoản A đã nhận thông báo cho tin <code>JT-102</code> khi tin còn hạn. Môi trường thử cho phép đổi mốc thời gian và chạy lại lượt kiểm tra nguồn.</td></tr>
                 <tr><th>Input Data</th><td>Tin <code>JT-102</code> ("Frontend Fresher") có hạn nộp lúc 17:00 ngày 10/12/2026 (UTC+7). Kiểm tra ở hai thời điểm 16:55 và 17:05.</td></tr>
                 <tr><th>Expected Output</th><td>Trước hạn nộp, tin hiển thị nhãn "Còn hạn". Sau hạn nộp, danh sách tin, trang chi tiết và thông báo cùng chuyển sang nhãn "Hết hạn". Thông báo cũ vẫn mở đúng tin <code>JT-102</code>, và lượt quét sau hạn không tạo thêm thông báo trùng.</td></tr>
@@ -1184,7 +1188,7 @@
             </div>
             <div class="tc-head-right">
               <span class="pill pill-cv">CV Builder</span>
-              <span class="pill pill-notrun">NOT RUN</span>
+              <span class="pill pill-fail">Failed</span>
               <span class="tc-toggle-icon" aria-hidden="true"></span>
             </div>
           </summary>
@@ -1192,8 +1196,8 @@
             <table class="spec-table">
               <tbody>
                 <tr><th>Test case</th><td>Tạo CV trống, điền thông tin từ Profile vào ô trống, chỉnh sửa, đổi mẫu, lưu và mở lại cùng nội dung</td></tr>
-                <tr><th>Related Use case</th><td>UC-CV-01, UC-CV-02, UC-CV-03 (<code>FR-CV-01</code>, <code>FR-CV-02</code>, <code>FR-CV-04</code>, <code>FR-CV-05</code>, <code>BR-CV-04</code>, <code>BR-CV-09</code>).</td></tr>
-                <tr><th>Context</th><td>Frontend chạy ở chế độ development trong một hồ sơ trình duyệt kiểm thử riêng, đã xóa các bản ghi CV thử nghiệm cũ. Trên Dashboard bật "Lưu cục bộ (Development)" và chọn "Profile mô phỏng: Đầy đủ thông tin". Adapter CV dùng <code>localStorage</code> và Profile là dữ liệu mẫu, chưa có đăng nhập thật. Nhánh lưu trữ backend và quyền sở hữu trên Supabase đang ở trạng thái <code>BLOCKED</code> do chưa triển khai bảng và API CV.</td></tr>
+                <tr><th>Related Use case</th><td>UC-CV-01<br>UC-CV-02<br>UC-CV-03</td></tr>
+                <tr><th>Context</th><td>Frontend chạy ở chế độ development trong một hồ sơ trình duyệt kiểm thử riêng, đã xóa các bản ghi CV thử nghiệm cũ. Trên Dashboard bật "Lưu cục bộ (Development)" và chọn "Profile mô phỏng: Đầy đủ thông tin". Adapter CV dùng <code>localStorage</code> và Profile là dữ liệu mẫu, chưa có đăng nhập thật. Kiểm thử với adapter này chỉ xác nhận phạm vi development.</td></tr>
                 <tr><th>Input Data</th><td>Profile mẫu <code>complete</code>: họ tên <code>Nguyễn An Demo</code>, email <code>nguyen.an@example.test</code>, số điện thoại <code>0900 111 222</code>. Tạo CV trống, sửa <code>personalInfo.fullName</code> thành <code>Nguyễn An PA4</code> trước lần lưu đầu, nhập <code>headline = Frontend Intern</code>, <code>location = TP. Hồ Chí Minh</code>, <code>summary = Ứng tuyển thực tập Frontend; đã xây dựng giao diện React cho đồ án học phần.</code>, thêm dự án <code>Website đặt sân</code> (<code>React, TypeScript</code>, mô tả <code>Xây dựng giao diện đặt sân cho đồ án học phần.</code>) và kỹ năng <code>React</code>. Đổi sang mẫu <code>engineering-project-focused</code> (Engineering &amp; Projects).</td></tr>
                 <tr><th>Expected Output</th><td>Ba ô họ tên, email và số điện thoại ban đầu lấy đúng từ Profile mẫu; các ô khác chỉ chứa nội dung vừa nhập. Live Preview hiển thị <code>Nguyễn An PA4</code> cùng summary, dự án và kỹ năng; đổi mẫu chỉ thay đổi cách trình bày. Sau khi lưu, giao diện báo "Đã lưu cục bộ" và Dashboard hiện đúng một bản ghi tên <code>Nguyễn An PA4</code> với mẫu Engineering &amp; Projects. Khi mở lại và tải lại trang, toàn bộ nội dung, thứ tự mục và mã mẫu giữ nguyên. Khi đổi Profile mẫu sang <code>incomplete</code> (<code>Lê Mai Demo</code>) rồi mở lại cùng ID, hệ thống không ghi đè các ô đã có dữ liệu.</td></tr>
                 <tr>
@@ -1208,8 +1212,8 @@
                     </ol>
                   </td>
                 </tr>
-                <tr><th>Actual Output</th><td>Chưa thực hiện. Khi chạy sẽ ghi lại phiên bản trình duyệt, adapter đang bật, ID bản ghi, dữ liệu trước/sau khi lưu, nhãn trạng thái và ảnh chụp Dashboard, Editor.</td></tr>
-                <tr><th>Result</th><td><span class="pill pill-notrun">NOT RUN</span> (nếu chạy trên development adapter chỉ kết luận ở mức <code>development</code>; nhánh lưu tài khoản và RLS trên bảng <code>cvs</code>/<code>cv_documents</code> đang <span class="pill pill-block">BLOCKED</span>).</td></tr>
+                <tr><th>Actual Output</th><td>Chưa thực hiện. Phần lưu tài khoản và kiểm tra quyền sở hữu trên Supabase chưa chạy được vì chưa có các bảng <code>cvs</code> và <code>cv_documents</code> cùng API CV. Khi chạy sẽ ghi lại phiên bản trình duyệt, adapter đang bật, ID bản ghi, dữ liệu trước/sau khi lưu, nhãn trạng thái và ảnh chụp Dashboard, Editor.</td></tr>
+                <tr><th>Result</th><td><span class="pill pill-fail">Failed</span> (chưa thực hiện kiểm thử).</td></tr>
               </tbody>
             </table>
           </div>
@@ -1225,7 +1229,7 @@
             </div>
             <div class="tc-head-right">
               <span class="pill pill-cv">SeekerBot</span>
-              <span class="pill pill-notrun">NOT RUN</span>
+              <span class="pill pill-fail">Failed</span>
               <span class="tc-toggle-icon" aria-hidden="true"></span>
             </div>
           </summary>
@@ -1233,8 +1237,8 @@
             <table class="spec-table">
               <tbody>
                 <tr><th>Test case</th><td>SeekerBot trả gợi ý cho một dự án; bỏ qua ở lần đầu, chỉnh sửa và chấp nhận ở lần thứ hai</td></tr>
-                <tr><th>Related Use case</th><td>UC-CV-04 (<code>FR-CV-06</code>, <code>FR-CV-09</code>, <code>BR-CV-02</code>).</td></tr>
-                <tr><th>Context</th><td>Editor mở sẵn một CV thử gồm hai dự án có ID cố định. Chặng kiểm tra phản hồi tất định dùng HTTP fixture đúng contract backend hoặc mock provider trong HTTP E2E. Panel trên trình duyệt gọi HTTP adapter; kiểm thử tất định trên trình duyệt sẽ ở trạng thái <code>BLOCKED</code> nếu thiếu harness chèn phản hồi mẫu. Không gọi DeepSeek thật trong quá trình soạn đặc tả.</td></tr>
+                <tr><th>Related Use case</th><td>UC-CV-04.</td></tr>
+                <tr><th>Context</th><td>Editor mở sẵn một CV thử gồm hai dự án có ID cố định. Chặng kiểm tra phản hồi tất định dùng HTTP fixture đúng contract backend hoặc mock provider trong HTTP E2E. Panel trên trình duyệt gọi HTTP adapter. Kiểm thử tất định trên trình duyệt cần công cụ chèn phản hồi mẫu. Kết quả dùng fixture chỉ áp dụng cho phạm vi mock. Không gọi DeepSeek thật trong quá trình soạn đặc tả.</td></tr>
                 <tr><th>Input Data</th><td>Dự án <code>P1</code> (<code>id: project-pa4-1</code>, <code>name: Website đặt sân</code>, <code>technologies: React, TypeScript</code>, <code>description: Xây dựng giao diện đặt sân cho đồ án học phần.</code>), dự án <code>P2</code> (<code>id: project-pa4-2</code>, <code>name: Quản lý thư viện</code>, <code>technologies: Next.js</code>, <code>description: Tạo màn hình tìm sách.</code>), <code>summary</code>: <code>Sinh viên CNTT tìm vị trí thực tập Frontend.</code>, thông tin liên hệ giả. Prompt gửi đi: <code>Viết lại mô tả dự án Website đặt sân cho rõ hành động, không thêm số liệu hoặc thành tích.</code> Hai fixture phản hồi khác <code>id</code> cùng trỏ đích <code>{section: project, itemId: project-pa4-1, field: description}</code> với <code>message</code>: <code>Bản mô tả có thể ngắn gọn hơn từ dữ kiện đã có.</code> và <code>replacementText</code>: <code>Xây dựng giao diện đặt sân cho đồ án học phần bằng React và TypeScript.</code>. Ở lần hai, người dùng sửa đề xuất thành <code>Xây dựng giao diện đặt sân bằng React và TypeScript cho đồ án học phần.</code> trước khi chấp nhận.</td></tr>
                 <tr><th>Expected Output</th><td>Request gửi <code>mode=guidance</code>, <code>targetType=project</code>, <code>itemId=project-pa4-1</code> kèm ngữ cảnh chỉ thuộc <code>P1</code>. Phản hồi chứa <code>message</code> và tối đa một gợi ý trỏ vào <code>P1</code>. Khung chat chỉ hiển thị <code>message</code>, còn vùng inline review cạnh <code>P1</code> hiển thị song song bản gốc và đề xuất. Khi đang chờ duyệt hoặc khi bấm Bỏ qua, cả <code>P1</code>, <code>P2</code> và trạng thái chỉnh sửa (<code>dirty state</code>) đều giữ nguyên. Ở lần hai, chỉ sau khi bấm Chấp nhận gợi ý thì mô tả <code>P1</code> mới cập nhật đúng đoạn văn đã sửa; <code>P2</code>, <code>summary</code> và thông tin liên hệ không đổi, Live Preview phản ánh ngay nội dung mới của <code>P1</code>.</td></tr>
                 <tr>
@@ -1248,8 +1252,8 @@
                     </ol>
                   </td>
                 </tr>
-                <tr><th>Actual Output</th><td>Chưa thực hiện. Khi chạy sẽ ghi lại adapter hoặc provider sử dụng, mã HTTP, ID fixture, văn bản trước/sau chấp nhận và ảnh chụp inline review.</td></tr>
-                <tr><th>Result</th><td><span class="pill pill-notrun">NOT RUN</span> (đánh giá <code>PASSED (mock)</code> khi đạt đủ điều kiện với fixture; phần lưu về backend sau khi chấp nhận hiện <span class="pill pill-block">BLOCKED</span> do chưa có API CV).</td></tr>
+                <tr><th>Actual Output</th><td>Chưa thực hiện. Phần lưu CV về backend sau khi chấp nhận gợi ý chưa chạy được vì chưa có API CV. Khi chạy sẽ ghi lại adapter hoặc provider sử dụng, mã HTTP, ID fixture, văn bản trước/sau chấp nhận và ảnh chụp inline review.</td></tr>
+                <tr><th>Result</th><td><span class="pill pill-fail">Failed</span> (chưa thực hiện kiểm thử).</td></tr>
               </tbody>
             </table>
           </div>
@@ -1265,7 +1269,7 @@
             </div>
             <div class="tc-head-right">
               <span class="pill pill-cv">CV Builder</span>
-              <span class="pill pill-notrun">NOT RUN</span>
+              <span class="pill pill-fail">Failed</span>
               <span class="tc-toggle-icon" aria-hidden="true"></span>
             </div>
           </summary>
@@ -1273,7 +1277,7 @@
             <table class="spec-table">
               <tbody>
                 <tr><th>Test case</th><td>Đối chiếu CV từ Editor qua Live Preview, Print Preview đến tệp PDF tải trực tiếp</td></tr>
-                <tr><th>Related Use case</th><td>UC-CV-09, UC-CV-03 (<code>FR-CV-05</code>, <code>FR-CV-22</code>, <code>BR-CV-04</code>, <code>BR-CV-08</code>, <code>NFR-CV-05</code>).</td></tr>
+                <tr><th>Related Use case</th><td>UC-CV-09<br>UC-CV-03</td></tr>
                 <tr><th>Context</th><td>Chạy trên trình duyệt Microsoft Edge trong hồ sơ kiểm thử riêng có bật tải tệp, không cần kết nối backend CV. Mã nguồn dùng Paged.js để phân trang và <code>html2canvas</code> kết hợp <code>jsPDF</code> để tải tệp PDF trực tiếp không qua hộp thoại in. Dùng dữ liệu CV dài hợp lệ theo bộ fixture <code>PDF-LONG</code>.</td></tr>
                 <tr><th>Input Data</th><td>Fixture <code>PDF-LONG</code> gồm tên <code>Nguyễn Minh An</code>, văn bản tiếng Việt có dấu, học vấn, kinh nghiệm, hai dự án, kỹ năng, thành tích, liên kết và các dòng bullet nhiều dòng. Chọn mẫu <code>modern-clean</code> (Modern Professional) và sửa câu trong dự án P1 từ <code>Thiết kế biểu mẫu nhập liệu.</code> thành <code>Thiết kế biểu mẫu nhập liệu và phản hồi lỗi rõ ràng.</code> trước khi mở Print Preview. Ghi nhận số trang thực tế <code>N</code> sau khi phân trang hoàn tất.</td></tr>
                 <tr><th>Expected Output</th><td>Live Preview, Print Preview và tệp PDF đều có câu mới và đủ các mục của fixture theo đúng mẫu đang chọn. Print Preview và PDF đúng khổ A4 dọc (210 x 297 mm). Tệp PDF mở được, có đúng <code>N</code> trang, hiển thị rõ tiếng Việt có dấu và dấu đầu dòng, không xuất hiện trang trắng thừa, lặp mục, cắt chữ hay tràn mép, và không dính khung Editor, thanh công cụ hay khung chat. Nút Xuất PDF tải tệp trực tiếp mà không bật Print dialog. Đổi lần lượt qua hai mẫu còn lại và quay về Editor vẫn giữ nguyên toàn bộ dữ liệu <code>CvDocument</code>.</td></tr>
@@ -1289,7 +1293,7 @@
                   </td>
                 </tr>
                 <tr><th>Actual Output</th><td>Chưa thực hiện. Khi chạy sẽ ghi lại phiên bản Edge, mã từng mẫu, số trang <code>N</code> tương ứng, tên và dung lượng tệp PDF cùng kết quả mở kiểm tra từng trang.</td></tr>
-                <tr><th>Result</th><td><span class="pill pill-notrun">NOT RUN</span> (chỉ ghi <code>Passed</code> khi tệp PDF thật của cả ba mẫu đã được mở và kiểm tra trực tiếp trên Edge).</td></tr>
+                <tr><th>Result</th><td><span class="pill pill-fail">Failed</span> (chưa thực hiện kiểm thử).</td></tr>
               </tbody>
             </table>
           </div>
@@ -1313,7 +1317,7 @@
             <table class="spec-table">
               <tbody>
                 <tr><th>Test case</th><td>Luồng phỏng vấn giọng nói song ngữ, xác nhận bản nháp STT và xử lý câu trả lời vượt mốc 180 giây</td></tr>
-                <tr><th>Related Use case</th><td>UC-VMI-01, UC-VMI-02, UC-VMI-03 (<code>FR-VMI-04</code>, <code>FR-VMI-10</code>, <code>FR-VMI-11</code>, <code>FR-VMI-12</code>, <code>FR-VMI-13</code>, <code>FR-VMI-14</code>, <code>FR-VMI-15</code>, <code>BR-VMI-03</code>, <code>NFR-VMI-01</code>, <code>NFR-VMI-02</code>).</td></tr>
+                <tr><th>Related Use case</th><td>UC-VMI-01<br>UC-VMI-02<br>UC-VMI-03</td></tr>
                 <tr><th>Context</th><td>Kiểm thử đồng thời hai mức trên backend NestJS nhánh <code>hoang/voice-mock-interview</code>: (a) bộ E2E tự động (<code>vmi-sessions.e2e-spec.ts</code>, <code>vmi-audio.e2e-spec.ts</code>, <code>vmi-interview-flow.e2e-spec.ts</code>) kiểm tra đầy đủ trạng thái HTTP và nghiệp vụ; (b) lượt đo loopback thật ngày 30/11/2026 trên CPU i5-12500H với <code>faster-whisper</code> (<code>small</code>, CPU int8, 4 luồng), dịch vụ <code>VieNeu TTS</code> (Turbo FP32, giọng Nhật Phong cho VI và Alba cho EN) và ngân hàng 2.355 câu hỏi hoạt động trên Supabase.</td></tr>
                 <tr><th>Input Data</th><td>Tạo phiên không CV (<code>position = BACKEND</code>, <code>level = INTERN</code>, <code>language = vi</code> và <code>en</code>, <code>targetQuestionCount = 5</code>). Thử gọi <code>POST /vmi/sessions/:id/start</code> với <code>{ deviceReady: false }</code> rồi gọi lại với <code>{ deviceReady: true }</code>. Tải audio câu hỏi tại <code>GET /vmi/sessions/:id/questions/:questionId/audio</code>. Gửi tệp audio hợp lệ tới <code>POST /vmi/sessions/:id/transcribe</code> (clip 26,36 giây VI và 26,68 giây EN trong lượt đo thật; thêm một lượt nộp câu trả lời sau 185 giây trong E2E để kiểm tra ngưỡng <code>BR-VMI-03</code>).</td></tr>
                 <tr><th>Expected Output</th><td>Yêu cầu bắt đầu phiên với <code>deviceReady: false</code> bị từ chối <code>400</code> và giữ trạng thái <code>SETUP</code>. Khi <code>deviceReady: true</code>, phiên chuyển sang <code>IN_PROGRESS</code> và trả câu hỏi mở đầu. Endpoint TTS trả <code>200</code> kèm <code>audio/wav</code> hợp lệ (PCM16 mono 44,1 kHz) đúng ngôn ngữ phiên. Endpoint <code>/transcribe</code> chỉ trả bản nháp văn bản để ứng viên xem và sửa, không tự động nộp vào phiên. Khi người dùng xác nhận và gửi <code>POST /vmi/sessions/:id/answers</code>, hệ thống ghi nhận đáp án, đánh dấu <code>timedOut: true</code> nếu <code>elapsedSeconds &gt; 180</code> mà không hủy câu trả lời, rồi chuyển sang câu kế tiếp cho tới câu kết thúc.</td></tr>
@@ -1354,7 +1358,7 @@
             <table class="spec-table">
               <tbody>
                 <tr><th>Test case</th><td>Chấm điểm độc lập tại backend theo công thức 50/30/20 và kiểm tra giá trị biên phân loại chưa làm tròn</td></tr>
-                <tr><th>Related Use case</th><td>UC-VMI-04: Tổng hợp, đánh giá buổi phỏng vấn (<code>FR-VMI-17</code>, <code>FR-VMI-18</code>, <code>FR-VMI-19</code>, <code>FR-VMI-20</code>, <code>BR-VMI-04</code>, <code>BR-VMI-05</code>, <code>NFR-VMI-02</code>).</td></tr>
+                <tr><th>Related Use case</th><td>UC-VMI-04: Tổng hợp, đánh giá buổi phỏng vấn.</td></tr>
                 <tr><th>Context</th><td>Chạy bộ unit test (<code>vmi-scoring.util.spec.ts</code>, <code>gemini-ai.provider.spec.ts</code>) và E2E (<code>vmi-evaluation.e2e-spec.ts</code>) trên NestJS với mock <code>AiProvider</code> có kiểm soát điểm thành phần, gồm cả tình huống AI cố tình chèn thêm trường <code>overallScore</code> hoặc <code>band</code> sai lệch.</td></tr>
                 <tr><th>Input Data</th><td>Ba nhóm đầu vào kiểm thử: (1) Phiên đã <code>ENDED</code> nhưng có 0 câu trả lời; (2) Phiên đang ở <code>IN_PROGRESS</code> (chưa kết thúc); (3) Phiên đã <code>ENDED</code> có câu trả lời với các bộ điểm thành phần ở mốc biên: <code>(49.99, 49.99, 49.99)</code>, <code>(50, 50, 50)</code>, <code>(74.99, 74.99, 74.99)</code>, <code>(75, 75, 75)</code>, và bộ <code>(74.999, 74.999, 74.999)</code> có đính kèm trường giả <code>overallScore: 100, band: "GREEN"</code> từ AI. Chạy ở cả ngôn ngữ <code>vi</code> và <code>en</code>.</td></tr>
                 <tr><th>Expected Output</th><td>Phiên có 0 câu trả lời trả <code>422 Unprocessable Entity</code> và không lưu báo cáo. Phiên chưa kết thúc bị từ chối <code>409 Conflict</code>. Với phiên hợp lệ, backend bỏ qua mọi điểm tổng do AI gửi thêm, tự tính <code>rawScore = technical * 0.5 + problemSolving * 0.3 + communication * 0.2</code>, phân loại band trên giá trị chưa làm tròn (<code>49.99</code> và <code>49.999</code> thuộc <code>RED</code>; <code>50</code>, <code>74.99</code> và <code>74.999</code> thuộc <code>YELLOW</code>; <code>75</code> thuộc <code>GREEN</code>), sau đó mới làm tròn <code>overallScore</code> 2 chữ số thập phân khi trả JSON. Báo cáo trả đủ <code>strengths</code>, <code>knowledgeGaps</code>, <code>suggestedAnswers</code>, <code>reviewTopics</code>, <code>recommendation</code> và <code>disclaimer</code> đúng ngôn ngữ phiên.</td></tr>
@@ -1394,7 +1398,7 @@
             <table class="spec-table">
               <tbody>
                 <tr><th>Test case</th><td>Bảo toàn dữ liệu phiên và khôi phục câu hỏi, báo cáo khi dịch vụ AI lỗi hoặc timeout</td></tr>
-                <tr><th>Related Use case</th><td>UC-VMI-02, UC-VMI-04 (<code>FR-VMI-27</code>, <code>FR-VMI-28</code>, <code>NFR-VMI-04</code>).</td></tr>
+                <tr><th>Related Use case</th><td>UC-VMI-02<br>UC-VMI-04</td></tr>
                 <tr><th>Context</th><td>Chạy bộ kiểm thử chịu lỗi <code>vmi-resilience.e2e-spec.ts</code> và <code>vmi.service.spec.ts</code> trên NestJS với mock <code>AiProvider</code> giả lập lỗi HTTP <code>502</code>, <code>503</code> (Service Unavailable) và <code>504</code> (Gateway Timeout), kèm kiểm tra gửi song song hai yêu cầu retry cùng lúc.</td></tr>
                 <tr><th>Input Data</th><td>Phiên <code>IN_PROGRESS</code> mục tiêu 5 câu: (1) Nộp câu trả lời hợp lệ ở lượt đang mở trong khi <code>generateNextQuestion</code> ném lỗi <code>504</code> (timeout) ở lần gọi đầu, sau đó hồi phục ở lần gọi retry; (2) Gửi đồng thời hai request <code>POST /vmi/sessions/:id/next-question/retry</code>; (3) Sau khi phiên <code>ENDED</code>, gọi <code>POST /vmi/sessions/:id/evaluate</code> khi <code>evaluateInterview</code> ném <code>503</code>/<code>504</code>, sau đó phục hồi và gọi <code>POST /vmi/sessions/:id/report/retry</code>.</td></tr>
                 <tr><th>Expected Output</th><td>Khi <code>generateNextQuestion</code> lỗi, câu trả lời vừa nộp vẫn được lưu trọn vẹn trong phiên, cờ <code>pendingNextQuestion</code> bật <code>true</code>, API trả mã lỗi <code>503</code>/<code>504</code> có cấu trúc (không lộ khóa bí mật hay nội dung lỗi nội bộ), và không cho nộp thêm câu trả lời trùng. Khi gọi <code>POST /next-question/retry</code>, yêu cầu song song thứ hai bị chặn <code>409</code>, chỉ gọi AI đúng 1 lần, sinh đúng câu tiếp theo mà không sinh thừa câu thứ 6. Khi <code>evaluateInterview</code> lỗi, phiên chuyển sang <code>REPORT_FAILED</code>, giữ nguyên 100% transcript, không tự gán <code>0%</code>, và cho tạo lại báo cáo thành công qua <code>POST /report/retry</code> khi AI hồi phục.</td></tr>
