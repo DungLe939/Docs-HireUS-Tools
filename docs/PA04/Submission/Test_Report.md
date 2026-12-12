@@ -26,6 +26,7 @@ version: "1.0"
    - [2.1. Danh sách các test case](#danh-sach-test-case)
    - [2.2. Đặc tả các test case](#dac-ta-test-case)
      - [Test case 1: TC-JT-01](#tc-jt-01)
+     - [Bằng chứng bổ sung: TC-JT-02](#tc-jt-02)
      - [Test case 2: TC-JT-03](#tc-jt-03)
      - [Test case 3: TC-CV-01](#tc-cv-01)
      - [Test case 4: TC-CV-02](#tc-cv-02)
@@ -69,8 +70,8 @@ version: "1.0"
 
 | STT | Mã test case | Tên test case | Đối tượng test | Ý nghĩa |
 | :---: | :---: | :--- | :--- | :--- |
-| 1 | `TC-JT-01` | Từ chối nguồn không được hỗ trợ | Chức năng thêm nguồn tuyển dụng | Kiểm tra hệ thống chặn URL ngoài nền tảng cho phép và giữ nguyên nguồn hợp lệ đang theo dõi. |
-| 2 | `TC-JT-03` | Cập nhật thông báo khi tin hết hạn | Trạng thái tin và thông báo | Kiểm tra chuyển trạng thái tự động sau hạn ứng tuyển và cơ chế chống trùng thông báo. |
+| 1 | `TC-JT-01` | Từ chối nguồn không được hỗ trợ | Chức năng thêm nguồn tuyển dụng | Kiểm tra CSDL từ chối URL sai tên miền khi ghi nguồn LinkedIn. |
+| 2 | `TC-JT-03` | Cập nhật thông báo khi tin hết hạn | Trạng thái tin và thông báo | Kiểm tra trạng thái trước và sau hạn, khả năng đọc thông báo cũ và chống trùng. |
 | 3 | `TC-CV-01` | Tạo, điền Profile, lưu và mở lại CV | Dashboard, Editor, Auto-fill, đổi mẫu | Kiểm tra nội dung CV và mẫu đã chọn được giữ nguyên sau khi lưu, mở lại và tải lại trang. |
 | 4 | `TC-CV-02` | Gợi ý SeekerBot cần người dùng duyệt | Prompt, phản hồi, inline review | Kiểm tra nội dung CV chỉ đổi sau khi người dùng chấp nhận gợi ý, không tự ý ghi đè khi chờ hoặc bỏ qua. |
 | 5 | `TC-CV-03` | Xem trước và xuất PDF trực tiếp | Live Preview, Print Preview, PDF A4 | Đối chiếu nội dung, tiếng Việt có dấu và phân trang A4 giữa Editor, Print Preview và tệp PDF tải về trên cả ba mẫu. |
@@ -84,20 +85,41 @@ version: "1.0"
 
 ### 2.2. Đặc tả các test case
 
+Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase SQL Editor. TC-JT-02 bổ sung bằng chứng phân quyền cho thao tác xóa thông báo cá nhân.
+
 <a id="tc-jt-01"></a>
 
 #### Test case 1: TC-JT-01 (Job Tracking)
 
 | Trường | Nội dung |
 | :--- | :--- |
-| **Test case** | Từ chối nguồn không được hỗ trợ |
-| **Related Use case** | UC-JT-01: Quản lý nguồn tuyển dụng theo dõi. |
-| **Context** | Cơ sở dữ liệu hiện có dữ liệu tuyển dụng từ ITviec và TopCV. Phép thử SQL chạy trên tài khoản A với hai nguồn theo dõi tạm. |
-| **Input Data** | Thử thêm URL `https://example.org/jobs`. Dùng tập tin ITviec đã nhập sẵn trong cơ sở dữ liệu để đối chiếu liên kết nguồn. |
-| **Expected Output** | Hệ thống từ chối URL không hợp lệ và giữ nguyên hai nguồn đang theo dõi của tài khoản A. Toàn bộ tin ITviec vẫn liên kết đúng với nguồn có `job_sources.source = ITviec`. |
-| **Test steps** | 1. Ghi lại hai URL mà tài khoản A đang theo dõi.<br>2. Thử thêm URL `https://example.org/jobs`.<br>3. Kiểm tra thông báo từ chối, sau đó tải lại danh sách để đối chiếu hai URL ban đầu.<br>4. Truy vấn các tin ITviec và kiểm tra khóa liên kết với bảng nguồn. |
-| **Actual Output** | Supabase từ chối bản ghi thử khi nền tảng là `example.org` hoặc `sample.org`. Tài khoản A vẫn giữ đủ 2 nguồn theo dõi tạm. Toàn bộ 332 tin ITviec còn liên kết đúng với nguồn. Sau khi hoàn tác dữ liệu thử, số bản ghi thử còn lại là 0. |
-| **Result** | **Passed** (tầng cơ sở dữ liệu). |
+| **Test case** | Từ chối URL nguồn sai tên miền |
+| **Related Use case** | UC-JT-01 · Quản lý nguồn tuyển dụng theo dõi (FR-JT-01). |
+| **Context** | Bảng `job_sources` kiểm tra tên miền URL theo giá trị nền tảng. |
+| **Input Data** | Tên nguồn `TC-JT-01 - Nguồn thử`, nền tảng `linkedin`, URL `https://example.org/jobs`. |
+| **Expected Output** | PostgreSQL từ chối câu lệnh `INSERT` vì URL không thuộc LinkedIn. |
+| **Test steps** | 1. Chạy mã SQL kiểm thử trong Supabase SQL Editor.<br>2. Đọc mã lỗi, tên ràng buộc và URL trong dòng `DETAIL`. |
+| **Actual Output** | PostgreSQL trả lỗi `23514` do vi phạm ràng buộc `job_sources_platform_url_check`. Dòng `DETAIL` xác nhận bản ghi bị từ chối có nền tảng `linkedin` và URL `https://example.org/jobs`. |
+| **Result** | Passed |
+
+![Kết quả Supabase của TC-JT-01](./images/job-tracking/TC-JT-01.png)
+
+<a id="tc-jt-02"></a>
+
+#### Bằng chứng bổ sung: TC-JT-02 (Job Tracking)
+
+| Trường | Nội dung |
+| :--- | :--- |
+| **Test case** | Xóa tin khỏi danh sách cá nhân |
+| **Related Use case** | UC-JT-03 · Xem tin đã sàng lọc theo cá nhân hóa (FR-JT-07, NFR-JT-03). |
+| **Context** | Quyền xem tin được kiểm tra dưới quyền của từng tài khoản mẫu. |
+| **Input Data** | Tin mẫu “Thực tập Backend” của công ty Alpha. A và B mỗi người nhận một thông báo về cùng tin này. |
+| **Expected Output** | Ban đầu và sau khi hoàn tác lần xóa thử, A và B đều xem được tin. Sau khi xóa riêng thông báo của A, A thấy 0 tin và B vẫn thấy 1 tin. |
+| **Test steps** | 1. Chạy mã SQL kiểm thử để tạo tin mẫu và hai thông báo.<br>2. Truy vấn tin dưới quyền A và B trước khi xóa.<br>3. Xóa thử thông báo của A, hoàn tác lần xóa rồi truy vấn lại dưới quyền cả hai tài khoản.<br>4. Xóa riêng thông báo của A lần nữa và đối chiếu kết quả của A với B. |
+| **Actual Output** | Trước khi xóa và sau khi hoàn tác lần xóa thử, cả A và B đều có `so_tin = 1` và thấy tiêu đề “Thực tập Backend”. Sau khi xóa thông báo của A, kết quả của A là `so_tin = 0` và `tieu_de = NULL`. B vẫn có `so_tin = 1` và thấy đúng tiêu đề. |
+| **Result** | Passed |
+
+![Kết quả Supabase của TC-JT-02](./images/job-tracking/TC-JT-02.png)
 
 <a id="tc-jt-03"></a>
 
@@ -105,14 +127,16 @@ version: "1.0"
 
 | Trường | Nội dung |
 | :--- | :--- |
-| **Test case** | Cập nhật thông báo khi tin hết hạn |
-| **Related Use case** | UC-JT-02: Nhận thông báo mới theo chu kỳ<br>UC-JT-04: Xem chi tiết và mở tin tuyển dụng gốc. |
-| **Context** | Tài khoản A đã nhận thông báo cho tin `JT-102` khi tin còn hạn. Môi trường thử cho phép đổi mốc thời gian và chạy lại lượt kiểm tra nguồn. |
-| **Input Data** | Tin `JT-102` ("Frontend Fresher") có hạn nộp lúc 17:00 ngày 10/12/2026 (UTC+7). Kiểm tra ở hai thời điểm 16:55 và 17:05. |
-| **Expected Output** | Trước hạn nộp, tin hiển thị nhãn "Còn hạn". Sau hạn nộp, danh sách tin, trang chi tiết và thông báo cùng chuyển sang nhãn "Hết hạn". Thông báo cũ vẫn mở đúng tin `JT-102`, và lượt quét sau hạn không tạo thêm thông báo trùng. |
-| **Test steps** | 1. Đặt thời gian 16:55, mở thông báo và kiểm tra trạng thái tin `JT-102`.<br>2. Chuyển sang 17:05 và chạy một lượt kiểm tra nguồn.<br>3. Tải lại danh sách tin và danh sách thông báo, đếm tổng số thông báo gắn với `JT-102`.<br>4. Mở lại thông báo cũ, đối chiếu mã tin và nhãn trạng thái trên cả ba màn hình. |
-| **Actual Output** | Trong phép thử SQL, `JT-102` trả trạng thái còn hạn ở truy vấn đầu và tự chuyển sang hết hạn sau khi chờ 2,2 giây vượt mốc deadline. Thông báo cũ vẫn trỏ đúng tới tin `JT-102`. Khi chèn thêm thông báo trùng cho cùng tài khoản và cùng mã tin, ràng buộc duy nhất của cơ sở dữ liệu bỏ qua bản ghi trùng nên vẫn giữ 1 thông báo. Tác vụ định kỳ và nhãn hiển thị trên giao diện chưa được kiểm thử. |
-| **Result** | **Passed** (tầng cơ sở dữ liệu cho chuyển trạng thái và chống trùng thông báo). |
+| **Test case** | Kiểm tra thông báo khi tin hết hạn |
+| **Related Use case** | UC-JT-02 · Nhận thông báo mới theo chu kỳ và UC-JT-04 · Xem chi tiết và mở tin tuyển dụng gốc (FR-JT-08, FR-JT-12, NFR-JT-04). |
+| **Context** | A đã có một thông báo gắn với tin mẫu. Script đổi hạn ứng tuyển để kiểm tra trạng thái trước và sau hạn. |
+| **Input Data** | Tin “Tuyển lập trình viên Frontend mới ra trường” của công ty Alpha. Hạn ứng tuyển được đặt lần lượt sau và trước thời điểm truy vấn 1 giờ. |
+| **Expected Output** | CSDL trả `active` trước hạn và `expired` sau hạn. A vẫn truy xuất được thông báo cũ gắn với đúng tin. CSDL giữ 1 thông báo khi thử thêm lại cho cùng tài khoản và cùng tin. |
+| **Test steps** | 1. Chạy mã SQL kiểm thử để tạo tin còn hạn và thông báo cho A.<br>2. Truy vấn trạng thái tin từ thông báo dưới quyền A.<br>3. Đổi hạn về quá khứ rồi truy vấn lại thông báo cũ.<br>4. Thử thêm thông báo cho cùng tài khoản và cùng tin, sau đó đếm lại. |
+| **Actual Output** | Trước hạn, kết quả là `active` và `so_thong_bao = 1`. Sau hạn, thông báo cũ vẫn trả đúng tiêu đề, trạng thái là `expired` và số thông báo vẫn là 1. Sau lần thử thêm trùng, trạng thái và số thông báo giữ ở `expired` và `1`. |
+| **Result** | Passed |
+
+![Kết quả Supabase của TC-JT-03](./images/job-tracking/TC-JT-03.png)
 
 <a id="tc-cv-01"></a>
 

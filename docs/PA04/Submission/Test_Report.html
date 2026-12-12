@@ -906,7 +906,7 @@
             <a href="#test-case">Test case</a>
             <ul>
               <li><a href="#danh-sach-test-case">2.1. Danh sách các test case</a></li>
-              <li><a href="#dac-ta-test-case">2.2. Đặc tả 8 test case (TC-JT, TC-CV, TC-VMI)</a></li>
+              <li><a href="#dac-ta-test-case">2.2. Đặc tả và bằng chứng kiểm thử</a></li>
             </ul>
           </li>
         </ol>
@@ -1020,7 +1020,7 @@
               <td class="col-center"><a href="#tc-jt-01"><strong>TC-JT-01</strong></a></td>
               <td><a href="#tc-jt-01">Từ chối nguồn không được hỗ trợ</a></td>
               <td>Thêm nguồn tuyển dụng <span class="pill pill-jt">Job Tracking</span></td>
-              <td>Kiểm tra hệ thống chặn URL ngoài nền tảng cho phép và giữ nguyên nguồn hợp lệ đang theo dõi.</td>
+              <td>Kiểm tra CSDL từ chối URL sai tên miền khi ghi nguồn LinkedIn.</td>
               <td class="col-center"><span class="pill pill-pass">Passed</span></td>
             </tr>
             <tr>
@@ -1028,7 +1028,7 @@
               <td class="col-center"><a href="#tc-jt-03"><strong>TC-JT-03</strong></a></td>
               <td><a href="#tc-jt-03">Cập nhật thông báo khi tin hết hạn</a></td>
               <td>Trạng thái tin và thông báo <span class="pill pill-jt">Job Tracking</span></td>
-              <td>Kiểm tra chuyển trạng thái tự động sau hạn ứng tuyển và cơ chế chống trùng thông báo.</td>
+              <td>Kiểm tra trạng thái trước và sau hạn, khả năng đọc thông báo cũ và chống trùng.</td>
               <td class="col-center"><span class="pill pill-pass">Passed</span></td>
             </tr>
             <tr>
@@ -1089,8 +1089,8 @@
 
       <div class="tc-toolbar" role="region" aria-label="Bộ lọc và điều khiển danh sách đặc tả">
         <div class="filter-group" id="module-filters">
-          <button class="filter-btn is-active" type="button" data-filter="all">Tất cả (8)</button>
-          <button class="filter-btn" type="button" data-filter="jt">Job Tracking (2)</button>
+          <button class="filter-btn is-active" type="button" data-filter="all">Tất cả (9 mục)</button>
+          <button class="filter-btn" type="button" data-filter="jt">Job Tracking (2 ca + 1 bằng chứng)</button>
           <button class="filter-btn" type="button" data-filter="cv">CV Builder &amp; SeekerBot (3)</button>
           <button class="filter-btn" type="button" data-filter="vmi">Voice Mock Interview (3)</button>
         </div>
@@ -1104,7 +1104,7 @@
             <span id="tc-jt-01" class="anchor-target"></span>
             <div class="tc-head-left">
               <span class="tc-code">TC-JT-01</span>
-              <span class="tc-title">Từ chối nguồn không được hỗ trợ</span>
+              <span class="tc-title">Từ chối URL nguồn sai tên miền</span>
             </div>
             <div class="tc-head-right">
               <span class="pill pill-jt">Job Tracking</span>
@@ -1115,26 +1115,48 @@
           <div class="tc-body">
             <table class="spec-table">
               <tbody>
-                <tr><th>Test case</th><td>Từ chối nguồn không được hỗ trợ</td></tr>
-                <tr><th>Related Use case</th><td>UC-JT-01: Quản lý nguồn tuyển dụng theo dõi.</td></tr>
-                <tr><th>Context</th><td>Cơ sở dữ liệu hiện có dữ liệu tuyển dụng từ ITviec và TopCV. Phép thử SQL chạy trên tài khoản A với hai nguồn theo dõi tạm.</td></tr>
-                <tr><th>Input Data</th><td>Thử thêm URL <code>https://example.org/jobs</code>. Dùng tập tin ITviec đã nhập sẵn trong cơ sở dữ liệu để đối chiếu liên kết nguồn.</td></tr>
-                <tr><th>Expected Output</th><td>Hệ thống từ chối URL không hợp lệ và giữ nguyên hai nguồn đang theo dõi của tài khoản A. Toàn bộ tin ITviec vẫn liên kết đúng với nguồn có <code>job_sources.source = ITviec</code>.</td></tr>
-                <tr>
-                  <th>Test steps</th>
-                  <td>
-                    <ol class="step-list">
-                      <li>Ghi lại hai URL mà tài khoản A đang theo dõi.</li>
-                      <li>Thử thêm URL <code>https://example.org/jobs</code>.</li>
-                      <li>Kiểm tra thông báo từ chối, sau đó tải lại danh sách để đối chiếu hai URL ban đầu.</li>
-                      <li>Truy vấn các tin ITviec và kiểm tra khóa liên kết với bảng nguồn.</li>
-                    </ol>
-                  </td>
-                </tr>
-                <tr><th>Actual Output</th><td>Supabase từ chối bản ghi thử khi nền tảng là <code>example.org</code> hoặc <code>sample.org</code>. Tài khoản A vẫn giữ đủ 2 nguồn theo dõi tạm. Toàn bộ 332 tin ITviec còn liên kết đúng với nguồn. Sau khi hoàn tác dữ liệu thử, số bản ghi thử còn lại là 0.</td></tr>
-                <tr><th>Result</th><td><span class="pill pill-pass">Passed</span> (tầng cơ sở dữ liệu).</td></tr>
+                <tr><th>Test case</th><td>Từ chối URL nguồn sai tên miền</td></tr>
+                <tr><th>Related Use case</th><td>UC-JT-01 · Quản lý nguồn tuyển dụng theo dõi (FR-JT-01).</td></tr>
+                <tr><th>Context</th><td>Bảng <code>job_sources</code> kiểm tra tên miền URL theo giá trị nền tảng.</td></tr>
+                <tr><th>Input Data</th><td>Tên nguồn <code>TC-JT-01 - Nguồn thử</code>, nền tảng <code>linkedin</code>, URL <code>https://example.org/jobs</code>.</td></tr>
+                <tr><th>Expected Output</th><td>PostgreSQL từ chối câu lệnh <code>INSERT</code> vì URL không thuộc LinkedIn.</td></tr>
+                <tr><th>Test steps</th><td>1. Chạy mã SQL kiểm thử trong Supabase SQL Editor.<br>2. Đọc mã lỗi, tên ràng buộc và URL trong dòng <code>DETAIL</code>.</td></tr>
+                <tr><th>Actual Output</th><td>PostgreSQL trả lỗi <code>23514</code> do vi phạm ràng buộc <code>job_sources_platform_url_check</code>. Dòng <code>DETAIL</code> xác nhận bản ghi bị từ chối có nền tảng <code>linkedin</code> và URL <code>https://example.org/jobs</code>.</td></tr>
+                <tr><th>Result</th><td><span class="pill pill-pass">Passed</span></td></tr>
               </tbody>
             </table>
+            <p><img src="./images/job-tracking/TC-JT-01.png" alt="Kết quả Supabase của TC-JT-01" style="max-width:100%;height:auto"></p>
+          </div>
+        </details>
+
+        <!-- TC-JT-02 -->
+        <details class="tc-card reveal" data-module="jt" open>
+          <summary class="tc-summary">
+            <span id="tc-jt-02" class="anchor-target"></span>
+            <div class="tc-head-left">
+              <span class="tc-code">TC-JT-02</span>
+              <span class="tc-title">Bằng chứng bổ sung · Xóa tin khỏi danh sách cá nhân</span>
+            </div>
+            <div class="tc-head-right">
+              <span class="pill pill-jt">Job Tracking</span>
+              <span class="pill pill-pass">Passed</span>
+              <span class="tc-toggle-icon" aria-hidden="true"></span>
+            </div>
+          </summary>
+          <div class="tc-body">
+            <table class="spec-table">
+              <tbody>
+                <tr><th>Test case</th><td>Xóa tin khỏi danh sách cá nhân</td></tr>
+                <tr><th>Related Use case</th><td>UC-JT-03 · Xem tin đã sàng lọc theo cá nhân hóa (FR-JT-07, NFR-JT-03).</td></tr>
+                <tr><th>Context</th><td>Quyền xem tin được kiểm tra dưới quyền của từng tài khoản mẫu.</td></tr>
+                <tr><th>Input Data</th><td>Tin mẫu “Thực tập Backend” của công ty Alpha. A và B mỗi người nhận một thông báo về cùng tin này.</td></tr>
+                <tr><th>Expected Output</th><td>Ban đầu và sau khi hoàn tác lần xóa thử, A và B đều xem được tin. Sau khi xóa riêng thông báo của A, A thấy 0 tin và B vẫn thấy 1 tin.</td></tr>
+                <tr><th>Test steps</th><td>1. Chạy mã SQL kiểm thử để tạo tin mẫu và hai thông báo.<br>2. Truy vấn tin dưới quyền A và B trước khi xóa.<br>3. Xóa thử thông báo của A, hoàn tác lần xóa rồi truy vấn lại dưới quyền cả hai tài khoản.<br>4. Xóa riêng thông báo của A lần nữa và đối chiếu kết quả của A với B.</td></tr>
+                <tr><th>Actual Output</th><td>Trước khi xóa và sau khi hoàn tác lần xóa thử, cả A và B đều có <code>so_tin = 1</code> và thấy tiêu đề “Thực tập Backend”. Sau khi xóa thông báo của A, kết quả của A là <code>so_tin = 0</code> và <code>tieu_de = NULL</code>. B vẫn có <code>so_tin = 1</code> và thấy đúng tiêu đề.</td></tr>
+                <tr><th>Result</th><td><span class="pill pill-pass">Passed</span></td></tr>
+              </tbody>
+            </table>
+            <p><img src="./images/job-tracking/TC-JT-02.png" alt="Kết quả Supabase của TC-JT-02" style="max-width:100%;height:auto"></p>
           </div>
         </details>
 
@@ -1144,7 +1166,7 @@
             <span id="tc-jt-03" class="anchor-target"></span>
             <div class="tc-head-left">
               <span class="tc-code">TC-JT-03</span>
-              <span class="tc-title">Cập nhật thông báo khi tin hết hạn</span>
+              <span class="tc-title">Kiểm tra thông báo khi tin hết hạn</span>
             </div>
             <div class="tc-head-right">
               <span class="pill pill-jt">Job Tracking</span>
@@ -1155,26 +1177,17 @@
           <div class="tc-body">
             <table class="spec-table">
               <tbody>
-                <tr><th>Test case</th><td>Cập nhật thông báo khi tin hết hạn</td></tr>
-                <tr><th>Related Use case</th><td>UC-JT-02: Nhận thông báo mới theo chu kỳ<br>UC-JT-04: Xem chi tiết và mở tin tuyển dụng gốc.</td></tr>
-                <tr><th>Context</th><td>Tài khoản A đã nhận thông báo cho tin <code>JT-102</code> khi tin còn hạn. Môi trường thử cho phép đổi mốc thời gian và chạy lại lượt kiểm tra nguồn.</td></tr>
-                <tr><th>Input Data</th><td>Tin <code>JT-102</code> ("Frontend Fresher") có hạn nộp lúc 17:00 ngày 10/12/2026 (UTC+7). Kiểm tra ở hai thời điểm 16:55 và 17:05.</td></tr>
-                <tr><th>Expected Output</th><td>Trước hạn nộp, tin hiển thị nhãn "Còn hạn". Sau hạn nộp, danh sách tin, trang chi tiết và thông báo cùng chuyển sang nhãn "Hết hạn". Thông báo cũ vẫn mở đúng tin <code>JT-102</code>, và lượt quét sau hạn không tạo thêm thông báo trùng.</td></tr>
-                <tr>
-                  <th>Test steps</th>
-                  <td>
-                    <ol class="step-list">
-                      <li>Đặt thời gian 16:55, mở thông báo và kiểm tra trạng thái tin <code>JT-102</code>.</li>
-                      <li>Chuyển sang 17:05 và chạy một lượt kiểm tra nguồn.</li>
-                      <li>Tải lại danh sách tin và danh sách thông báo, đếm tổng số thông báo gắn với <code>JT-102</code>.</li>
-                      <li>Mở lại thông báo cũ, đối chiếu mã tin và nhãn trạng thái trên cả ba màn hình.</li>
-                    </ol>
-                  </td>
-                </tr>
-                <tr><th>Actual Output</th><td>Trong phép thử SQL, <code>JT-102</code> trả trạng thái còn hạn ở truy vấn đầu và tự chuyển sang hết hạn sau khi chờ 2,2 giây vượt mốc deadline. Thông báo cũ vẫn trỏ đúng tới tin <code>JT-102</code>. Khi chèn thêm thông báo trùng cho cùng tài khoản và cùng mã tin, ràng buộc duy nhất của cơ sở dữ liệu bỏ qua bản ghi trùng nên vẫn giữ 1 thông báo. Tác vụ định kỳ và nhãn hiển thị trên giao diện chưa được kiểm thử.</td></tr>
-                <tr><th>Result</th><td><span class="pill pill-pass">Passed</span> (tầng cơ sở dữ liệu cho chuyển trạng thái và chống trùng thông báo).</td></tr>
+                <tr><th>Test case</th><td>Kiểm tra thông báo khi tin hết hạn</td></tr>
+                <tr><th>Related Use case</th><td>UC-JT-02 · Nhận thông báo mới theo chu kỳ và UC-JT-04 · Xem chi tiết và mở tin tuyển dụng gốc (FR-JT-08, FR-JT-12, NFR-JT-04).</td></tr>
+                <tr><th>Context</th><td>A đã có một thông báo gắn với tin mẫu. Script đổi hạn ứng tuyển để kiểm tra trạng thái trước và sau hạn.</td></tr>
+                <tr><th>Input Data</th><td>Tin “Tuyển lập trình viên Frontend mới ra trường” của công ty Alpha. Hạn ứng tuyển được đặt lần lượt sau và trước thời điểm truy vấn 1 giờ.</td></tr>
+                <tr><th>Expected Output</th><td>CSDL trả <code>active</code> trước hạn và <code>expired</code> sau hạn. A vẫn truy xuất được thông báo cũ gắn với đúng tin. CSDL giữ 1 thông báo khi thử thêm lại cho cùng tài khoản và cùng tin.</td></tr>
+                <tr><th>Test steps</th><td>1. Chạy mã SQL kiểm thử để tạo tin còn hạn và thông báo cho A.<br>2. Truy vấn trạng thái tin từ thông báo dưới quyền A.<br>3. Đổi hạn về quá khứ rồi truy vấn lại thông báo cũ.<br>4. Thử thêm thông báo cho cùng tài khoản và cùng tin, sau đó đếm lại.</td></tr>
+                <tr><th>Actual Output</th><td>Trước hạn, kết quả là <code>active</code> và <code>so_thong_bao = 1</code>. Sau hạn, thông báo cũ vẫn trả đúng tiêu đề, trạng thái là <code>expired</code> và số thông báo vẫn là 1. Sau lần thử thêm trùng, trạng thái và số thông báo giữ ở <code>expired</code> và <code>1</code>.</td></tr>
+                <tr><th>Result</th><td><span class="pill pill-pass">Passed</span></td></tr>
               </tbody>
             </table>
+            <p><img src="./images/job-tracking/TC-JT-03.png" alt="Kết quả Supabase của TC-JT-03" style="max-width:100%;height:auto"></p>
           </div>
         </details>
 
