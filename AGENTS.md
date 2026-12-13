@@ -19,6 +19,7 @@ không giả định agent có tool của một hãng hoặc có thể tạo sub
 - `docs/PA03/Material/`: đề bài và biểu mẫu Design Report (`Template#2-ThietKe-Compact-2019.pdf`).
 - `docs/PA03/Submission/`: Design Report bản `1.0` (`Design_Report.md`, `Design_Report.html`, chưa xác nhận nộp/duyệt) và bộ 11 sơ đồ thiết kế (9 sơ đồ Figma trong `images/{EER,architecture,logical_ERD}/` và 2 sơ đồ luồng AI cho Skill Gap và phỏng vấn thử trong `images/AI_flow/`) cùng chữ ký trong `images/chu_ky/` (xem `docs/PA03/Submission/README.md`).
 - `docs/PA04/Material/`: đề bài và biểu mẫu Test Report (`Template#3-KiemThu-Compact.pdf`).
+- `docs/PA04/Submission/`: Test Report bản `1.0` (`Test_Report.md`, `Test_Report.html`, chưa xác nhận nộp/duyệt) gồm 10 test case cho bốn phân hệ cùng 20 ảnh minh chứng trong `images/{job-tracking,cv-builder,vmi,job-matching}/` và chữ ký trong `images/chu_ky/`.
 - `docs/PROJECT_CONTEXT.md`, `docs/WEEKLY_TIMELINE.md`: tổng hợp để điều hướng,
   cần đối chiếu nguồn và hiện trạng.
 - `docs/Meetings/README.md`: mục lục biên bản, PDF gốc và các xác nhận mới của Dũng;
