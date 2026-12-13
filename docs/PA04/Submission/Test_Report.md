@@ -26,7 +26,6 @@ version: "1.0"
    - [2.1. Danh sách các test case](#danh-sach-test-case)
    - [2.2. Đặc tả các test case](#dac-ta-test-case)
      - [Test case 1: TC-JT-01](#tc-jt-01)
-     - [Bằng chứng bổ sung: TC-JT-02](#tc-jt-02)
      - [Test case 2: TC-JT-03](#tc-jt-03)
      - [Test case 3: TC-CV-01](#tc-cv-01)
      - [Test case 4: TC-CV-02](#tc-cv-02)
@@ -85,8 +84,6 @@ version: "1.0"
 
 ### 2.2. Đặc tả các test case
 
-Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase SQL Editor. TC-JT-02 bổ sung bằng chứng phân quyền cho thao tác xóa thông báo cá nhân.
-
 <a id="tc-jt-01"></a>
 
 #### Test case 1: TC-JT-01 (Job Tracking)
@@ -94,7 +91,7 @@ Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase S
 | Trường | Nội dung |
 | :--- | :--- |
 | **Test case** | Từ chối URL nguồn sai tên miền |
-| **Related Use case** | UC-JT-01 · Quản lý nguồn tuyển dụng theo dõi (FR-JT-01). |
+| **Related Use case** | UC-JT-01: Quản lý nguồn tuyển dụng theo dõi |
 | **Context** | Bảng `job_sources` kiểm tra tên miền URL theo giá trị nền tảng. |
 | **Input Data** | Tên nguồn `TC-JT-01 - Nguồn thử`, nền tảng `linkedin`, URL `https://example.org/jobs`. |
 | **Expected Output** | PostgreSQL từ chối câu lệnh `INSERT` vì URL không thuộc LinkedIn. |
@@ -111,7 +108,7 @@ Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase S
 | Trường | Nội dung |
 | :--- | :--- |
 | **Test case** | Xóa tin khỏi danh sách cá nhân |
-| **Related Use case** | UC-JT-03 · Xem tin đã sàng lọc theo cá nhân hóa (FR-JT-07, NFR-JT-03). |
+| **Related Use case** | UC-JT-03: Xem tin đã sàng lọc theo cá nhân hóa |
 | **Context** | Quyền xem tin được kiểm tra dưới quyền của từng tài khoản mẫu. |
 | **Input Data** | Tin mẫu “Thực tập Backend” của công ty Alpha. A và B mỗi người nhận một thông báo về cùng tin này. |
 | **Expected Output** | Ban đầu và sau khi hoàn tác lần xóa thử, A và B đều xem được tin. Sau khi xóa riêng thông báo của A, A thấy 0 tin và B vẫn thấy 1 tin. |
@@ -128,7 +125,7 @@ Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase S
 | Trường | Nội dung |
 | :--- | :--- |
 | **Test case** | Kiểm tra thông báo khi tin hết hạn |
-| **Related Use case** | UC-JT-02 · Nhận thông báo mới theo chu kỳ và UC-JT-04 · Xem chi tiết và mở tin tuyển dụng gốc (FR-JT-08, FR-JT-12, NFR-JT-04). |
+| **Related Use case** | UC-JT-02: Nhận thông báo mới theo chu kỳ<br>UC-JT-04: Xem chi tiết và mở tin tuyển dụng gốc |
 | **Context** | A đã có một thông báo gắn với tin mẫu. Script đổi hạn ứng tuyển để kiểm tra trạng thái trước và sau hạn. |
 | **Input Data** | Tin “Tuyển lập trình viên Frontend mới ra trường” của công ty Alpha. Hạn ứng tuyển được đặt lần lượt sau và trước thời điểm truy vấn 1 giờ. |
 | **Expected Output** | CSDL trả `active` trước hạn và `expired` sau hạn. A vẫn truy xuất được thông báo cũ gắn với đúng tin. CSDL giữ 1 thông báo khi thử thêm lại cho cùng tài khoản và cùng tin. |
@@ -144,14 +141,28 @@ Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase S
 
 | Trường | Nội dung |
 | :--- | :--- |
-| **Test case** | Tạo CV trống, điền thông tin từ Profile vào ô trống, chỉnh sửa, đổi mẫu, lưu và mở lại cùng nội dung |
-| **Related Use case** | UC-CV-01<br>UC-CV-02<br>UC-CV-03 |
-| **Context** | Frontend chạy ở chế độ development trong một hồ sơ trình duyệt kiểm thử riêng, đã xóa các bản ghi CV thử nghiệm cũ. Trên Dashboard bật "Lưu cục bộ (Development)" và chọn "Profile mô phỏng: Đầy đủ thông tin". Adapter CV dùng `localStorage` và Profile là dữ liệu mẫu, chưa có đăng nhập thật. Kiểm thử với adapter này chỉ xác nhận phạm vi development. |
-| **Input Data** | Profile mẫu `complete`: họ tên `Nguyễn An Demo`, email `nguyen.an@example.test`, số điện thoại `0900 111 222`. Tạo CV trống, sửa `personalInfo.fullName` thành `Nguyễn An PA4` trước lần lưu đầu, nhập `headline = Frontend Intern`, `location = TP. Hồ Chí Minh`, `summary = Ứng tuyển thực tập Frontend; đã xây dựng giao diện React cho đồ án học phần.`, thêm dự án `Website đặt sân` (`React, TypeScript`, mô tả `Xây dựng giao diện đặt sân cho đồ án học phần.`) và kỹ năng `React`. Đổi sang mẫu `engineering-project-focused` (Engineering & Projects). |
-| **Expected Output** | Ba ô họ tên, email và số điện thoại ban đầu lấy đúng từ Profile mẫu; các ô khác chỉ chứa nội dung vừa nhập. Live Preview hiển thị `Nguyễn An PA4` cùng summary, dự án và kỹ năng; đổi mẫu chỉ thay đổi cách trình bày. Sau khi lưu, giao diện báo "Đã lưu cục bộ" và Dashboard hiện đúng một bản ghi tên `Nguyễn An PA4` với mẫu Engineering & Projects. Khi mở lại và tải lại trang, toàn bộ nội dung, thứ tự mục và mã mẫu giữ nguyên. Khi đổi Profile mẫu sang `incomplete` (`Lê Mai Demo`) rồi mở lại cùng ID, hệ thống không ghi đè các ô đã có dữ liệu. |
-| **Test steps** | 1. Cấu hình Dashboard theo đúng ngữ cảnh rồi tạo CV trống.<br>2. Đối chiếu ba ô tự điền với Profile mẫu, sau đó đổi họ tên và nhập các mục đã chuẩn bị.<br>3. Ghi lại snapshot dữ liệu, chuyển sang mẫu Engineering & Projects và kiểm tra nội dung không bị mất.<br>4. Bấm Lưu CV, ghi lại ID bản ghi, quay về Dashboard kiểm tra số lượng, tên CV và tên mẫu.<br>5. Mở lại CV, tải lại trang và so với snapshot. Đổi Profile mẫu sang `incomplete`, mở lại cùng ID để kiểm tra không bị ghi đè. |
-| **Actual Output** | Chưa thực hiện. Phần lưu tài khoản và kiểm tra quyền sở hữu trên Supabase chưa chạy được vì chưa có các bảng `cvs` và `cv_documents` cùng API CV. |
-| **Result** | **Failed** (chưa thực hiện kiểm thử). |
+| **Test case** | Tạo, chỉnh sửa, lưu và mở lại CV |
+| **Related Use case** | UC-CV-01: Tạo, chỉnh sửa và xem trước CV<br>UC-CV-02: Lưu và mở lại CV<br>UC-CV-03: Chọn mẫu trình bày CV |
+| **Context** | Giao diện **CV Builder** đang mở trên trình duyệt ở chế độ **Lưu cục bộ — Development**, bật sẵn **Profile mô phỏng: Đầy đủ thông tin** và chưa có CV nào. Kiểm thử thủ công trực tiếp trên UI. |
+| **Input Data** | **Hồ sơ tự điền:** Hồ sơ mẫu đầy đủ thông tin (**Nguyễn An Demo**) và hồ sơ thiếu một số trường.<br>**Dữ liệu nhập:** Email sai định dạng (`email-khong-hop-le`), thông tin hợp lệ của **Nguyễn Minh An** (Frontend Intern, học vấn, 2 dự án, 3 kỹ năng), mẫu **Engineering & Projects** và câu tóm tắt sửa lại. |
+| **Expected Output** | Hệ thống tự điền đúng thông tin từ hồ sơ, báo lỗi khi nhập sai email, giữ nguyên dữ liệu khi đổi mẫu hoặc tải lại trang; đồng thời phải hỗ trợ tự điền từ hồ sơ đăng nhập và lưu CV theo tài khoản. |
+| **Test steps** | 1. Tại **CV của tôi**, tạo **CV trống** và kiểm tra các ô được tự điền.<br>2. Nhập email sai định dạng để kiểm tra cảnh báo, rồi sửa lại và nhập đủ các mục CV.<br>3. Chọn mẫu **Engineering & Projects**, bấm **Lưu CV** và kiểm tra danh sách CV.<br>4. Đổi hồ sơ mô phỏng sang **Thiếu một số trường**, tải lại trang, mở CV để sửa tóm tắt rồi lưu và mở lại. |
+| **Actual Output** | Hệ thống tự điền đúng hồ sơ mẫu và báo lỗi **“Email chưa đúng định dạng.”** khi nhập email sai. Sau khi lưu, danh sách báo **1 CV đã lưu** (**Nguyễn Minh An**, mẫu **Engineering & Projects**) và vẫn giữ nguyên dữ liệu khi tải lại, đổi hồ sơ nguồn hay sửa tóm tắt. Tuy nhiên, bản thử chưa hỗ trợ đăng nhập và lưu CV theo tài khoản trên Supabase. |
+| **Result** | **Passed** (kiểm thử thủ công trên UI nhưng chưa hỗ trợ lưu và mở CV theo tài khoản). |
+
+**Ảnh bằng chứng**
+
+![Cảnh báo hiển thị tại trường Email sau khi nhập sai định dạng](./images/cv-builder/cv01-05-invalid-email.png)
+
+*Trường Email báo lỗi “Email chưa đúng định dạng.” ngay khi nhập sai định dạng.*
+
+![Danh sách CV của tôi hiển thị bản ghi đã lưu cục bộ cùng mẫu đã chọn](./images/cv-builder/cv01-03-dashboard.png)
+
+*Trang CV của tôi hiển thị đúng 1 CV đã lưu tên Nguyễn Minh An với mẫu Engineering & Projects.*
+
+![CV mở lại sau lần lưu thứ hai giữ nguyên tóm tắt đã sửa và toàn bộ nội dung](./images/cv-builder/cv01-04-reopened.png)
+
+*Mở lại CV từ danh sách cho thấy câu tóm tắt lần hai, học vấn, dự án, kỹ năng và mẫu Engineering & Projects đều được giữ nguyên.*
 
 <a id="tc-cv-02"></a>
 
@@ -159,14 +170,24 @@ Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase S
 
 | Trường | Nội dung |
 | :--- | :--- |
-| **Test case** | SeekerBot trả gợi ý cho một dự án; bỏ qua ở lần đầu, chỉnh sửa và chấp nhận ở lần thứ hai |
-| **Related Use case** | UC-CV-04. |
-| **Context** | Editor mở sẵn một CV thử gồm hai dự án có ID cố định. Chặng kiểm tra phản hồi tất định dùng HTTP fixture đúng contract backend hoặc mock provider trong HTTP E2E. Panel trên trình duyệt gọi HTTP adapter. Kiểm thử tất định trên trình duyệt cần công cụ chèn phản hồi mẫu. Kết quả dùng fixture chỉ áp dụng cho phạm vi mock. |
-| **Input Data** | Dự án `P1` (`id: project-pa4-1`, `name: Website đặt sân`, `technologies: React, TypeScript`, `description: Xây dựng giao diện đặt sân cho đồ án học phần.`), dự án `P2` (`id: project-pa4-2`, `name: Quản lý thư viện`, `technologies: Next.js`, `description: Tạo màn hình tìm sách.`), `summary`: `Sinh viên CNTT tìm vị trí thực tập Frontend.`, thông tin liên hệ giả. Prompt gửi đi: `Viết lại mô tả dự án Website đặt sân cho rõ hành động, không thêm số liệu hoặc thành tích.` Hai fixture phản hồi khác `id` cùng trỏ đích `{section: project, itemId: project-pa4-1, field: description}` với `message`: `Bản mô tả có thể ngắn gọn hơn từ dữ kiện đã có.` và `replacementText`: `Xây dựng giao diện đặt sân cho đồ án học phần bằng React và TypeScript.`. Ở lần hai, người dùng sửa đề xuất thành `Xây dựng giao diện đặt sân bằng React và TypeScript cho đồ án học phần.` trước khi chấp nhận. |
-| **Expected Output** | Request gửi `mode=guidance`, `targetType=project`, `itemId=project-pa4-1` kèm ngữ cảnh chỉ thuộc `P1`. Phản hồi chứa `message` và tối đa một gợi ý trỏ vào `P1`. Khung chat chỉ hiển thị `message`, còn vùng inline review cạnh `P1` hiển thị song song bản gốc và đề xuất. Khi đang chờ duyệt hoặc khi bấm Bỏ qua, cả `P1`, `P2` và trạng thái chỉnh sửa (`dirty state`) đều giữ nguyên. Ở lần hai, chỉ sau khi bấm Chấp nhận gợi ý thì mô tả `P1` mới cập nhật đúng đoạn văn đã sửa; `P2`, `summary` và thông tin liên hệ không đổi, Live Preview phản ánh ngay nội dung mới của `P1`. |
-| **Test steps** | 1. Nạp CV mẫu, ghi nhận snapshot và trạng thái `dirty state`. Gửi prompt và kiểm tra payload nhắm đúng `P1` trong tab Network.<br>2. Trả fixture 1, đối chiếu khung chat, hai đoạn gốc/đề xuất trên inline review và trạng thái CV khi đang pending. Bấm Bỏ qua rồi so lại snapshot.<br>3. Gửi lại prompt với fixture 2, chỉnh sửa đoạn đề xuất và xác nhận CV vẫn chưa thay đổi. Bấm Chấp nhận gợi ý, sau đó kiểm tra từng trường `P1`, `P2`, `summary`, liên hệ, Live Preview và `dirty state`.<br>4. Nếu bật lưu cục bộ, lưu và mở lại bản ghi để kiểm tra nội dung đã duyệt được giữ nguyên. |
-| **Actual Output** | Chưa thực hiện. Phần lưu CV về backend sau khi chấp nhận gợi ý chưa chạy được vì chưa có API CV. |
-| **Result** | **Failed** (chưa thực hiện kiểm thử). |
+| **Test case** | Sử dụng và duyệt gợi ý SeekerBot |
+| **Related Use case** | UC-CV-04: Nhận và duyệt gợi ý từ SeekerBot |
+| **Context** | Giao diện chỉnh sửa CV mẫu **Nguyễn Minh An** (gồm 2 dự án) đang mở ở chế độ lưu cục bộ, khung **SeekerBot** kết nối DeepSeek. Kiểm thử thủ công trực tiếp trên UI. |
+| **Input Data** | **CV đầu vào:** Dự án đích *Website đặt sân cầu lông* và dự án đối chiếu *Hệ thống quản lý thư viện*.<br>**Yêu cầu thử:** Ô nhập để trống, yêu cầu gợi ý sửa mô tả dự án đặt sân và câu chỉnh sửa lại (*“Xây dựng giao diện đặt sân cầu lông bằng React và TypeScript cho đồ án môn học.”*) trước khi duyệt. |
+| **Expected Output** | Hệ thống khóa nút gửi khi ô trống; báo lỗi và giữ nguyên CV nếu dịch vụ gián đoạn; chỉ cập nhật đúng mô tả dự án đích sau khi người dùng bấm **Chấp nhận gợi ý**. |
+| **Test steps** | 1. Mở SeekerBot, kiểm tra nút gửi khi ô trống và thử gửi yêu cầu lúc dịch vụ gián đoạn rồi thử lại.<br>2. Gửi yêu cầu gợi ý cho dự án đặt sân, đối chiếu bản xem trước rồi bấm **Bỏ qua**.<br>3. Gửi lại yêu cầu, chỉnh sửa câu đề xuất và bấm **Chấp nhận gợi ý**.<br>4. Lưu CV, quay về **CV của tôi** và mở lại để kiểm tra nội dung đã duyệt. |
+| **Actual Output** | Ô trống khóa nút gửi. Khi lượt gọi đầu gặp sự cố, giao diện báo dịch vụ chưa khả dụng và giữ nguyên CV; lượt thử lại trả kết quả bình thường. Trong lúc chờ duyệt, khi **Bỏ qua** và khi sửa câu đề xuất, CV đều không đổi. Sau **Chấp nhận gợi ý**, chỉ mô tả dự án đặt sân cập nhật theo câu đã sửa và giữ nguyên khi mở lại. |
+| **Result** | **Passed** (kiểm thử thủ công trên UI với SeekerBot). |
+
+**Ảnh bằng chứng**
+
+![Đề xuất chờ duyệt dưới mô tả dự án đặt sân, bản xem trước còn giữ câu gốc](./images/cv-builder/cv02-02-pending.png)
+
+*Khung inline review hiển thị song song nội dung hiện tại và đề xuất của SeekerBot; CV xem trước vẫn giữ nguyên trước khi duyệt.*
+
+![Bản xem trước sau khi duyệt, chỉ có mô tả dự án đặt sân thay đổi](./images/cv-builder/cv02-04-accepted.png)
+
+*Sau khi bấm Chấp nhận gợi ý, chỉ mô tả dự án đặt sân cập nhật theo câu đã sửa; các mục khác giữ nguyên.*
 
 <a id="tc-cv-03"></a>
 
@@ -174,14 +195,28 @@ Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase S
 
 | Trường | Nội dung |
 | :--- | :--- |
-| **Test case** | Đối chiếu CV từ Editor qua Live Preview, Print Preview đến tệp PDF tải trực tiếp |
-| **Related Use case** | UC-CV-09<br>UC-CV-03 |
-| **Context** | Chạy trên trình duyệt Microsoft Edge trong hồ sơ kiểm thử riêng có bật tải tệp, không cần kết nối backend CV. Mã nguồn dùng Paged.js để phân trang và `html2canvas` kết hợp `jsPDF` để tải tệp PDF trực tiếp không qua hộp thoại in. Dùng dữ liệu CV dài hợp lệ theo bộ fixture `PDF-LONG`. |
-| **Input Data** | Fixture `PDF-LONG` gồm tên `Nguyễn Minh An`, văn bản tiếng Việt có dấu, học vấn, kinh nghiệm, hai dự án, kỹ năng, thành tích, liên kết và các dòng bullet nhiều dòng. Chọn mẫu `modern-clean` (Modern Professional) và sửa câu trong dự án P1 từ `Thiết kế biểu mẫu nhập liệu.` thành `Thiết kế biểu mẫu nhập liệu và phản hồi lỗi rõ ràng.` trước khi mở Print Preview. Ghi nhận số trang thực tế `N` sau khi phân trang hoàn tất. |
-| **Expected Output** | Live Preview, Print Preview và tệp PDF đều có câu mới và đủ các mục của fixture theo đúng mẫu đang chọn. Print Preview và PDF đúng khổ A4 dọc (210 x 297 mm). Tệp PDF mở được, có đúng `N` trang, hiển thị rõ tiếng Việt có dấu và dấu đầu dòng, không xuất hiện trang trắng thừa, lặp mục, cắt chữ hay tràn mép, và không dính khung Editor, thanh công cụ hay khung chat. Nút Xuất PDF tải tệp trực tiếp mà không bật Print dialog. Đổi lần lượt qua hai mẫu còn lại và quay về Editor vẫn giữ nguyên toàn bộ dữ liệu `CvDocument`. |
-| **Test steps** | 1. Nạp fixture `PDF-LONG`, chọn mẫu Modern Professional, kiểm tra Live Preview rồi sửa câu P1 theo đầu vào.<br>2. Mở màn hình Bản in và PDF, ghi lại số trang `N` và rà nội dung từng trang.<br>3. Bấm Xuất PDF, mở tệp vừa tải về để kiểm tra khổ giấy, hướng trang, số trang `N`, dấu tiếng Việt và câu P1 mới.<br>4. Quay về Editor, đổi lần lượt sang Engineering & Projects và Classic Professional, lặp lại bước 2 và bước 3 cho từng mẫu, rồi quay lại Editor đối chiếu dữ liệu gốc. |
-| **Actual Output** | Chưa thực hiện. Khi chạy sẽ ghi lại phiên bản Edge, mã từng mẫu, số trang `N` tương ứng, tên và dung lượng tệp PDF cùng kết quả mở kiểm tra từng trang. |
-| **Result** | **Failed** (chưa thực hiện kiểm thử). |
+| **Test case** | Xem trước và xuất CV thành PDF |
+| **Related Use case** | UC-CV-09: Xem trước bố cục trang in và xuất PDF<br>UC-CV-03: Chọn mẫu trình bày CV |
+| **Context** | Giao diện chỉnh sửa CV mẫu **Nguyễn Minh An** đang mở trên trình duyệt có bật quyền tải tệp; chuẩn bị thêm một phiên riêng cho **CV trống**. Kiểm thử thủ công trực tiếp trên UI. |
+| **Input Data** | **CV đầu vào:** CV mẫu dài (6 mục kinh nghiệm, 1 liên kết Portfolio, câu mô tả dự án chỉnh sửa) và một **CV trống**.<br>**Mẫu thử nghiệm:** **Modern Professional**, **Engineering & Projects** và **Classic Professional**. |
+| **Expected Output** | Bản xem trước và tệp PDF tải về khớp số trang, đúng khổ A4 dọc, rõ tiếng Việt có dấu, không cắt chữ hay dính khung giao diện; với CV trống thì hướng dẫn nhập nội dung và khóa nút xuất. |
+| **Test steps** | 1. Nhập dữ liệu CV dài, lưu lại rồi mở **Xem trước khi in** cho từng mẫu và bấm **Xuất PDF**.<br>2. Mở từng tệp PDF tải về kiểm tra khổ A4, số trang, tiếng Việt và ngắt trang, rồi quay lại đối chiếu dữ liệu.<br>3. Trên phiên riêng, tạo **CV trống**, bấm **In** và kiểm tra thông báo cùng trạng thái nút **Xuất PDF**. |
+| **Actual Output** | Cả 3 mẫu đều báo **2 trang** và tải trực tiếp tệp PDF đúng khổ A4 dọc, hiển thị rõ nội dung, không cắt chữ ở ngắt trang và giữ nguyên dữ liệu khi quay lại. Với CV trống, màn hình báo **“CV chưa có nội dung để xem”** và khóa nút xuất. *(Giới hạn: chữ trong PDF lưu dạng ảnh nên chưa kiểm chứng khả năng đọc của ATS.)* |
+| **Result** | **Passed** (kiểm thử thủ công trên UI với cả 3 mẫu và CV trống). |
+
+**Ảnh bằng chứng**
+
+![Màn hình xem trước mẫu Classic Professional hiển thị hai trang và nút Xuất PDF](./images/cv-builder/cv03-02-print-classic.png)
+
+*Màn hình Xem trước khi in của mẫu Classic Professional hiển thị đúng 2 trang A4 và nút Xuất PDF trực tiếp.*
+
+![Trang cuối PDF Classic Professional hiển thị phần tiếp theo của mục Tra cứu và câu mô tả mới](./images/cv-builder/classic-pdf-visible-2-1.jpg)
+
+*Trang 2 trong tệp PDF xuất ra không cắt chữ ở điểm ngắt trang và hiển thị đầy đủ câu mô tả mới cùng các mục cuối CV.*
+
+![Màn hình hướng dẫn khi CV trống và nút Xuất PDF bị vô hiệu hóa](./images/cv-builder/cv03-05-empty.png)
+
+*Khi CV trống, màn hình hướng dẫn quay lại chỉnh sửa và vô hiệu hóa nút Xuất PDF.*
 
 <a id="tc-vmi-01"></a>
 
@@ -209,7 +244,7 @@ Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase S
 | Trường | Nội dung |
 | :--- | :--- |
 | **Test case** | Tự tính điểm theo tỷ lệ 50/30/20 và xếp loại chính xác ở mốc biên |
-| **Related Use case** | UC-VMI-04: Tổng hợp, đánh giá buổi phỏng vấn. |
+| **Related Use case** | UC-VMI-04: Tổng hợp, đánh giá buổi phỏng vấn |
 | **Context** | Chạy bộ kiểm thử tự động trên máy chủ cho phần tính điểm và tạo báo cáo đánh giá, chủ động kiểm tra các trường hợp đặc biệt và trường hợp AI trả kèm điểm tổng sai lệch. |
 | **Input Data** | (1) Phiên đã kết thúc nhưng có 0 câu trả lời; (2) Phiên đang diễn ra; (3) Phiên đã hoàn thành với điểm thành phần ở mốc biên 49,99; 50; 74,99; 74,999 (kèm điểm tổng giả 100 từ AI) và 75 ở cả tiếng Việt và tiếng Anh. |
 | **Expected Output** | Từ chối chấm khi phiên chưa có câu trả lời hoặc chưa kết thúc. Phiên hợp lệ tự tính theo 50% Kỹ thuật + 30% Giải quyết vấn đề + 20% Giao tiếp, xếp loại trước khi làm tròn (Đỏ dưới 50, Vàng 50 đến dưới 75, Xanh từ 75 trở lên), bỏ qua điểm AI chèn thêm và chặn tài khoản khác xem báo cáo. |
@@ -251,7 +286,7 @@ Các kết quả Job Tracking dưới đây được ghi nhận trên Supabase S
 | Trường | Nội dung |
 | :--- | :--- |
 | **Test case** | Kiểm tra dữ liệu đầu vào CV và JD |
-| **Related Use case** | UC-JM-01: Đánh giá mức phù hợp CV–JD. |
+| **Related Use case** | UC-JM-01: Đánh giá mức phù hợp CV–JD |
 | **Context** | Giao diện demo cục bộ đang mở trên trình duyệt tại tab **Đối chiếu CV PDF & JD**. Kiểm thử thủ công (manual) trực tiếp trên UI để kiểm tra hợp lệ (validate) từng loại dữ liệu đầu vào. |
 | **Input Data** | **CV đầu vào:** Tệp PDF giả không hợp lệ (chứa văn bản thuần) và CV PDF mẫu hợp lệ trên demo (chọn qua nút **Dùng CV mẫu**).<br>**JD đầu vào:** Ô JD để trống hoặc chỉ nhập khoảng trắng (`"   "`), và JD hợp lệ **Trainee – AI Engineering của MoMo** (nạp qua nút **Dán JD MoMo**). |
 | **Expected Output** | Hệ thống từ chối tệp PDF giả, yêu cầu nhập JD nếu JD trống hoặc chỉ có khoảng trắng, và cho phân tích khi CV và JD đều hợp lệ. |

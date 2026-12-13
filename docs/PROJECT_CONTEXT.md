@@ -1,6 +1,6 @@
 # Bối cảnh dự án HireUS Tools
 
-> Cập nhật 05/12/2026 từ đặc tả PA02, hồ sơ họp, xác nhận của Dũng, thông báo LMS cho PA03–PA04 và bộ sơ đồ thiết kế PA03 xuất từ Figma.
+> Cập nhật 13/12/2026 từ đặc tả PA02, hồ sơ họp, xác nhận của Dũng, thông báo LMS cho PA03–PA04, hồ sơ thiết kế PA03 và hồ sơ kiểm thử PA04.
 
 ## Nguồn đang dùng
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | Hành vi, FR/BR/NFR, Use Case | [Requirements Analysis PA02](./PA02/Submission/Requirements_Analysis.md) và [HTML](./PA02/Submission/Requirements_Analysis.html) |
 | Yêu cầu & thiết kế PA03 (Design Report) | [Thông báo PA03](./PA03/Material/Thông_báo_PA03.md), [Template#2-ThietKe-Compact-2019.pdf](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf), [Design Report PA03](./PA03/Submission/Design_Report.md), [HTML](./PA03/Submission/Design_Report.html) (bản `1.0`, chưa xác nhận nộp/duyệt) và [hồ sơ tổng hợp PA03](./PA03/Submission/README.md) (kèm bộ sơ đồ Figma) |
-| Yêu cầu nộp PA04 (Test Report) | [Thông báo PA04](./PA04/Material/Thông_báo_PA04.md) và [Template#3-KiemThu-Compact.pdf](./PA04/Material/Template%233-KiemThu-Compact.pdf) |
+| Yêu cầu & báo cáo PA04 (Test Report) | [Thông báo PA04](./PA04/Material/Thông_báo_PA04.md), [Template#3-KiemThu-Compact.pdf](./PA04/Material/Template%233-KiemThu-Compact.pdf), [Test Report PA04](./PA04/Submission/Test_Report.md) và [HTML](./PA04/Submission/Test_Report.html) (bản `1.0`, chưa xác nhận nộp/duyệt) |
 | Quyết định họp, phân công và mốc công việc | [Hồ sơ họp](./Meetings/README.md), gồm PDF gốc và xác nhận bổ sung |
 | Bối cảnh, dự toán và kế hoạch ban đầu | [Proposal PA01](./PA01/Submission/Project_Proposal.md) và [HTML](./PA01/Submission/Project_Proposal.html) |
 | Theo dõi các mốc có nguồn | [Timeline](./WEEKLY_TIMELINE.md) |
@@ -48,8 +48,8 @@ chức năng trong ảnh để thay FR/BR/NFR.
 
 Thông tin lấy trực tiếp từ thông báo LMS và hai biểu mẫu mở ngày 26/11/2026; đây là yêu cầu đợt nộp mới, chưa phải trạng thái hoàn thành hay đã nộp:
 
-- **PA03 — Tài liệu Design Report:** Hạn chót tiêu đề `05/12/2026` (hệ thống LMS đóng lúc `00:00` ngày `06/12/2026`). Nộp `01` `.md` + `01` `.html` visualize từ `.md`; mỗi nhóm `01` thành viên nộp. Nội dung theo [biểu mẫu PA03](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf) gồm Bảng đánh giá thành viên, Mô hình quan niệm, Thiết kế kiến trúc và Thiết kế dữ liệu. Hiện đã có `Design_Report.md`, `Design_Report.html` bản `1.0` và bộ 10 sơ đồ thiết kế (9 sơ đồ Figma tại `EER/`, `architecture/`, `logical_ERD/` và sơ đồ luồng RAG `AI_flow/HireUS_RAG_Workflow.png`) tại [PA03/Submission/README.md](./PA03/Submission/README.md) *(chưa xác nhận nộp/duyệt)*.
-- **PA04 — Tài liệu kiểm thử (Test Report):** Hạn chót tiêu đề `12/12/2026` (hệ thống LMS đóng lúc `00:00` ngày `13/12/2026`). Nộp `01` `.md` + `01` `.html` visualize từ `.md`; mỗi nhóm `01` thành viên nộp. Nội dung theo [biểu mẫu PA04](./PA04/Material/Template%233-KiemThu-Compact.pdf) gồm Bảng đánh giá thành viên, Danh sách các test case và Đặc tả `9–10` test case quan trọng nhất.
+- **PA03 — Tài liệu Design Report:** Hạn chót tiêu đề `05/12/2026` (hệ thống LMS đóng lúc `00:00` ngày `06/12/2026`). Nộp `01` `.md` + `01` `.html` visualize từ `.md`; mỗi nhóm `01` thành viên nộp. Nội dung theo [biểu mẫu PA03](./PA03/Material/Template%232-ThietKe-Compact-2019.pdf) gồm Bảng đánh giá thành viên, Mô hình quan niệm, Thiết kế kiến trúc và Thiết kế dữ liệu. Hiện đã có `Design_Report.md`, `Design_Report.html` bản `1.0` và bộ 11 sơ đồ thiết kế (9 sơ đồ Figma tại `EER/`, `architecture/`, `logical_ERD/` và 2 sơ đồ luồng AI trong `AI_flow/`) tại [PA03/Submission/README.md](./PA03/Submission/README.md) *(chưa xác nhận nộp/duyệt)*.
+- **PA04 — Tài liệu kiểm thử (Test Report):** Hạn chót tiêu đề `12/12/2026` (hệ thống LMS đóng lúc `00:00` ngày `13/12/2026`). Nộp `01` `.md` + `01` `.html` visualize từ `.md`; mỗi nhóm `01` thành viên nộp. Nội dung theo [biểu mẫu PA04](./PA04/Material/Template%233-KiemThu-Compact.pdf) gồm Bảng đánh giá thành viên, Danh sách các test case và Đặc tả `9–10` test case quan trọng nhất. Hiện đã có `Test_Report.md` và `Test_Report.html` bản `1.0` (10 test case thuộc bốn phân hệ kèm 20 ảnh minh chứng kiểm thử và chữ ký) tại `PA04/Submission/` *(chưa xác nhận nộp/duyệt)*.
 
 ## Công nghệ và tình trạng
 
