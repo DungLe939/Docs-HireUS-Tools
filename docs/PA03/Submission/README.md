@@ -44,13 +44,13 @@ Các sơ đồ mới trong `images/` là bản thiết kế cập nhật mới n
    - Rút gọn `cvs` xuống 3 cột lõi (`id`, `user_id`, `title`; bỏ 6 cột cũ `template_id`, `target_role`, `content`, `is_default`, `created_at`, `updated_at`) và tách nội dung JSON cùng mẫu trình bày sang bảng thực thể yếu mới **`cv_documents`** (`cv_id` PK/FK → `cvs.id`, `template_code` `varchar(64)` FK → `cv_templates.code`, `schema_version` `integer`, `content` `jsonb`, `created_at`, `updated_at`).
    - `cv_templates` gồm 6 cột (`id`, `code` `varchar(64)` UK, `name`, `layout_config`, `is_ats_friendly`, `is_active`; bỏ `description` và `created_at` so với bản thảo cũ), dùng `code` làm đích tham chiếu cho `cv_documents.template_code`.
    - `user_achievements` bổ sung cột `description` (`text`).
-   - *Lưu ý đối chiếu:* `users` trên Logical ERD hiển thị 3 cột (`id`, `full_name`, `job_preferences`), còn trên EER và `backend/database/SUPABASE_CREATION.sql` có thêm `created_at` (`timestamptz`).
+   - *Lưu ý đối chiếu:* `users` trên Logical ERD hiển thị 3 cột (`id`, `full_name`, `job_preferences`), còn trên EER và `backend/database/migrations/001_core_job_tracking_vmi_bank.sql` *(trước đây là `SUPABASE_CREATION.sql`)* có thêm `created_at` (`timestamptz`).
 2. **Cụm 2 (`Job Matching & Skill Gap` — 11 bảng, 105 cột):**
    - Giữ cấu trúc 11 bảng chuẩn 3NF (`uploaded_cvs`, `cv_snapshots`, `uploaded_jds`, `job_descriptions`, `matching_analyses`, `matching_results`, `matching_requirements`, `requirement_conditions`, `cv_evidences`, `skill_gap_recommendations`, `recommended_links`) cùng dịch vụ RAG ngoài trên **Qdrant Vector Database**; 5 liên kết xuyên cụm `user_id → users.id` được vẽ trên `Overview.svg` và ghi chú tại chân khung `Cluster2_JobMatching.svg`.
    - Trên EER, `uploaded_cvs`, `uploaded_jds`, `cv_evidences` và `requirement_conditions` được thể hiện là **thực thể mạnh** (có khóa chính `id` riêng); 2 lớp con chuyên biệt hóa đặt tên nhất quán là `uploaded_cv_snapshots` (nối `snapshot_from_file` tới `uploaded_cvs`) và `file_job_descriptions` (nối `extracts_jd_from` tới `uploaded_jds`); chuyên biệt hóa trên `skill_gap_recommendations` vẽ dạng từng phần rời nhau `──(d)`.
 3. **Cụm 3 (`Job Tracking` — 5 bảng, 29 cột):**
    - `job_opportunities` bổ sung 3 cột trích xuất mới khớp commit `ceec692` trên nhánh `origin/cao/job-tracking`: `required_skills` (`text[]`), `min_experience_months` (`integer`), `education_requirement` (`text`); thuộc tính suy dẫn `status` thể hiện bằng bầu dục nét đứt trên EER (tính qua hàm PostgREST `public.status(job_opportunities)`, không lưu thành cột vật lý trên Logical ERD).
-   - `job_sources` gồm 5 cột (`id`, `name`, `source`, `url`, `access_status`, bỏ `created_at` thừa so với bản thảo cũ) khớp `SUPABASE_CREATION.sql`.
+   - `job_sources` gồm 5 cột (`id`, `name`, `source`, `url`, `access_status`, bỏ `created_at` thừa so với bản thảo cũ) khớp `001_core_job_tracking_vmi_bank.sql` *(trước đây là `SUPABASE_CREATION.sql`)*.
    - `notifications` thể hiện rõ khóa duy nhất ghép `UK1(user_id, job_id)`.
 4. **Cụm 4 (`Voice Mock Interview` — 5 bảng, 49 cột):**
    - `interview_sessions` bổ sung `interview_plan` (`jsonb`), `pending_next_question` (`boolean`) và `started_at` (`timestamptz`), đồng thời **bỏ cột `updated_at`**.
@@ -70,7 +70,7 @@ Cả [Design_Report.md](./Design_Report.md) và [Design_Report.html](./Design_Re
 3. **Mục 3 (Kiến trúc):** Thay toàn bộ Mermaid bằng 5 ảnh PNG (3 sơ đồ kiến trúc `Decomposition`, `Layered`, `Deployment` tại `images/architecture/` và hai sơ đồ RAG, VMI tại Mục 3.5.1 và 3.5.2), cập nhật cụm Audio AI (`Whisper STT`, `Qwen ASR`, `VieNeu TTS` qua `FastAPI Speech Services (Local / GPU)` trên Kaggle + `Hugging Face Hub`) và `Qdrant` RAG.
 4. **Mục 4 (Dữ liệu):** Nhúng bộ 5 SVG tại `images/logical_ERD/`, nâng từ `26` lên **`27` bảng** chuẩn 3NF, chuẩn hóa ký hiệu khóa (`PK`, `PK (...)`, `FK`, `UK`, `UK1`, `NOT NULL`) và đồng bộ `interview_sessions.status` theo `vmi.openapi.yaml`.
 5. **Lưu ý đối chiếu giữa tài liệu thiết kế PA03 và mã nguồn hiện có:**
-   - `users.created_at` có trên `HireUS_Conceptual_EER.png` và `backend/database/SUPABASE_CREATION.sql`, được giữ trong bảng đặc tả Mục `4.2` kèm ghi chú lược gọn trên sơ đồ ERD logic 3 cột lõi.
+   - `users.created_at` có trên `HireUS_Conceptual_EER.png` và `backend/database/migrations/001_core_job_tracking_vmi_bank.sql` *(trước đây là `SUPABASE_CREATION.sql`)*, được giữ trong bảng đặc tả Mục `4.2` kèm ghi chú lược gọn trên sơ đồ ERD logic 3 cột lõi.
    - `skill_gap_recommendations` cho phép trạng thái `'undetermined'` trong bảng đặc tả (chưa xác định ngoài CV) bên cạnh 2 phân loại `(d)` trên EER.
    - `interview_turns.audio_storage_path` dùng quy ước lưu tệp ghi âm tạm phục vụ hậu xử lý `Qwen ASR` sau phiên.
    - Các bảng thiết kế PA03 chưa triển khai hết trên nhánh `main` Backend (hiện `main` mới có 8 bảng khởi tạo, 3 cột bổ sung của `job_opportunities` nằm trên `origin/cao/job-tracking`).
@@ -79,7 +79,7 @@ Cả [Design_Report.md](./Design_Report.md) và [Design_Report.html](./Design_Re
 
 - Đặc tả yêu cầu hiện hành: [Requirements_Analysis.md](../../PA02/Submission/Requirements_Analysis.md) (`v1.1`).
 - Hồ sơ quyết định nhóm: [Meetings/README.md](../../Meetings/README.md) (bao gồm các xác nhận dùng Supabase + PostgreSQL Local, Qdrant RAG và cập nhật sơ đồ thiết kế PA03).
-- Schema Supabase và script đồng bộ local hiện có trên nhánh `main` Backend (PR #7, commit `f2615c2`, 8 bảng khởi tạo): `backend/database/SUPABASE_DB_EXPLAINED.md`, `backend/database/SUPABASE_CREATION.sql` và `backend/database/SUPABASE_PULL_LOCAL.ps1` (3 cột bổ sung của `job_opportunities` nằm trên nhánh `origin/cao/job-tracking`, commit `ceec692`).
+- Schema Supabase và script đồng bộ local gốc trên nhánh `main` Backend (PR #7, commit `f2615c2`, 8 bảng khởi tạo: tên cũ `SUPABASE_DB_EXPLAINED.md`, `SUPABASE_CREATION.sql`, `SUPABASE_PULL_LOCAL.ps1`), nay được tổ chức lại thành `backend/database/docs/core_and_job_tracking.md`, `backend/database/migrations/001_core_job_tracking_vmi_bank.sql` và `backend/database/scripts/pull_local.{sh,ps1}` (3 cột bổ sung của `job_opportunities` nằm trên nhánh `origin/cao/job-tracking`, commit `ceec692`).
 - Hợp đồng & taxonomy `VMI`: `contracts/vmi.openapi.yaml` và `src/vmi/data/question-taxonomy.json` trên nhánh `origin/hoang/voice-mock-interview`.
 - Bảng thiết kế tổng hợp trên FigJam: [HireUS Tools — System Flow](https://www.figma.com/board/5cjp7B1PKDux0HeXxEEoPI/System-Flow?node-id=0-1&t=4aRf5NCTwGvMw6wl-1).
 
