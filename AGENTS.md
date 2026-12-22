@@ -40,9 +40,11 @@ Không cập nhật tiến độ hoặc trạng thái nộp/duyệt chỉ vì đ
 - Mỗi hàm, component, class hoặc khối logic được tạo/sửa phải có comment tiếng
   Việt đặt ngay phía trên hoặc bên trong phần xử lý liên quan. Khi sửa phần code
   cũ chưa có comment tiếng Việt, bổ sung comment cho phần đó trong cùng thay đổi.
-- Comment giải thích mục đích, luồng xử lý, quy tắc nghiệp vụ, lý do lựa chọn và
-  điều kiện đặc biệt để thành viên khác dễ review. Viết ngắn, rõ, đúng hành vi;
-  không cần chú thích từng dòng. Khi logic đổi, sửa comment tương ứng.
+- Comment phải viết **dày, rõ, đúng hành vi** theo chuẩn tại
+  `../.agents/rules/vietnamese-detailed-comments.md`: phủ đủ nhóm `import`,
+  hằng số/bảng ánh xạ, docstring/đầu hàm, biến trạng thái quan trọng, từng bước/nhánh
+  `if`/`else`/vòng lặp, lý do lựa chọn (và lý do không chọn cách khác), kèm ví dụ
+  dữ liệu cụ thể cho logic dễ nhầm. Khi logic đổi, sửa comment tương ứng.
 - Giữ nguyên tên biến, API, kiểu dữ liệu, tên thư viện và thuật ngữ kỹ thuật khi
   cần chính xác; phần giải thích phải bằng tiếng Việt có dấu.
 - Với định dạng không hỗ trợ comment như JSON, ghi giải thích tiếng Việt trong
@@ -50,9 +52,11 @@ Không cập nhật tiến độ hoặc trạng thái nộp/duyệt chỉ vì đ
   Không chèn comment làm hỏng định dạng.
 - Khi lập kế hoạch, review, viết tài liệu hoặc bàn giao, các nhận xét và giải thích
   cũng phải bằng tiếng Việt. Mô tả trong phản hồi/PR không thay thế comment trong code.
-- Trước bàn giao hoặc chuẩn bị commit/push, tự rà diff để bảo đảm mọi phần code
-  tạo/sửa đã có comment tiếng Việt phù hợp; bổ sung phần còn thiếu trước khi báo
-  hoàn tất. Quy tắc này áp dụng cho mọi agent; không tự sửa code ngoài phạm vi tác vụ.
+- **Khi chuẩn bị commit hoặc push code, bắt buộc rà lại toàn bộ diff và file mới**
+  (staged, unstaged, untracked) để **bồi dày comment tiếng Việt** cho mọi phần
+  còn mỏng hoặc thiếu theo `../.agents/rules/vietnamese-detailed-comments.md`
+  trước khi commit/push, sau đó chạy lại kiểm tra. Quy tắc này áp dụng cho mọi
+  agent; không tự sửa code ngoài phạm vi tác vụ.
 
 ## Cập nhật nhánh và rà tài liệu trước công bố
 

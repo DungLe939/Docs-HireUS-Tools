@@ -55,6 +55,7 @@ lưu trong thư mục `images/`; không xóa ảnh dư chỉ vì không được
   lấy từ PA01 theo xác nhận trước đó; lần rà này không tự đánh giá lại tỷ lệ đóng góp.
 - Proposal và các bài nguồn được giữ làm lịch sử; nội dung trong đó không tự bổ sung
   lại các chức năng đã cắt ở bản mới.
+- **Cập nhật triển khai theo xác nhận của Dũng — 17/12/2026 ([Hồ sơ họp](../../Meetings/README.md#xác-nhận-bổ-sung-của-dũng--17122026)):** Bản báo cáo `PA02` 1.1 (`Requirements_Analysis.md` / `Requirements_Analysis.html`) vẫn giữ nguyên trạng thái lịch sử; riêng trong triển khai thực tế và hợp đồng API hiện tại của phân hệ Job Matching & Skill Gap, nhóm đã loại bỏ bước *Kiểm tra và xác nhận thông tin bóc tách* (`UC-JM-02` / yêu cầu chức năng *Kiểm tra, chỉnh sửa và xác nhận dữ liệu bóc tách* `FR-JM-11`) để chạy thẳng từ bóc tách sang đối chiếu và chấm điểm trong 1 bước, đồng thời vẫn giữ nguyên quy tắc dừng cảnh báo khi lệch hẳn chuyên môn (`BR-JM-01`).
 
 ## Đối chiếu prototype với đặc tả
 
